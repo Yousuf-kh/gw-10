@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS TECH — Смартфоны и электроника</title>
+  <!-- Подключаем шрифт Inter для чистой современной типографики -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Подключаем Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            abyss: '#050811',
+            obsidian: '#090e1a',
+            neonCyan: '#00f0ff',
+            neonBlue: '#2563eb',
+          },
+          boxShadow: {
+            neon: '0 0 24px rgba(0, 240, 255, 0.25)',
+            neonStrong: '0 0 36px rgba(0, 240, 255, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Базовые стили и кастомный скроллбар для тёмной темы */
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #050811;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Фоновое свечение глубокого космоса и неонового циана */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(0, 240, 255, 0.06), transparent 50%);
+    }
+
+    /* Эффект матового стекла (Glassmorphism) */
+    .glass-panel {
+      background: rgba(13, 20, 38, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(16, 25, 48, 0.72), rgba(8, 13, 26, 0.85));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7), 0 0 22px rgba(0, 240, 255, 0.16);
+    }
+
+    /* Неоновая кнопка */
+    .btn-neon {
+      background: linear-gradient(135deg, #00f0ff 0%, #0284c7 100%);
+      color: #041019;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-neon:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-neon:active {
+      transform: scale(0.98);
+    }
+
+    /* Аккуратный скроллбар */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff88;
+    }
+  </style>
+</head>
+<body class="min-h-screen ambient-bg selection:bg-cyan-400/30 selection:text-cyan-200">
+
+  <!-- Верхняя панель навигации -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <!-- Логотип бренда -->
+        <a href="#top" id="logoLink" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-600/30 border border-cyan-400/50 flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              NEXUS<span class="text-cyan-400">.TECH</span>
+            </span>
+            <p class="text-[11px] text-slate-400 -mt-0.5 hidden sm:block">Смартфоны и электроника</p>
+          </div>
+        </a>
+
+        <!-- Строка поиска -->
+        <div class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 max-w-md mx-auto">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Поиск моделей, RAM, процессоров..."
+              aria-label="Поиск товаров"
+              class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-slate-950/80 border border-slate-700/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              title="Очистить поиск"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded-lg transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Переключатель валюты и кнопка корзины -->
+        <div class="order-2 sm:order-3 flex items-center gap-2.5">
+          <!-- Переключатель USD / UZS -->
+          <div class="flex items-center rounded-xl bg-slate-950/90 border border-slate-700/80 p-0.5 text-xs font-semibold" role="group" aria-label="Выбор валюты">
+            <button
+              id="currencyUsdBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 transition cursor-pointer"
+            >
+              USD
+            </button>
+            <button
+              id="currencyUzsBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer"
+            >
+              UZS
+            </button>
+          </div>
+
+          <!-- Кнопка корзины со счётчиком -->
+          <button
+            id="openCartBtn"
+            type="button"
+            class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/35 hover:border-cyan-400 text-slate-100 text-sm font-semibold transition cursor-pointer shadow-sm"
+            aria-label="Открыть корзину"
+          >
+            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden md:inline">Корзина</span>
+            <span
+              id="cartBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-extrabold bg-cyan-400 text-slate-950 transition-transform"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Вкладки фильтрации по категориям -->
+      <nav id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar" aria-label="Категории товаров">
+        <!-- Кнопки категорий рендерятся через JavaScript -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+
+    <!-- Hero-баннер с флагманским смартфоном -->
+    <section class="relative rounded-3xl overflow-hidden glass-panel border border-cyan-400/25 p-6 sm:p-10 mb-10 shadow-2xl">
+      <!-- Декоративные неоновые элементы -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-blue-600/15 blur-3xl"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Левая колонка: текст, характеристики и кнопки -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/35 text-cyan-300 text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            ФЛАГМАН СЕЗОНА • УЖЕ В ПРОДАЖЕ
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Nexus Ultra <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-400">X1 Pro</span>
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Титановый корпус аэрокосмического класса, нейропроцессор нового поколения и перископическая оптика с оптическим зумом 5x. Создан для тех, кто требует максимум скорости и автономности.
+          </p>
+
+          <!-- Быстрые плашки характеристик -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">
+              ⚡ 16 ГБ RAM • 512 ГБ NVMe
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">
+              🖥️ 6.8" LTPO AMOLED 144 Гц
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">
+              📷 Камера 200 МП OIS
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">
+              🔋 5500 мАч • 100 Вт зарядка
+            </span>
+          </div>
+
+          <!-- Цена и кнопки действия -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              id="heroBuyBtn"
+              type="button"
+              class="btn-neon px-6 py-3.5 rounded-xl text-sm sm:text-base cursor-pointer flex items-center gap-2"
+            >
+              <span>Купить в корзину</span>
+              <span id="heroPriceLabel" class="px-2 py-0.5 rounded-md bg-slate-950/25 text-slate-950 font-extrabold">$1,199</span>
+            </button>
+
+            <button
+              id="heroDetailsBtn"
+              type="button"
+              class="px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-slate-900/80 hover:bg-slate-800 text-cyan-300 border border-cyan-400/35 hover:border-cyan-400 transition cursor-pointer"
+            >
+              Подробнее о модели
+            </button>
+          </div>
+        </div>
+
+        <!-- Правая колонка: стилизованный визуал флагманского смартфона (SVG) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-xs sm:max-w-sm">
+            <div class="absolute inset-0 bg-cyan-400/20 blur-3xl rounded-full scale-75"></div>
+            <svg viewBox="0 0 320 420" class="relative w-full h-auto drop-shadow-[0_20px_45px_rgba(0,240,255,0.22)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="phoneFrame" x1="40" y1="20" x2="280" y2="400" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="50%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#00f0ff" />
+                </linearGradient>
+                <linearGradient id="screenGrad" x1="65" y1="40" x2="255" y2="380" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0b152b" />
+                  <stop offset="55%" stop-color="#071e36" />
+                  <stop offset="100%" stop-color="#040914" />
+                </linearGradient>
+                <radialGradient id="glowOrb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 195) rotate(90) scale(110)">
+                  <stop stop-color="#00f0ff" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="#00f0ff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Корпус смартфона -->
+              <rect x="54" y="18" width="212" height="384" rx="38" fill="url(#phoneFrame)" stroke="#67e8f9" stroke-opacity="0.45" stroke-width="2" />
+              <!-- Экран -->
+              <rect x="64" y="28" width="192" height="364" rx="30" fill="url(#screenGrad)" />
+              <!-- Свечение на экране -->
+              <circle cx="160" cy="195" r="110" fill="url(#glowOrb)" />
+              <!-- Геометрический акцент -->
+              <circle cx="160" cy="195" r="56" stroke="#00f0ff" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 6" />
+              <path d="M166 162L138 198H158L154 228L182 192H162L166 162Z" fill="#00f0ff" />
+              <!-- Dynamic Island / вырез камеры -->
+              <rect x="130" y="40" width="60" height="14" rx="7" fill="#020617" stroke="#334155" stroke-width="1" />
+              <circle cx="176" cy="47" r="4" fill="#0ea5e9" fill-opacity="0.65" />
+              <!-- Нижняя полоска жестов -->
+              <rect x="124" y="376" width="72" height="4" rx="2" fill="#94a3b8" fill-opacity="0.55" />
+              <!-- Боковые кнопки -->
+              <rect x="49" y="96" width="5" height="34" rx="2.5" fill="#64748b" />
+              <rect x="49" y="142" width="5" height="54" rx="2.5" fill="#64748b" />
+              <rect x="266" y="120" width="5" height="62" rx="2.5" fill="#64748b" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Заголовок каталога и счётчик найденных позиций -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+      <div>
+        <h2 id="catalogHeading" class="text-xl sm:text-2xl font-bold text-white">Все товары</h2>
+        <p id="catalogSubheading" class="text-xs sm:text-sm text-slate-400">Официальная гарантия, быстрая доставка и актуальные конфигурации</p>
+      </div>
+      <div id="resultsCount" class="text-xs sm:text-sm font-medium text-cyan-300 bg-cyan-400/10 border border-cyan-400/25 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+        Показано товаров: 0
+      </div>
+    </div>
+
+    <!-- Сетка товаров -->
+    <section id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+      <!-- Карточки товаров рендерятся через JavaScript -->
+    </section>
+
+    <!-- Состояние пустого поиска -->
+    <div id="emptyState" class="hidden glass-panel rounded-2xl p-10 text-center max-w-lg mx-auto mt-8">
+      <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center mx-auto mb-4 text-cyan-400">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-white mb-1">Ничего не найдено</h3>
+      <p class="text-sm text-slate-400 mb-5">Попробуйте изменить поисковый запрос или выбрать другую категорию.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="btn-neon px-5 py-2.5 rounded-xl text-sm cursor-pointer"
+      >
+        Сбросить фильтры
+      </button>
+    </div>
+  </main>
+
+  <!-- Модальное окно быстрого просмотра товара -->
+  <div
+    id="quickViewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div id="quickViewContent" class="relative w-full max-w-2xl glass-panel rounded-3xl border border-cyan-400/30 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button
+        id="closeModalBtn"
+        type="button"
+        title="Закрыть окно"
+        aria-label="Закрыть окно"
+        class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div id="modalVisualBox" class="sm:col-span-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 p-6 flex items-center justify-center min-h-[210px]">
+          <!-- Иконка / иллюстрация товара -->
+        </div>
+
+        <div class="sm:col-span-7 space-y-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-cyan-400/15 text-cyan-300 border border-cyan-400/30"></span>
+            <span id="modalStockBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg"></span>
+          </div>
+
+          <h3 id="modalTitle" class="text-2xl font-extrabold text-white leading-snug"></h3>
+          <p id="modalDescription" class="text-sm text-slate-300 leading-relaxed"></p>
+
+          <div id="modalSpecsList" class="grid grid-cols-2 gap-2 pt-1">
+            <!-- Характеристики товара -->
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-800">
+            <div>
+              <span class="block text-xs text-slate-400">Стоимость</span>
+              <span id="modalPrice" class="text-2xl font-extrabold text-cyan-300"></span>
+            </div>
+            <button
+              id="modalAddToCartBtn"
+              type="button"
+              class="btn-neon px-5 py-3 rounded-xl text-sm cursor-pointer"
+            >
+              Добавить в корзину
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Затемнение фона для выдвижной корзины -->
+  <div id="cartBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+
+  <!-- Выдвижной ящик корзины (Slide-out Drawer) -->
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md translate-x-full transition-transform duration-300 ease-out glass-panel border-l border-cyan-400/25 flex flex-col shadow-2xl"
+    aria-label="Корзина покупок"
+  >
+    <!-- Шапка корзины -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <h2 class="text-lg font-bold text-white">Ваша корзина</h2>
+        <span id="drawerItemCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300">0 шт.</span>
+      </div>
+      <button
+        id="closeCartBtn"
+        type="button"
+        aria-label="Закрыть корзину"
+        class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Список товаров в корзине -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+      <!-- Элементы корзины рендерятся через JavaScript -->
+    </div>
+
+    <!-- Блок промежуточного итога и оформления заказа -->
+    <div id="cartFooter" class="border-t border-slate-800 bg-slate-950/75 p-5 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-400">
+          <span>Доставка</span>
+          <span class="text-emerald-400 font-medium">Бесплатно</span>
+        </div>
+        <div class="flex justify-between items-baseline text-base font-bold text-white pt-1">
+          <span>Итого к оплате</span>
+          <span id="cartSubtotal" class="text-xl font-extrabold text-cyan-300">$0</span>
+        </div>
+      </div>
+
+      <button
+        id="toggleCheckoutBtn"
+        type="button"
+        class="w-full btn-neon py-3 rounded-xl text-sm cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+      >
+        Перейти к оформлению
+      </button>
+
+      <!-- Форма оформления заказа -->
+      <form id="checkoutForm" class="hidden space-y-3 pt-2 border-t border-slate-800/90">
+        <p class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Данные для доставки</p>
+        <div>
+          <label for="customerName" class="block text-xs text-slate-400 mb-1">Имя и фамилия</label>
+          <input
+            id="customerName"
+            type="text"
+            required
+            placeholder="Азиз Каримов"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          />
+        </div>
+        <div>
+          <label for="customerPhone" class="block text-xs text-slate-400 mb-1">Телефон или Telegram</label>
+          <input
+            id="customerPhone"
+            type="text"
+            required
+            placeholder="+998 90 123 45 67"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          />
+        </div>
+        <div>
+          <label for="customerAddress" class="block text-xs text-slate-400 mb-1">Город и адрес доставки</label>
+          <input
+            id="customerAddress"
+            type="text"
+            required
+            placeholder="Ташкент, ул. Амира Темура, 15"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full btn-neon py-3 rounded-xl text-sm cursor-pointer"
+        >
+          Подтвердить заказ
+        </button>
+      </form>
+
+      <!-- Подтверждение оформленного заказа -->
+      <div id="orderConfirmationBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 text-left space-y-2">
+        <div class="flex items-center gap-2 text-emerald-300 font-bold text-sm">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Заказ успешно оформлен!</span>
+        </div>
+        <p id="orderConfirmationDetails" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Лёгкое уведомление (toast) внизу экрана -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-xl glass-panel border border-cyan-400/40 text-xs sm:text-sm font-medium text-cyan-200 shadow-neon flex items-center gap-2"
+  >
+    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+    <span id="toastMessage">Товар добавлен в корзину</span>
+  </div>
+
+  <script>
+    /**
+     * Архитектура и состояние магазина NEXUS TECH:
+     * - Каталог товаров с категориями, характеристиками, наличием и ценой в USD (с конвертацией в UZS).
+     * - Состояние приложения (выбранная категория, поисковый запрос, валюта, корзина) с сохранением в localStorage.
+     * - Модульный рендеринг категорий, карточек товаров, модального окна и выдвижной корзины.
+     */
+    (function () {
+      'use strict';
+
+      // Курс пересчёта для демонстрации в сумах (UZS)
+      const USD_TO_UZS_RATE = 12800;
+
+      // Категории товаров
+      const CATEGORIES = [
+        { id: 'all', label: 'Все' },
+        { id: 'smartphones', label: 'Смартфоны' },
+        { id: 'laptops', label: 'Ноутбуки' },
+        { id: 'audio', label: 'Аудио' },
+        { id: 'wearables', label: 'Носимые устройства' },
+      ];
+
+      // Каталог смартфонов и техники
+      const PRODUCTS = [
+        {
+          id: 'nexus-ultra-x1-pro',
+          name: 'Nexus Ultra X1 Pro',
+          category: 'smartphones',
+          categoryLabel: 'Смартфоны',
+          priceUsd: 1199,
+          inStock: true,
+          stockText: 'В наличии',
+          accentColor: '#00f0ff',
+          specs: {
+            ram: '16 ГБ LPDDR5X',
+            storage: '512 ГБ UFS 4.0',
+            display: '6.8" LTPO AMOLED 144 Гц',
+            extra: '200 МП OIS • 5500 мАч',
+          },
+          description: 'Флагман с титановой рамкой, поддержкой спутниковой связи, адаптивным экраном 144 Гц и тройной камерой с оптическим зумом 5x.',
+        },
+        {
+          id: 'pixel-pulse-9-pro',
+          name: 'Pulse 9 Pro Titanium',
+          category: 'smartphones',
+          categoryLabel: 'Смартфоны',
+          priceUsd: 949,
+          inStock: true,
+          stockText: 'В наличии',
+          accentColor: '#38bdf8',
+          specs: {
+            ram: '12 ГБ RAM',
+            storage: '256 ГБ NVMe',
+            display: '6.3" OLED 120 Гц',
+            extra: 'AI-камера 108 МП • IP68',
+          },
+          description: 'Компактный смартфон с передовой вычислительной фотографией, чистым интерфейсом и быстрой беспроводной зарядкой.',
+        },
+        {
+          id: 'volt-edge-z',
+          name: 'Volt Edge Z 5G',
+          category: 'smartphones',
+          categoryLabel: 'Смартфоны',
+          priceUsd: 629,
+          inStock: true,
+          stockText: 'Осталось 4 шт.',
+          accentColor: '#00f0ff',
+          specs: {
+            ram: '12 ГБ RAM',
+            storage: '256 ГБ',
+            display: '6.67" AMOLED 120 Гц',
+            extra: '5200 мАч • 80 Вт',
+          },
+          description: 'Сбалансированный 5G-смартфон с ярким дисплеем, плавной герцовкой и сверхбыстрой зарядкой до 100% за 28 минут.',
+        },
+        {
+          id: 'aura-fold-mini',
+          name: 'Aura Flip Neo',
+          category: 'smartphones',
+          categoryLabel: 'Смартфоны',
+          priceUsd: 1049,
+          inStock: false,
+          stockText: 'Под заказ',
+          accentColor: '#818cf8',
+          specs: {
+            ram: '12 ГБ RAM',
+            storage: '512 ГБ',
+            display: '6.9" Foldable + 3.6" Cover',
+            extra: 'Шарнир нового поколения',
+          },
+          description: 'Складной смартфон с усиленным гибким стеклом и функциональным внешним экраном для мгновенных ответов и съёмки.',
+        },
+        {
+          id: 'aero-book-pro-14',
+          name: 'AeroBook Pro 14 M4',
+          category: 'laptops',
+          categoryLabel: 'Ноутбуки',
+          priceUsd: 1699,
+          inStock: true,
+          stockText: 'В наличии',
+          accentColor: '#22d3ee',
+          specs: {
+            ram: '24 ГБ Unified',
+            storage: '1 ТБ SSD',
+            display: '14.2" Liquid XDR 120 Гц',
+            extra: 'До 18 ч автономности',
+          },
+          description: 'Ультратонкий ноутбук для разработки, монтажа 4K-видео и работы с моделями ИИ без троттлинга под нагрузкой.',
+        },
+        {
+          id: 'cyber-blade-16',
+          name: 'CyberBlade 16 RTX',
+          category: 'laptops',
+          categoryLabel: 'Ноутбуки',
+          priceUsd: 1899,
+          inStock: true,
+          stockText: 'В наличии',
+          accentColor: '#3b82f6',
+          specs: {
+            ram: '32 ГБ DDR5',
+            storage: '1 ТБ PCIe 4.0',
+            display: '16" QHD+ 240 Гц',
+            extra: 'Графика 12 ГБ GDDR6',
+          },
+          description: 'Высокопроизводительная рабочая и игровая станция с продвинутой системой охлаждения и механической клавиатурой.',
+        },
+        {
+          id: 'sonic-pods-anc-pro',
+          name: 'SonicBuds ANC Studio',
+          category: 'audio',
+          categoryLabel: 'Аудио',
+          priceUsd: 249,
+          inStock: true,
+          stockText: 'В наличии',
+          accentColor: '#00f0ff',
+          specs: {
+            ram: 'Чип H2 Spatial',
+            storage: 'Кейс 36 ч работы',
+            display: 'Адаптивный ANC',
+            extra: 'Lossless USB-C / BT 5.4',
+          },
+          description: 'Беспроводные наушники с интеллектуальным шумоподавлением, пространственным звуком и кристально чистыми микрофонами.',
+        },
+        {
+          id: 'pulse-watch-ultra-2',
+          name: 'ChronoWatch Titanium',
+          category: 'wearables',
+          categoryLabel: 'Носимые устройства',
+          priceUsd: 429,
+          inStock: true,
+          stockText: 'В наличии',
+          accentColor: '#38bdf8',
+          specs: {
+            ram: '2 ГБ • 32 ГБ памяти',
+            storage: 'Сапфировое стекло',
+            display: '1.9" OLED 2000 нит',
+            extra: 'GPS L1+L5 • Водозащита 10ATM',
+          },
+          description: 'Умные часы в титановом корпусе с двухчастотным GPS, мониторингом пульса, сна и тренировок на открытом воздухе.',
+        },
+        {
+          id: 'arc-band-pro',
+          name: 'ArcBand Fitness Pro',
+          category: 'wearables',
+          categoryLabel: 'Носимые устройства',
+          priceUsd: 119,
+          inStock: true,
+          stockText: 'В наличии',
+          accentColor: '#00f0ff',
+          specs: {
+            ram: 'Датчики SpO2 и пульса',
+            storage: 'До 14 дней без зарядки',
+            display: '1.62" AMOLED',
+            extra: '120+ спортивных режимов',
+          },
+          description: 'Лёгкий фитнес-браслет с ярким AMOLED-экраном, круглосуточным контролем восстановления и уведомлениями со смартфона.',
+        },
+      ];
+
+      // Ключи хранилища
+      const STORAGE_KEYS = {
+        CART: 'nexus_tech_cart_v1',
+        CURRENCY: 'nexus_tech_currency_v1',
+      };
+
+      // Состояние приложения
+      const state = {
+        category: 'all',
+        search: '',
+        currency: loadCurrency(),
+        cart: loadCart(),
+        activeModalProductId: null,
+        checkoutOpen: false,
+      };
+
+      // Ссылки на DOM-элементы
+      const dom = {
+        categoryTabs: document.getElementById('categoryTabs'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        currencyUsdBtn: document.getElementById('currencyUsdBtn'),
+        currencyUzsBtn: document.getElementById('currencyUzsBtn'),
+        openCartBtn: document.getElementById('openCartBtn'),
+        cartBadge: document.getElementById('cartBadge'),
+        heroPriceLabel: document.getElementById('heroPriceLabel'),
+        heroBuyBtn: document.getElementById('heroBuyBtn'),
+        heroDetailsBtn: document.getElementById('heroDetailsBtn'),
+        catalogHeading: document.getElementById('catalogHeading'),
+        resultsCount: document.getElementById('resultsCount'),
+        productGrid: document.getElementById('productGrid'),
+        emptyState: document.getElementById('emptyState'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        quickViewModal: document.getElementById('quickViewModal'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        modalVisualBox: document.getElementById('modalVisualBox'),
+        modalCategoryBadge: document.getElementById('modalCategoryBadge'),
+        modalStockBadge: document.getElementById('modalStockBadge'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalDescription: document.getElementById('modalDescription'),
+        modalSpecsList: document.getElementById('modalSpecsList'),
+        modalPrice: document.getElementById('modalPrice'),
+        modalAddToCartBtn: document.getElementById('modalAddToCartBtn'),
+        cartBackdrop: document.getElementById('cartBackdrop'),
+        cartDrawer: document.getElementById('cartDrawer'),
+        closeCartBtn: document.getElementById('closeCartBtn'),
+        drawerItemCount: document.getElementById('drawerItemCount'),
+        cartItemsContainer: document.getElementById('cartItemsContainer'),
+        cartSubtotal: document.getElementById('cartSubtotal'),
+        toggleCheckoutBtn: document.getElementById('toggleCheckoutBtn'),
+        checkoutForm: document.getElementById('checkoutForm'),
+        orderConfirmationBox: document.getElementById('orderConfirmationBox'),
+        orderConfirmationDetails: document.getElementById('orderConfirmationDetails'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage'),
+      };
+
+      let toastTimer = null;
+
+      /**
+       * Безопасная загрузка валюты из localStorage.
+       */
+      function loadCurrency() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.CURRENCY);
+          return saved === 'UZS' ? 'UZS' : 'USD';
+        } catch (_err) {
+          return 'USD';
+        }
+      }
+
+      /**
+       * Безопасное сохранение валюты.
+       */
+      function saveCurrency(currency) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CURRENCY, currency);
+        } catch (_err) {
+          // Игнорируем ошибки хранилища в ограниченном режиме
+        }
+      }
+
+      /**
+       * Безопасная загрузка корзины из localStorage.
+       */
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.CART);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(
+            (item) =>
+              item &&
+              typeof item.productId === 'string' &&
+              Number.isInteger(item.quantity) &&
+              item.quantity > 0 &&
+              PRODUCTS.some((p) => p.id === item.productId)
+          );
+        } catch (_err) {
+          return [];
+        }
+      }
+
+      /**
+       * Безопасное сохранение корзины.
+       */
+      function saveCart(cart) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+        } catch (_err) {
+          // Игнорируем ошибки хранилища в ограниченном режиме
+        }
+      }
+
+      /**
+       * Форматирование цены в USD или UZS.
+       */
+      function formatPrice(usdAmount) {
+        if (state.currency === 'UZS') {
+          const uzsValue = Math.round((usdAmount * USD_TO_UZS_RATE) / 1000) * 1000;
+          return `${uzsValue.toLocaleString('ru-RU')} сум`;
+        }
+        return `$${usdAmount.toLocaleString('en-US')}`;
+      }
+
+      /**
+       * Генерация SVG-иконки для категории товара.
+       */
+      function getCategorySvg(category, accentColor = '#00f0ff') {
+        switch (category) {
+          case 'laptops':
+            return `
+              <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="14" width="44" height="28" rx="4" stroke="${accentColor}" stroke-width="2.4" fill="#0f172a"/>
+                <rect x="15" y="19" width="34" height="18" rx="1.5" fill="${accentColor}" fill-opacity="0.12"/>
+                <path d="M5 46H59L55 50H9L5 46Z" fill="${accentColor}" fill-opacity="0.35" stroke="${accentColor}" stroke-width="2"/>
+              </svg>`;
+          case 'audio':
+            return `
+              <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 34V28C16 19.1634 23.1634 12 32 12C40.8366 12 48 19.1634 48 28V34" stroke="${accentColor}" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="12" y="32" width="9" height="16" rx="4.5" fill="${accentColor}" fill-opacity="0.2" stroke="${accentColor}" stroke-width="2.2"/>
+                <rect x="43" y="32" width="9" height="16" rx="4.5" fill="${accentColor}" fill-opacity="0.2" stroke="${accentColor}" stroke-width="2.2"/>
+              </svg>`;
+          case 'wearables':
+            return `
+              <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 14V8H40V14" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M24 50V56H40V50" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="18" y="14" width="28" height="36" rx="9" fill="#0f172a" stroke="${accentColor}" stroke-width="2.4"/>
+                <circle cx="32" cy="32" r="8" stroke="${accentColor}" stroke-width="2" stroke-dasharray="3 3"/>
+              </svg>`;
+          case 'smartphones':
+          default:
+            return `
+              <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="8" width="28" height="48" rx="6" fill="#0f172a" stroke="${accentColor}" stroke-width="2.4"/>
+                <rect x="22" y="13" width="20" height="36" rx="2" fill="${accentColor}" fill-opacity="0.12"/>
+                <circle cx="32" cy="52" r="1.8" fill="${accentColor}"/>
+              </svg>`;
+        }
+      }
+
+      /**
+       * Показ короткого уведомления внизу экрана.
+       */
+      function showToast(message) {
+        dom.toastMessage.textContent = message;
+        dom.toastBanner.classList.remove('opacity-0', 'translate-y-3');
+        dom.toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toastBanner.classList.add('opacity-0', 'translate-y-3');
+          dom.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2300);
+      }
+
+      /**
+       * Рендер вкладок фильтрации по категориям.
+       */
+      function renderCategoryTabs() {
+        dom.categoryTabs.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = state.category === cat.id;
+          const activeClasses = isActive
+            ? 'bg-cyan-400/20 text-cyan-300 border-cyan-400 shadow-neon'
+            : 'bg-slate-900/75 text-slate-400 hover:text-slate-100 border-slate-800 hover:border-slate-600';
+
+          return `
+            <button
+              type="button"
+              data-category="${cat.id}"
+              class="category-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition cursor-pointer ${activeClasses}"
+            >
+              ${cat.label}
+            </button>
+          `;
+        }).join('');
+      }
+
+      /**
+       * Фильтрация товаров по выбранной категории и поисковому запросу.
+       */
+      function getFilteredProducts() {
+        const query = state.search.trim().toLowerCase();
+        return PRODUCTS.filter((product) => {
+          const matchesCategory = state.category === 'all' || product.category === state.category;
+          if (!matchesCategory) return false;
+          if (!query) return true;
+
+          const searchableText = [
+            product.name,
+            product.categoryLabel,
+            product.description,
+            product.specs.ram,
+            product.specs.storage,
+            product.specs.display,
+            product.specs.extra,
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return searchableText.includes(query);
+        });
+      }
+
+      /**
+       * Рендер сетки товаров.
+       */
+      function renderProducts() {
+        const filtered = getFilteredProducts();
+        const activeCategoryObj = CATEGORIES.find((c) => c.id === state.category);
+        dom.catalogHeading.textContent =
+          activeCategoryObj && activeCategoryObj.id !== 'all'
+            ? activeCategoryObj.label
+            : 'Все товары';
+
+        dom.resultsCount.textContent = `Показано товаров: ${filtered.length}`;
+        dom.clearSearchBtn.classList.toggle('hidden', state.search.trim().length === 0);
+
+        if (filtered.length === 0) {
+          dom.productGrid.innerHTML = '';
+          dom.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        dom.emptyState.classList.add('hidden');
+
+        dom.productGrid.innerHTML = filtered
+          .map((product) => {
+            const stockBadgeClass = product.inStock
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+              : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+
+            const addBtnDisabled = product.inStock ? '' : 'opacity-50 cursor-not-allowed';
+            const addBtnLabel = product.inStock ? 'В корзину' : 'Нет в наличии';
+
+            return `
+              <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <!-- Верхняя строка: категория и статус наличия -->
+                  <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-900/90 text-cyan-300 border border-slate-700/80">
+                      ${product.categoryLabel}
+                    </span>
+                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${stockBadgeClass}">
+                      ${product.stockText}
+                    </span>
+                  </div>
+
+                  <!-- Визуальный блок товара (нажатие открывает быстрый просмотр) -->
+                  <button
+                    type="button"
+                    data-quick-view="${product.id}"
+                    class="w-full h-36 rounded-xl bg-gradient-to-br from-slate-900/90 via-slate-950 to-cyan-950/20 border border-slate-800/90 hover:border-cyan-400/40 flex items-center justify-center mb-4 transition cursor-pointer group"
+                    title="Быстрый просмотр: ${product.name}"
+                  >
+                    <div class="group-hover:scale-110 transition-transform duration-200">
+                      ${getCategorySvg(product.category, product.accentColor)}
+                    </div>
+                  </button>
+
+                  <!-- Название и краткие характеристики -->
+                  <h3 class="text-lg font-bold text-white mb-2 leading-snug">${product.name}</h3>
+
+                  <div class="grid grid-cols-2 gap-1.5 text-xs text-slate-300 mb-4">
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800/80 truncate" title="${product.specs.ram}">
+                      <span class="text-slate-500">RAM:</span> ${product.specs.ram}
+                    </div>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800/80 truncate" title="${product.specs.storage}">
+                      <span class="text-slate-500">Память:</span> ${product.specs.storage}
+                    </div>
+                    <div class="col-span-2 px-2.5 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800/80 truncate" title="${product.specs.display}">
+                      <span class="text-slate-500">Экран:</span> ${product.specs.display}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Цена и кнопки действий -->
+                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-[11px] text-slate-400">Цена</span>
+                    <span class="text-lg font-extrabold text-cyan-300">${formatPrice(product.priceUsd)}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-quick-view="${product.id}"
+                      class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-400/50 transition cursor-pointer"
+                    >
+                      Детали
+                    </button>
+                    <button
+                      type="button"
+                      data-add-to-cart="${product.id}"
+                      ${product.inStock ? '' : 'disabled'}
+                      class="btn-neon px-3.5 py-2.5 rounded-xl text-xs cursor-pointer ${addBtnDisabled}"
+                    >
+                      ${addBtnLabel}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      /**
+       * Обновление цены в Hero-блоке при смене валюты.
+       */
+      function updateHeroPrice() {
+        const flagship = PRODUCTS[0];
+        dom.heroPriceLabel.textContent = formatPrice(flagship.priceUsd);
+      }
+
+      /**
+       * Обновление внешнего вида переключателя валют.
+       */
+      function updateCurrencyButtons() {
+        const isUsd = state.currency === 'USD';
+        dom.currencyUsdBtn.className = isUsd
+          ? 'px-2.5 py-1.5 rounded-lg bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 transition cursor-pointer'
+          : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer';
+
+        dom.currencyUzsBtn.className = !isUsd
+          ? 'px-2.5 py-1.5 rounded-lg bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 transition cursor-pointer'
+          : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer';
+      }
+
+      /**
+       * Добавление товара в корзину.
+       */
+      function addToCart(productId, qtyToAdd = 1) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        if (!product.inStock) {
+          showToast('Этот товар сейчас недоступен для быстрой покупки');
+          return;
+        }
+
+        const existing = state.cart.find((item) => item.productId === productId);
+        if (existing) {
+          existing.quantity += qtyToAdd;
+        } else {
+          state.cart.push({ productId, quantity: qtyToAdd });
+        }
+
+        saveCart(state.cart);
+        renderCart();
+
+        // Скрываем старое подтверждение заказа при добавлении новых позиций
+        dom.orderConfirmationBox.classList.add('hidden');
+
+        // Анимация бейджа корзины
+        dom.cartBadge.classList.add('scale-125');
+        setTimeout(() => dom.cartBadge.classList.remove('scale-125'), 180);
+
+        showToast(`Добавлено: ${product.name}`);
+      }
+
+      /**
+       * Изменение количества товара в корзине.
+       */
+      function updateCartQuantity(productId, delta) {
+        const idx = state.cart.findIndex((item) => item.productId === productId);
+        if (idx === -1) return;
+
+        const nextQty = state.cart[idx].quantity + delta;
+        if (nextQty <= 0) {
+          state.cart.splice(idx, 1);
+        } else {
+          state.cart[idx].quantity = nextQty;
+        }
+
+        saveCart(state.cart);
+        renderCart();
+      }
+
+      /**
+       * Удаление товара из корзины.
+       */
+      function removeFromCart(productId) {
+        state.cart = state.cart.filter((item) => item.productId !== productId);
+        saveCart(state.cart);
+        renderCart();
+      }
+
+      /**
+       * Расчёт общей суммы в USD.
+       */
+      function calculateSubtotalUsd() {
+        return state.cart.reduce((sum, item) => {
+          const product = PRODUCTS.find((p) => p.id === item.productId);
+          return product ? sum + product.priceUsd * item.quantity : sum;
+        }, 0);
+      }
+
+      /**
+       * Рендер содержимого корзины и счётчиков.
+       */
+      function renderCart() {
+        const totalItems = state.cart.reduce((acc, item) => acc + item.quantity, 0);
+        dom.cartBadge.textContent = String(totalItems);
+        dom.drawerItemCount.textContent = `${totalItems} шт.`;
+
+        const subtotalUsd = calculateSubtotalUsd();
+        dom.cartSubtotal.textContent = formatPrice(subtotalUsd);
+
+        dom.toggleCheckoutBtn.disabled = state.cart.length === 0;
+        if (state.cart.length === 0) {
+          state.checkoutOpen = false;
+          dom.checkoutForm.classList.add('hidden');
+        }
+
+        if (state.cart.length === 0) {
+          dom.cartItemsContainer.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+              <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 mb-3">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-300 mb-1">Корзина пока пуста</p>
+              <p class="text-xs text-slate-500">Выберите смартфон или гаджет из каталога, чтобы оформить заказ.</p>
+            </div>
+          `;
+          return;
+        }
+
+        dom.cartItemsContainer.innerHTML = state.cart
+          .map((item) => {
+            const product = PRODUCTS.find((p) => p.id === item.productId);
+            if (!product) return '';
+            const lineTotal = formatPrice(product.priceUsd * item.quantity);
+
+            return `
+              <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                  <div class="scale-75">
+                    ${getCategorySvg(product.category, product.accentColor)}
+                  </div>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-bold text-white truncate">${product.name}</h4>
+                    <button
+                      type="button"
+                      data-remove-item="${product.id}"
+                      title="Удалить позицию"
+                      aria-label="Удалить ${product.name}"
+                      class="text-slate-500 hover:text-rose-400 p-1 rounded-lg transition cursor-pointer shrink-0"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <p class="text-xs text-slate-400 truncate mb-2">${product.specs.ram} • ${product.specs.storage}</p>
+
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="inline-flex items-center rounded-xl bg-slate-950 border border-slate-700/90">
+                      <button
+                        type="button"
+                        data-qty-delta="-1"
+                        data-product-id="${product.id}"
+                        aria-label="Уменьшить количество"
+                        class="w-7 h-7 flex items-center justify-center text-slate-300 hover:text-cyan-300 transition cursor-pointer"
+                      >
+                        −
+                      </button>
+                      <span class="px-2.5 text-xs font-bold text-white">${item.quantity}</span>
+                      <button
+                        type="button"
+                        data-qty-delta="1"
+                        data-product-id="${product.id}"
+                        aria-label="Увеличить количество"
+                        class="w-7 h-7 flex items-center justify-center text-slate-300 hover:text-cyan-300 transition cursor-pointer"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <span class="text-sm font-extrabold text-cyan-300">${lineTotal}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      /**
+       * Открытие выдвижной корзины.
+       */
+      function openCart() {
+        dom.cartBackdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          dom.cartDrawer.classList.remove('translate-x-full');
+        });
+      }
+
+      /**
+       * Закрытие выдвижной корзины.
+       */
+      function closeCart() {
+        dom.cartDrawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          dom.cartBackdrop.classList.add('hidden');
+        }, 280);
+      }
+
+      /**
+       * Открытие модального окна быстрого просмотра товара.
+       */
+      function openQuickView(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        state.activeModalProductId = product.id;
+
+        dom.modalVisualBox.innerHTML = `
+          <div class="scale-125">
+            ${getCategorySvg(product.category, product.accentColor)}
+          </div>
+        `;
+        dom.modalCategoryBadge.textContent = product.categoryLabel;
+        dom.modalStockBadge.textContent = product.stockText;
+        dom.modalStockBadge.className = product.inStock
+          ? 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+          : 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35';
+
+        dom.modalTitle.textContent = product.name;
+        dom.modalDescription.textContent = product.description;
+        dom.modalPrice.textContent = formatPrice(product.priceUsd);
+
+        dom.modalSpecsList.innerHTML = [
+          { label: 'Память RAM', value: product.specs.ram },
+          { label: 'Накопитель', value: product.specs.storage },
+          { label: 'Дисплей', value: product.specs.display },
+          { label: 'Особенности', value: product.specs.extra },
+        ]
+          .map(
+            (spec) => `
+            <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+              <span class="block text-[11px] text-slate-400">${spec.label}</span>
+              <span class="text-xs font-semibold text-slate-100">${spec.value}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        dom.modalAddToCartBtn.disabled = !product.inStock;
+        dom.modalAddToCartBtn.textContent = product.inStock ? 'Добавить в корзину' : 'Нет в наличии';
+        dom.modalAddToCartBtn.classList.toggle('opacity-50', !product.inStock);
+        dom.modalAddToCartBtn.classList.toggle('cursor-not-allowed', !product.inStock);
+
+        dom.quickViewModal.classList.remove('hidden');
+        dom.quickViewModal.classList.add('flex');
+      }
+
+      /**
+       * Закрытие модального окна быстрого просмотра.
+       */
+      function closeQuickView() {
+        state.activeModalProductId = null;
+        dom.quickViewModal.classList.add('hidden');
+        dom.quickViewModal.classList.remove('flex');
+      }
+
+      /**
+       * Переключение валюты между USD и UZS с перерисовкой всех цен.
+       */
+      function setCurrency(nextCurrency) {
+        if (state.currency === nextCurrency) return;
+        state.currency = nextCurrency;
+        saveCurrency(nextCurrency);
+        updateCurrencyButtons();
+        updateHeroPrice();
+        renderProducts();
+        renderCart();
+        if (state.activeModalProductId) {
+          const active = PRODUCTS.find((p) => p.id === state.activeModalProductId);
+          if (active) dom.modalPrice.textContent = formatPrice(active.priceUsd);
+        }
+        showToast(`Валюта переключена на ${nextCurrency}`);
+      }
+
+      /**
+       * Привязка обработчиков событий.
+       */
+      function bindEvents() {
+        // Выбор категории
+        dom.categoryTabs.addEventListener('click', (event) => {
+          const tab = event.target.closest('.category-tab');
+          if (!tab) return;
+          state.category = tab.dataset.category || 'all';
+          renderCategoryTabs();
+          renderProducts();
+        });
+
+        // Поиск в реальном времени
+        dom.searchInput.addEventListener('input', (event) => {
+          state.search = event.target.value;
+          renderProducts();
+        });
+
+        // Очистка строки поиска
+        dom.clearSearchBtn.addEventListener('click', () => {
+          state.search = '';
+          dom.searchInput.value = '';
+          renderProducts();
+          dom.searchInput.focus();
+        });
+
+        // Сброс фильтров из пустого состояния
+        dom.resetFiltersBtn.addEventListener('click', () => {
+          state.category = 'all';
+          state.search = '';
+          dom.searchInput.value = '';
+          renderCategoryTabs();
+          renderProducts();
+        });
+
+        // Переключение валюты
+        dom.currencyUsdBtn.addEventListener('click', () => setCurrency('USD'));
+        dom.currencyUzsBtn.addEventListener('click', () => setCurrency('UZS'));
+
+        // Кнопки Hero-баннера
+        dom.heroBuyBtn.addEventListener('click', () => {
+          addToCart(PRODUCTS[0].id, 1);
+          openCart();
+        });
+
+        dom.heroDetailsBtn.addEventListener('click', () => {
+          openQuickView(PRODUCTS[0].id);
+        });
+
+        // Делегирование кликов по сетке товаров
+        dom.productGrid.addEventListener('click', (event) => {
+          const quickViewBtn = event.target.closest('[data-quick-view]');
+          if (quickViewBtn) {
+            openQuickView(quickViewBtn.dataset.quickView);
+            return;
+          }
+
+          const addBtn = event.target.closest('[data-add-to-cart]');
+          if (addBtn) {
+            addToCart(addBtn.dataset.addToCart, 1);
+          }
+        });
+
+        // Модальное окно быстрого просмотра
+        dom.closeModalBtn.addEventListener('click', closeQuickView);
+        dom.quickViewModal.addEventListener('click', (event) => {
+          if (event.target === dom.quickViewModal) closeQuickView();
+        });
+
+        dom.modalAddToCartBtn.addEventListener('click', () => {
+          if (!state.activeModalProductId) return;
+          addToCart(state.activeModalProductId, 1);
+          closeQuickView();
+          openCart();
+        });
+
+        // Корзина и управление количеством
+        dom.openCartBtn.addEventListener('click', openCart);
+        dom.closeCartBtn.addEventListener('click', closeCart);
+        dom.cartBackdrop.addEventListener('click', closeCart);
+
+        dom.cartItemsContainer.addEventListener('click', (event) => {
+          const qtyBtn = event.target.closest('[data-qty-delta]');
+          if (qtyBtn) {
+            const productId = qtyBtn.dataset.productId;
+            const delta = Number(qtyBtn.dataset.qtyDelta);
+            updateCartQuantity(productId, delta);
+            return;
+          }
+
+          const removeBtn = event.target.closest('[data-remove-item]');
+          if (removeBtn) {
+            removeFromCart(removeBtn.dataset.removeItem);
+          }
+        });
+
+        // Показ формы оформления заказа
+        dom.toggleCheckoutBtn.addEventListener('click', () => {
+          if (state.cart.length === 0) return;
+          state.checkoutOpen = !state.checkoutOpen;
+          dom.checkoutForm.classList.toggle('hidden', !state.checkoutOpen);
+          dom.orderConfirmationBox.classList.add('hidden');
+        });
+
+        // Отправка формы оформления заказа
+        dom.checkoutForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (state.cart.length === 0) return;
+
+          const nameInput = document.getElementById('customerName');
+          const phoneInput = document.getElementById('customerPhone');
+          const addressInput = document.getElementById('customerAddress');
+
+          const customerName = nameInput.value.trim();
+          const customerPhone = phoneInput.value.trim();
+          const customerAddress = addressInput.value.trim();
+
+          if (!customerName || !customerPhone || !customerAddress) {
+            showToast('Пожалуйста, заполните все поля доставки');
+            return;
+          }
+
+          const orderNumber = `NX-${Math.floor(100000 + Math.random() * 900000)}`;
+          const totalFormatted = formatPrice(calculateSubtotalUsd());
+
+          // Очищаем корзину и сбрасываем форму
+          state.cart = [];
+          state.checkoutOpen = false;
+          saveCart(state.cart);
+          renderCart();
+
+          dom.checkoutForm.reset();
+          dom.checkoutForm.classList.add('hidden');
+          dom.orderConfirmationDetails.textContent = `Номер заказа #${orderNumber}. Получатель: ${customerName} (${customerPhone}). Сумма: ${totalFormatted}. Доставка по адресу: ${customerAddress}.`;
+          dom.orderConfirmationBox.classList.remove('hidden');
+
+          showToast(`Заказ #${orderNumber} подтверждён`);
+        });
+
+        // Закрытие модального окна или корзины по клавише Escape
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            if (!dom.quickViewModal.classList.contains('hidden')) {
+              closeQuickView();
+            } else if (!dom.cartDrawer.classList.contains('translate-x-full')) {
+              closeCart();
+            }
+          }
+        });
+      }
+
+      /**
+       * Инициализация приложения при загрузке страницы.
+       */
+      function init() {
+        updateCurrencyButtons();
+        updateHeroPrice();
+        renderCategoryTabs();
+        renderProducts();
+        renderCart();
+        bindEvents();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

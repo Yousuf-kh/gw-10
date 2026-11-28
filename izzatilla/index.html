@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPro Service — Zamonaviy Avtoservis Markazi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome ikonkalar uchun -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#0B0F19',
+                            800: '#111827',
+                            700: '#1F2937',
+                        },
+                        accent: {
+                            500: '#F97316', // Olovrang
+                            600: '#EA580C',
+                            yellow: '#FACC15'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans antialiased selection:bg-accent-500 selection:text-white">
+
+    <!-- 1. YUQORI NAVIGATSIYA PANELI (HEADER) -->
+    <header class="fixed w-full top-0 z-50 bg-dark-900/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#bosh-sahifa" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-accent-500 to-yellow-500 rounded-xl flex items-center justify-center text-dark-900 font-bold text-xl shadow-lg shadow-accent-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-white">AUTO<span class="text-accent-500">PRO</span></span>
+                        <span class="block text-[10px] text-gray-400 tracking-widest uppercase">Avtoservis Markazi</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menyu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#bosh-sahifa" class="text-sm font-medium text-gray-300 hover:text-accent-500 transition-colors">Bosh sahifa</a>
+                    <a href="#xizmatlar" class="text-sm font-medium text-gray-300 hover:text-accent-500 transition-colors">Xizmatlar</a>
+                    <a href="#afzalliklar" class="text-sm font-medium text-gray-300 hover:text-accent-500 transition-colors">Biz haqimizda</a>
+                    <a href="#narxlar" class="text-sm font-medium text-gray-300 hover:text-accent-500 transition-colors">Narxlar</a>
+                    <a href="#aloqa" class="text-sm font-medium text-gray-300 hover:text-accent-500 transition-colors">Aloqa</a>
+                    <a href="#navbat" class="px-5 py-2.5 bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold rounded-xl shadow-lg shadow-accent-500/25 transition-all transform hover:-translate-y-0.5">
+                        Navbatga yozilish
+                    </a>
+                </nav>
+
+                <!-- Mobil menyu tugmasi -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menyu Ochiladigan Ro'yxat -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-gray-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#bosh-sahifa" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-accent-500">Bosh sahifa</a>
+            <a href="#xizmatlar" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-accent-500">Xizmatlar</a>
+            <a href="#afzalliklar" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-accent-500">Biz haqimizda</a>
+            <a href="#narxlar" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-accent-500">Narxlar</a>
+            <a href="#aloqa" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-accent-500">Aloqa</a>
+            <div class="pt-2">
+                <a href="#navbat" class="block w-full text-center px-5 py-3 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-xl">
+                    Navbatga yozilish
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO BO'LIMI -->
+    <section id="bosh-sahifa" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Orqa fon dekoratsiyasi -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/0B0F19/1F2937?text=AutoPro+Service'" 
+                 alt="Avtoservis ustaxonasi" 
+                 class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/80 to-dark-900/60"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-dark-800/90 border border-gray-700 text-accent-500 text-xs font-semibold uppercase tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                    <span>Toshkentdagi №1 Professional Avtoservis</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                    Avtomobilingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-yellow-400">ishonchli va tezkor</span> texnik xizmat
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl">
+                    Zamonaviy kompyuter diagnostikasi, dvigatelni mukammal ta'mirlash va barcha turdagi ehtiyot qismlar. Biz sizning vaqtingiz va xavfsizligingizni qadrlaymiz.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#navbat" class="inline-flex justify-center items-center px-8 py-4 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-orange-700 text-white font-bold rounded-xl shadow-xl shadow-accent-500/30 transition-all transform hover:-translate-y-1 text-base">
+                        <i class="fa-regular fa-calendar-check mr-2.5 text-lg"></i>
+                        Navbatga yozilish
+                    </a>
+                    <a href="#xizmatlar" class="inline-flex justify-center items-center px-8 py-4 bg-dark-800 hover:bg-dark-700 text-white font-semibold rounded-xl border border-gray-700 transition-all text-base">
+                        Xizmatlar bilan tanishish
+                    </a>
+                </div>
+
+                <!-- Qisqa statistika -->
+                <div class="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-gray-800/80 max-w-xl">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">12+</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Yillik tajriba</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-accent-500">15,000+</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Mamnun mijozlar</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Ish kafolati</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. XIZMATLAR BO'LIMI -->
+    <section id="xizmatlar" class="py-20 bg-dark-800/50 border-y border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">Bizning xizmatlar</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Keng turdagi avtoservis xizmatlari</h2>
+                <p class="text-gray-400">Har qanday murakkablikdagi nosozliklarni zamonaviy uskunalar yordamida tez va sifatli bartaraf etamiz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Xizmat 1 -->
+                <div class="bg-dark-800 border border-gray-700/70 rounded-2xl p-8 hover:border-accent-500/60 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="w-14 h-14 bg-accent-500/10 text-accent-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Dvigatel ta'mirlash</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                        Benzin va dizel dvigatellarini kapital ta'mirlash, GRM zanjiri va kamarlarini almashtirish, silindrlar blokini tiklash.
+                    </p>
+                    <a href="#navbat" onclick="selectService('Dvigatel ta\'mirlash')" class="inline-flex items-center text-sm font-semibold text-accent-500 hover:text-yellow-400">
+                        Buyurtma berish <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Xizmat 2 -->
+                <div class="bg-dark-800 border border-gray-700/70 rounded-2xl p-8 hover:border-accent-500/60 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="w-14 h-14 bg-accent-500/10 text-accent-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-laptop-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Kompyuter diagnostikasi</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                        Eng so'nggi litsenziyalangan skanerlar yordamida barcha elektron tizimlar, datchiklar va boshqaruv bloklarini aniq tekshirish.
+                    </p>
+                    <a href="#navbat" onclick="selectService('Kompyuter diagnostikasi')" class="inline-flex items-center text-sm font-semibold text-accent-500 hover:text-yellow-400">
+                        Buyurtma berish <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Xizmat 3 -->
+                <div class="bg-dark-800 border border-gray-700/70 rounded-2xl p-8 hover:border-accent-500/60 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="w-14 h-14 bg-accent-500/10 text-accent-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-oil-can"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Moy almashtirish</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                        Dvigatel va uzatmalar qutisi (AKPP/MKPP) moylarini original filtrlar bilan birga tezkor va toza almashtirish xizmati.
+                    </p>
+                    <a href="#navbat" onclick="selectService('Moy almashtirish')" class="inline-flex items-center text-sm font-semibold text-accent-500 hover:text-yellow-400">
+                        Buyurtma berish <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Xizmat 4 -->
+                <div class="bg-dark-800 border border-gray-700/70 rounded-2xl p-8 hover:border-accent-500/60 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="w-14 h-14 bg-accent-500/10 text-accent-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Tormoz tizimi</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                        Tormoz kolodkalari va disklarini almashtirish, supportlarga texnik xizmat ko'rsatish hamda ABS tizimini sozlash.
+                    </p>
+                    <a href="#navbat" onclick="selectService('Tormoz tizimi')" class="inline-flex items-center text-sm font-semibold text-accent-500 hover:text-yellow-400">
+                        Buyurtma berish <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Xizmat 5 -->
+                <div class="bg-dark-800 border border-gray-700/70 rounded-2xl p-8 hover:border-accent-500/60 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="w-14 h-14 bg-accent-500/10 text-accent-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-car-burst"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Kuzov ishlari</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                        YTHdan keyingi tiklash, geometriyani to'g'rilash, maxsus kamerada sifatli bo'yash va kuzovni jilolash (polirovka).
+                    </p>
+                    <a href="#navbat" onclick="selectService('Kuzov ishlari')" class="inline-flex items-center text-sm font-semibold text-accent-500 hover:text-yellow-400">
+                        Buyurtma berish <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Xizmat 6 -->
+                <div class="bg-dark-800 border border-gray-700/70 rounded-2xl p-8 hover:border-accent-500/60 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="w-14 h-14 bg-accent-500/10 text-accent-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-dharmachakra"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Shina montaj</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                        Mavsumiy shinalarni almashtirish, kompyuterlashtirilgan balansirovka va 3D razval-sxojdeniye sozlash xizmatlari.
+                    </p>
+                    <a href="#navbat" onclick="selectService('Shina montaj')" class="inline-flex items-center text-sm font-semibold text-accent-500 hover:text-yellow-400">
+                        Buyurtma berish <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. AFZALLIKLARIMIZ BO'LIMI -->
+    <section id="afzalliklar" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">Nega aynan biz?</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6">Sizning avtomobilingiz ishonchli qo'llarda</h2>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        AutoPro Service markazida har bir avtomobilga individual yondashiladi. Biz ortiqcha xizmatlarni tiqishtirmaymiz — faqat haqiqiy nosozlikni aniqlaymiz va halol narxlarda bartaraf etamiz.
+                    </p>
+                    <div class="p-6 bg-gradient-to-br from-dark-800 to-dark-700 border border-gray-700 rounded-2xl">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-full bg-yellow-400/20 text-yellow-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Mijozlar uchun qulay kutish zali</h4>
+                                <p class="text-sm text-gray-400 mt-0.5">Bepul Wi-Fi, issiq qahva va ta'mirlash jarayonini kuzatish imkoniyati.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Afzallik 1 -->
+                    <div class="bg-dark-800/80 border border-gray-800 p-6 rounded-2xl">
+                        <div class="w-12 h-12 rounded-xl bg-accent-500/15 text-accent-500 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Tajribali ustalar</h3>
+                        <p class="text-sm text-gray-400">Kamida 8-12 yillik ish tajribasiga ega sertifikatlangan avto-mexanik va elektriklar jamoasi.</p>
+                    </div>
+
+                    <!-- Afzallik 2 -->
+                    <div class="bg-dark-800/80 border border-gray-800 p-6 rounded-2xl">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-500/15 text-yellow-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Kafolatlangan xizmat</h3>
+                        <p class="text-sm text-gray-400">Barcha bajarilgan ta'mirlash ishlari va o'rnatilgan ehtiyot qismlar uchun 6 oygacha rasmiy kafolat.</p>
+                    </div>
+
+                    <!-- Afzallik 3 -->
+                    <div class="bg-dark-800/80 border border-gray-800 p-6 rounded-2xl">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Tezkor diagnostika</h3>
+                        <p class="text-sm text-gray-400">Avtomobilning umumiy texnik holatini atigi 20-30 daqiqa ichida to'liq tekshirib beramiz.</p>
+                    </div>
+
+                    <!-- Afzallik 4 -->
+                    <div class="bg-dark-800/80 border border-gray-800 p-6 rounded-2xl">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Zamonaviy uskunalar</h3>
+                        <p class="text-sm text-gray-400">Yevropa va Yaponiya standartlariga javob beruvchi eng so'nggi ko'targich va stendlar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. NARXLAR JADVALI -->
+    <section id="narxlar" class="py-20 bg-dark-800/50 border-y border-gray-800/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">Shaffof narxlar</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Asosiy xizmatlar narxlari</h2>
+                <p class="text-gray-400 text-sm">Narxlar avtomobil rusumi va ish hajmiga qarab biroz farq qilishi mumkin. Aniq narx diagnostikadan so'ng aytiladi.</p>
+            </div>
+
+            <div class="bg-dark-800 border border-gray-700 rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-dark-700/80 border-b border-gray-700 text-gray-200 text-xs uppercase tracking-wider">
+                                <th class="py-4 px-6 font-bold">Xizmat nomi</th>
+                                <th class="py-4 px-6 font-bold hidden sm:table-cell">Taxminiy vaqt</th>
+                                <th class="py-4 px-6 font-bold text-right">Narxi (so'mda)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700/70 text-sm">
+                            <tr class="hover:bg-dark-700/40 transition-colors">
+                                <td class="py-4 px-6 font-medium text-white">Kompyuter diagnostikasi (to'liq)</td>
+                                <td class="py-4 px-6 text-gray-400 hidden sm:table-cell">20 - 30 daqiqa</td>
+                                <td class="py-4 px-6 text-right font-bold text-accent-500">100,000 so'mdan</td>
+                            </tr>
+                            <tr class="hover:bg-dark-700/40 transition-colors">
+                                <td class="py-4 px-6 font-medium text-white">Dvigatel moyi va filtrini almashtirish</td>
+                                <td class="py-4 px-6 text-gray-400 hidden sm:table-cell">30 daqiqa</td>
+                                <td class="py-4 px-6 text-right font-bold text-accent-500">80,000 so'mdan</td>
+                            </tr>
+                            <tr class="hover:bg-dark-700/40 transition-colors">
+                                <td class="py-4 px-6 font-medium text-white">Old yoki orqa tormoz kolodkalarini almashtirish</td>
+                                <td class="py-4 px-6 text-gray-400 hidden sm:table-cell">45 daqiqa</td>
+                                <td class="py-4 px-6 text-right font-bold text-accent-500">120,000 so'mdan</td>
+                            </tr>
+                            <tr class="hover:bg-dark-700/40 transition-colors">
+                                <td class="py-4 px-6 font-medium text-white">3D Razval-sxojdeniye sozlash</td>
+                                <td class="py-4 px-6 text-gray-400 hidden sm:table-cell">40 daqiqa</td>
+                                <td class="py-4 px-6 text-right font-bold text-accent-500">150,000 so'mdan</td>
+                            </tr>
+                            <tr class="hover:bg-dark-700/40 transition-colors">
+                                <td class="py-4 px-6 font-medium text-white">Xodovoy (yurish qismi) diagnostikasi</td>
+                                <td class="py-4 px-6 text-gray-400 hidden sm:table-cell">30 daqiqa</td>
+                                <td class="py-4 px-6 text-right font-bold text-accent-500">70,000 so'mdan</td>
+                            </tr>
+                            <tr class="hover:bg-dark-700/40 transition-colors">
+                                <td class="py-4 px-6 font-medium text-white">Shina montaj va balansirovka (4 ta g'ildirak)</td>
+                                <td class="py-4 px-6 text-gray-400 hidden sm:table-cell">40 daqiqa</td>
+                                <td class="py-4 px-6 text-right font-bold text-accent-500">140,000 so'mdan</td>
+                            </tr>
+                            <tr class="hover:bg-dark-700/40 transition-colors">
+                                <td class="py-4 px-6 font-medium text-white">Dvigatelni kapital ta'mirlash</td>
+                                <td class="py-4 px-6 text-gray-400 hidden sm:table-cell">2 - 5 kun</td>
+                                <td class="py-4 px-6 text-right font-bold text-accent-500">2,500,000 so'mdan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ONLAYN NAVBATGA YOZILISH FORMASI -->
+    <section id="navbat" class="py-20 bg-dark-900 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-accent-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-dark-800 border border-gray-700 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                <div class="text-center mb-10">
+                    <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">Vaqtingizni tejang</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-2">Onlayn navbatga yozilish</h2>
+                    <p class="text-gray-400 text-sm mt-2">Ma'lumotlaringizni qoldiring, operatorimiz 10 daqiqa ichida siz bilan bog'lanib vaqtni tasdiqlaydi.</p>
+                </div>
+
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Ism -->
+                        <div>
+                            <label for="client-name" class="block text-sm font-medium text-gray-300 mb-2">Ismingiz *</label>
+                            <input type="text" id="client-name" required placeholder="Masalan: Sardor" 
+                                class="w-full px-4 py-3.5 bg-dark-900 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-colors">
+                        </div>
+
+                        <!-- Telefon raqam -->
+                        <div>
+                            <label for="client-phone" class="block text-sm font-medium text-gray-300 mb-2">Telefon raqamingiz *</label>
+                            <input type="tel" id="client-phone" required placeholder="+998 90 123 45 67" 
+                                class="w-full px-4 py-3.5 bg-dark-900 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-colors">
+                        </div>
+
+                        <!-- Avtomobil modeli -->
+                        <div>
+                            <label for="car-model" class="block text-sm font-medium text-gray-300 mb-2">Avtomobil modeli *</label>
+                            <input type="text" id="car-model" required placeholder="Masalan: Chevrolet Malibu 2" 
+                                class="w-full px-4 py-3.5 bg-dark-900 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-colors">
+                        </div>
+
+                        <!-- Xizmat turi -->
+                        <div>
+                            <label for="service-type" class="block text-sm font-medium text-gray-300 mb-2">Xizmat turi *</label>
+                            <select id="service-type" required 
+                                class="w-full px-4 py-3.5 bg-dark-900 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-colors">
+                                <option value="Kompyuter diagnostikasi">Kompyuter diagnostikasi</option>
+                                <option value="Moy almashtirish">Moy almashtirish</option>
+                                <option value="Dvigatel ta'mirlash">Dvigatel ta'mirlash</option>
+                                <option value="Tormoz tizimi">Tormoz tizimi</option>
+                                <option value="Kuzov ishlari">Kuzov ishlari</option>
+                                <option value="Shina montaj">Shina montaj</option>
+                                <option value="Boshqa xizmat">Boshqa xizmat</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sana -->
+                    <div>
+                        <label for="booking-date" class="block text-sm font-medium text-gray-300 mb-2">Tashrif sanasi *</label>
+                        <input type="date" id="booking-date" required 
+                            class="w-full px-4 py-3.5 bg-dark-900 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-colors">
+                    </div>
+
+                    <!-- Yuborish tugmasi -->
+                    <button type="submit" 
+                        class="w-full py-4 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-orange-700 text-white font-bold rounded-xl shadow-lg shadow-accent-500/30 transition-all transform hover:-translate-y-0.5 text-base flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Navbatni band qilish</span>
+                    </button>
+                </form>
+
+                <!-- Tasdiqlovchi xabar bloki (alert() o'rniga chiroyli xabar oynasi) -->
+                <div id="confirmation-box" class="hidden mt-8 p-6 bg-emerald-950/80 border border-emerald-500/50 rounded-2xl text-emerald-100 animate-fade-in">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 text-dark-900 flex items-center justify-center text-xl shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-white">Arizangiz muvaffaqiyatli qabul qilindi!</h4>
+                            <p id="confirmation-details" class="text-sm text-emerald-200 mt-1.5 leading-relaxed"></p>
+                            <button type="button" onclick="resetForm()" class="mt-4 text-xs font-semibold uppercase tracking-wider text-emerald-400 hover:text-white underline">
+                                Yangi ariza qoldirish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ALOQA MA'LUMOTLARI VA FOOTER -->
+    <footer id="aloqa" class="bg-dark-950 border-t border-gray-800 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brend -->
+                <div>
+                    <a href="#bosh-sahifa" class="flex items-center space-x-3 mb-4">
+                        <div class="w-9 h-9 bg-accent-500 rounded-lg flex items-center justify-center text-dark-900 font-bold">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">AUTO<span class="text-accent-500">PRO</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Toshkent shahridagi zamonaviy avtoservis markazi. Sifat, tezlik va halollik — bizning asosiy tamoyilimiz.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#aloqa" aria-label="Telegram" class="w-10 h-10 rounded-lg bg-dark-800 hover:bg-accent-500 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-telegram text-lg"></i>
+                        </a>
+                        <a href="#aloqa" aria-label="Instagram" class="w-10 h-10 rounded-lg bg-dark-800 hover:bg-accent-500 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#aloqa" aria-label="YouTube" class="w-10 h-10 rounded-lg bg-dark-800 hover:bg-accent-500 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tezkor havolalar -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Bo'limlar</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#bosh-sahifa" class="hover:text-accent-500 transition-colors">Bosh sahifa</a></li>
+                        <li><a href="#xizmatlar" class="hover:text-accent-500 transition-colors">Xizmatlar</a></li>
+                        <li><a href="#afzalliklar" class="hover:text-accent-500 transition-colors">Afzalliklarimiz</a></li>
+                        <li><a href="#narxlar" class="hover:text-accent-500 transition-colors">Narxlar jadvali</a></li>
+                        <li><a href="#navbat" class="hover:text-accent-500 transition-colors">Navbatga yozilish</a></li>
+                    </ul>
+                </div>
+
+                <!-- Aloqa ma'lumotlari -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Aloqa</h4>
+                    <ul class="space-y-3.5 text-sm text-gray-400">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-accent-500 mt-1"></i>
+                            <span>Toshkent sh., Chilonzor tumani, Bunyodkor shoh ko'chasi, 45-uy</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-accent-500"></i>
+                            <a href="tel:+998712000000" class="hover:text-white transition-colors">+998 (71) 200-45-45</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-accent-500"></i>
+                            <span>info@autopro.uz</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Ish vaqti -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Ish vaqti</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Dushanba - Shanba:</span>
+                            <span class="text-white font-medium">08:30 - 20:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Yakshanba:</span>
+                            <span class="text-white font-medium">09:00 - 18:00</span>
+                        </li>
+                        <li class="pt-2">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2"></span> Hozir ochiq
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 AutoPro Service. Barcha huquqlar himoyalangan.</p>
+                <p class="mt-2 sm:mt-0">Toshkent, O'zbekiston</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interaktiv JavaScript -->
+    <script>
+        // Mobil menyuni ochish va yopish
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Mobil menyudagi havolaga bosilganda menyuni yopish
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Sana maydoniga bugungi sanani minimal qiymat qilib o'rnatish
+        const dateInput = document.getElementById('booking-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        // Xizmat kartochkasidan "Buyurtma berish" bosilganda formadagi xizmat turini avtomatik tanlash
+        function selectService(serviceName) {
+            const serviceSelect = document.getElementById('service-type');
+            for (let i = 0; i < serviceSelect.options.length; i++) {
+                if (serviceSelect.options[i].value === serviceName) {
+                    serviceSelect.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        // Formani yuborish va tasdiqlash xabarini ko'rsatish
+        const bookingForm = document.getElementById('booking-form');
+        const confirmationBox = document.getElementById('confirmation-box');
+        const confirmationDetails = document.getElementById('confirmation-details');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const car = document.getElementById('car-model').value.trim();
+            const service = document.getElementById('service-type').value;
+            const date = document.getElementById('booking-date').value;
+
+            confirmationDetails.innerHTML = `
+                Hurmatli <strong>${name}</strong>, sizning <strong>${car}</strong> avtomobilingiz uchun 
+                <strong>"${service}"</strong> xizmatiga <strong>${date}</strong> sanasiga navbat band qilindi. 
+                Tez orada <strong>${phone}</strong> raqamiga qo'ng'iroq qilamiz!
+            `;
+
+            bookingForm.classList.add('hidden');
+            confirmationBox.classList.remove('hidden');
+        });
+
+        // Yangi ariza qoldirish uchun formani qayta tiklash
+        function resetForm() {
+            bookingForm.reset();
+            dateInput.value = today;
+            confirmationBox.classList.add('hidden');
+            bookingForm.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

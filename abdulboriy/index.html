@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basketbol Dunyosi — Tezlik, Strategiya va Mahorat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            court: {
+              950: '#070b14',
+              900: '#0d1322',
+              800: '#151e33',
+              700: '#1f2b47',
+            },
+            hoop: {
+              500: '#FF6B00',
+              600: '#e05b00',
+              400: '#ff8533',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Basketbol maydoni naqshi va maxsus CSS bezaklari */
+    .court-grid {
+      background-color: #0d1322;
+      background-image:
+        radial-gradient(circle at 80% 25%, rgba(255, 107, 0, 0.16), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    .glass-card {
+      background: rgba(21, 30, 51, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 107, 0, 0.5);
+      box-shadow: 0 16px 32px -12px rgba(255, 107, 0, 0.22);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="court-grid text-slate-100 font-sans antialiased selection:bg-hoop-500 selection:text-white">
+
+  <!-- Navigatsiya paneli -->
+  <header class="sticky top-0 z-50 bg-court-950/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brend logotipi -->
+        <a href="#asosiy" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-xl bg-hoop-500 flex items-center justify-center shadow-lg shadow-hoop-500/30 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+            </svg>
+          </span>
+          <span class="font-extrabold text-lg tracking-tight text-white">
+            Basketbol <span class="text-hoop-500">Dunyosi</span>
+          </span>
+        </a>
+
+        <!-- Katta ekran menyusi -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#asosiy" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-hoop-400 hover:bg-white/5 transition">Asosiy</a>
+          <a href="#qoidalar" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-hoop-400 hover:bg-white/5 transition">Qoidalar</a>
+          <a href="#pozitsiyalar" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-hoop-400 hover:bg-white/5 transition">Pozitsiyalar</a>
+          <a href="#tarix" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-hoop-400 hover:bg-white/5 transition">Tarix va Yulduzlar</a>
+          <a href="#viktorina" class="ml-1 px-4 py-2 rounded-xl text-sm font-semibold bg-hoop-500 hover:bg-hoop-600 text-white shadow-md shadow-hoop-500/25 transition">Test / Viktorina</a>
+        </nav>
+
+        <!-- Mobil menyu tugmasi -->
+        <button id="mobile-menu-btn" type="button" aria-label="Menyuni ochish" class="md:hidden p-2.5 rounded-xl bg-court-800 text-slate-200 hover:text-hoop-400 border border-white/10">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobil ochiluvchi menyu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-court-900 border-b border-white/10 px-4 py-3 space-y-1">
+      <a href="#asosiy" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-hoop-400">Asosiy</a>
+      <a href="#qoidalar" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-hoop-400">Qoidalar</a>
+      <a href="#pozitsiyalar" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-hoop-400">Pozitsiyalar</a>
+      <a href="#tarix" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-hoop-400">Tarix va Yulduzlar</a>
+      <a href="#viktorina" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold bg-hoop-500 text-white text-center mt-2">Test / Viktorina</a>
+    </div>
+  </header>
+
+  <!-- Asosiy (Hero) bo'lim -->
+  <section id="asosiy" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Chap matn qismi -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hoop-500/15 border border-hoop-500/30 text-hoop-400 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-hoop-500 animate-pulse"></span>
+            1891-yildan beri dunyo sporti durdonasi
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]">
+            Basketbol Dunyosi — <span class="text-hoop-500">Tezlik, Strategiya</span> va Mahorat
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Har bir soniya hal qiluvchi ahamiyatga ega bo'lgan, jamoaviy uyg'unlik va shaxsiy ijodkorlik birlashgan dinamik sport olamiga xush kelibsiz. Qoidalarni o'rganing, pozitsiyalarni kashf eting va bilimingizni sinang.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#qoidalar" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-hoop-500 hover:bg-hoop-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-hoop-500/30 transition flex items-center justify-center gap-2">
+              <span>Qoidalarni o'rganish</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#viktorina" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-court-800 hover:bg-court-700 text-slate-100 font-semibold text-sm sm:text-base border border-white/10 transition">
+              Viktorinani boshlash
+            </a>
+          </div>
+
+          <!-- Qisqa ko'rsatkichlar -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">5×5</p>
+              <p class="text-xs sm:text-sm text-slate-400">Maydon tarkibi</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-hoop-400">3.05 m</p>
+              <p class="text-xs sm:text-sm text-slate-400">Halqa balandligi</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">24 s</p>
+              <p class="text-xs sm:text-sm text-slate-400">Hujum vaqti</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng SVG maydon va halqa tasviri -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs uppercase tracking-wider text-slate-400 mb-3">
+              <span>Maydon sxemasi</span>
+              <span class="text-hoop-400 font-semibold">FIBA / NBA</span>
+            </div>
+
+            <svg viewBox="0 0 420 310" class="w-full h-auto rounded-2xl bg-court-950/90 border border-white/10" role="img" aria-label="Basketbol maydoni va halqa sxemasi">
+              <!-- Maydon chiziqlari -->
+              <rect x="16" y="16" width="388" height="278" rx="12" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+              <line x1="210" y1="16" x2="210" y2="294" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+              <circle cx="210" cy="155" r="42" fill="none" stroke="rgba(255,107,0,0.45)" stroke-width="2" />
+              <circle cx="210" cy="155" r="5" fill="#FF6B00" />
+
+              <!-- Chap jarima maydoni -->
+              <rect x="16" y="95" width="96" height="120" fill="rgba(255,107,0,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+              <circle cx="112" cy="155" r="34" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="5 4" />
+
+              <!-- O'ng jarima maydoni -->
+              <rect x="308" y="95" width="96" height="120" fill="rgba(255,107,0,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+              <circle cx="308" cy="155" r="34" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="5 4" />
+
+              <!-- 3 ochkolik yoylar -->
+              <path d="M 16 42 L 72 42 A 118 118 0 0 1 72 268 L 16 268" fill="none" stroke="rgba(255,107,0,0.55)" stroke-width="2" />
+              <path d="M 404 42 L 348 42 A 118 118 0 0 0 348 268 L 404 268" fill="none" stroke="rgba(255,107,0,0.55)" stroke-width="2" />
+
+              <!-- Halqa va shchit -->
+              <line x1="36" y1="125" x2="36" y2="185" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="48" cy="155" r="9" fill="none" stroke="#FF6B00" stroke-width="3" />
+
+              <line x1="384" y1="125" x2="384" y2="185" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="372" cy="155" r="9" fill="none" stroke="#FF6B00" stroke-width="3" />
+
+              <!-- Suzuvchi basketbol to'pi -->
+              <g class="animate-float">
+                <circle cx="268" cy="112" r="24" fill="#FF6B00" stroke="#ffb380" stroke-width="2" />
+                <path d="M 244 112 Q 268 112 292 112" fill="none" stroke="#231206" stroke-width="2" />
+                <path d="M 268 88 Q 268 112 268 136" fill="none" stroke="#231206" stroke-width="2" />
+                <path d="M 251 95 Q 268 112 251 129" fill="none" stroke="#231206" stroke-width="1.8" />
+                <path d="M 285 95 Q 268 112 285 129" fill="none" stroke="#231206" stroke-width="1.8" />
+              </g>
+            </svg>
+
+            <p class="mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Aniq pas, tezkor o'tish va 3 ochkolik masofadan dadil zarbalar — zamonaviy basketbolning asosiy quroli.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asosiy Qoidalar bo'limi -->
+  <section id="qoidalar" class="py-16 sm:py-24 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-hoop-400 font-bold text-xs sm:text-sm uppercase tracking-wider">O'yin asoslari</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Asosiy Qoidalar</h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base">
+          Basketbol maydoni, ochko hisoblash tartibi va o'yin vaqti bilan bog'liq eng muhim me'yorlar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- 1. Maydon o'lchamlari -->
+        <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-hoop-500/15 border border-hoop-500/30 flex items-center justify-center text-hoop-400 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Maydon o'lchamlari</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Xalqaro (FIBA) standartiga ko'ra rasmiy basketbol maydoni to'g'ri to'rtburchak shaklda bo'ladi va aniq o'lchamlarga ega:
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-center justify-between py-2 border-b border-white/10">
+                <span class="text-slate-400">Uzunligi × Kengligi:</span>
+                <span class="font-bold text-white">28 m × 15 m</span>
+              </li>
+              <li class="flex items-center justify-between py-2 border-b border-white/10">
+                <span class="text-slate-400">Halqa balandligi:</span>
+                <span class="font-bold text-hoop-400">3.05 m</span>
+              </li>
+              <li class="flex items-center justify-between py-2">
+                <span class="text-slate-400">Halqa diametri:</span>
+                <span class="font-bold text-white">45 sm</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. Ochko tizimi -->
+        <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-hoop-500/15 border border-hoop-500/30 flex items-center justify-center text-hoop-400 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Ochko tizimi</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              To'p raqib halqasiga qaysi nuqtadan va qanday vaziyatda tushirilishiga qarab jamoaga 1, 2 yoki 3 ochko beriladi:
+            </p>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-court-950/70 border border-white/10 flex items-center justify-between">
+                <div>
+                  <p class="font-semibold text-white text-sm">Jarima zarbasi</p>
+                  <p class="text-xs text-slate-400">Qoidabuzarlikdan so'ng chiziqdan</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-white/10 text-white font-extrabold text-sm">+1 ochko</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-court-950/70 border border-white/10 flex items-center justify-between">
+                <div>
+                  <p class="font-semibold text-white text-sm">Oddiy maydon zarbasi</p>
+                  <p class="text-xs text-slate-400">3 ochkolik chiziq ichidan</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-hoop-500/20 text-hoop-400 font-extrabold text-sm">+2 ochko</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-court-950/70 border border-white/10 flex items-center justify-between">
+                <div>
+                  <p class="font-semibold text-white text-sm">Uzoq masofa zarbasi</p>
+                  <p class="text-xs text-slate-400">3 ochkolik yoy ortidan</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-hoop-500 text-white font-extrabold text-sm">+3 ochko</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Vaqt va Qoidabuzarliklar -->
+        <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-hoop-500/15 border border-hoop-500/30 flex items-center justify-center text-hoop-400 mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Vaqt va Qoidabuzarliklar</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Yuqori tezlikni saqlash uchun o'yin vaqti va hujum davomiyligi qat'iy nazorat qilinadi:
+            </p>
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="p-3.5 rounded-2xl bg-court-950/70 border border-white/10">
+                <span class="font-bold text-hoop-400 block">4 chorak × 10 / 12 daqiqa</span>
+                <span class="text-slate-400 text-xs">FIBAda 10 daqiqa, NBAda 12 daqiqa; durangda 5 daqiqalik qo'shimcha vaqt.</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-court-950/70 border border-white/10">
+                <span class="font-bold text-white block">24 soniyalik hujum vaqti</span>
+                <span class="text-slate-400 text-xs">Jamoa shu vaqt ichida halqaga zarba berishi (va to'p halqaga tegishi) shart.</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-court-950/70 border border-white/10">
+                <span class="font-bold text-white block">Qoidabuzarliklar</span>
+                <span class="text-slate-400 text-xs">Aylanib yurish ("traveling"), qo'shaloq dribling, 5 ta shaxsiy fol.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ta Asosiy Pozitsiya bo'limi -->
+  <section id="pozitsiyalar" class="py-16 sm:py-24 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-hoop-400 font-bold text-xs sm:text-sm uppercase tracking-wider">Jamoa tuzilmasi</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">5 ta Asosiy Pozitsiya</h2>
+        </div>
+        <p class="text-slate-300 text-sm sm:text-base max-w-md">
+          Pozitsiyani tanlang va uning maydondagi vazifasi hamda asosiy ko'nikmalari bilan tanishing.
+        </p>
+      </div>
+
+      <!-- Pozitsiya tugmalari (Tabs) -->
+      <div id="position-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8" role="tablist" aria-label="Basketbol pozitsiyalari">
+        <button type="button" data-pos="PG" role="tab" aria-selected="true" class="pos-tab active-tab p-4 rounded-2xl text-left transition border">
+          <span class="block text-lg font-black">PG</span>
+          <span class="block text-xs opacity-85 mt-0.5">Point Guard / Rayemchi</span>
+        </button>
+        <button type="button" data-pos="SG" role="tab" aria-selected="false" class="pos-tab p-4 rounded-2xl text-left transition border">
+          <span class="block text-lg font-black">SG</span>
+          <span class="block text-xs opacity-85 mt-0.5">Shooting Guard / Hujumchi himoyachi</span>
+        </button>
+        <button type="button" data-pos="SF" role="tab" aria-selected="false" class="pos-tab p-4 rounded-2xl text-left transition border">
+          <span class="block text-lg font-black">SF</span>
+          <span class="block text-xs opacity-85 mt-0.5">Small Forward / Kichik hujumchi</span>
+        </button>
+        <button type="button" data-pos="PF" role="tab" aria-selected="false" class="pos-tab p-4 rounded-2xl text-left transition border">
+          <span class="block text-lg font-black">PF</span>
+          <span class="block text-xs opacity-85 mt-0.5">Power Forward / Og'ir hujumchi</span>
+        </button>
+        <button type="button" data-pos="C" role="tab" aria-selected="false" class="pos-tab col-span-2 sm:col-span-1 p-4 rounded-2xl text-left transition border">
+          <span class="block text-lg font-black">C</span>
+          <span class="block text-xs opacity-85 mt-0.5">Center / Markaziy o'yinchi</span>
+        </button>
+      </div>
+
+      <!-- Tanlangan pozitsiya batafsil kartasi -->
+      <div id="position-detail" class="glass-card rounded-3xl p-6 sm:p-10">
+        <!-- JavaScript orqali dinamik yangilanadi -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Afsonaviy Yulduzlar va Qisqa Tarix bo'limi -->
+  <section id="tarix" class="py-16 sm:py-24 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-hoop-400 font-bold text-xs sm:text-sm uppercase tracking-wider">Solnoma va shon-shuhrat</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Afsonaviy Yulduzlar va Qisqa Tarix</h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base">
+          Oddiy savat va to'pdan boshlangan o'yin qanday qilib global madaniyat va buyuk afsonalar sahnasiga aylandi.
+        </p>
+      </div>
+
+      <!-- Tarixiy voqealar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="glass-card rounded-3xl p-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-hoop-500/20 text-hoop-400 font-bold text-xs mb-3">1891-yil • Springfild</span>
+          <h3 class="text-lg font-bold text-white mb-2">Dr. James Naismith ixtirosi</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Kanadalik jismoniy tarbiya o'qituvchisi Dr. James Naismith qishki sovuqda talabalarni zalda faol harakatlantirish uchun shaftoli savatlari va futbol to'pi yordamida ilk basketbol qoidalarini yaratdi.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-hoop-500/20 text-hoop-400 font-bold text-xs mb-3">1936-yil • Olimpiada</span>
+          <h3 class="text-lg font-bold text-white mb-2">Olimpiya sport turi</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Berlin Olimpiadasida basketbol rasman Olimpiya dasturiga kiritildi. Keyinchalik FIBA tashkiloti o'yin qoidalarini xalqaro miqyosda standartlashtirdi.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-hoop-500/20 text-hoop-400 font-bold text-xs mb-3">Zamonaviy davr</span>
+          <h3 class="text-lg font-bold text-white mb-2">Global fenomen va 3 ochkolik era</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Tezkor hujumlar, uzoq masofali snayperlik va ko'p qirrali o'yinchilar basketbolni dunyoning eng tomoshabop sport turlaridan biriga aylantirdi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Afsonaviy o'yinchilar -->
+      <h3 class="text-xl sm:text-2xl font-bold text-white mb-6">Unutilmas afsonalar</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-hoop-400 mb-1">1980–90-yillar</div>
+          <h4 class="text-lg font-extrabold text-white">Michael Jordan</h4>
+          <p class="text-xs text-slate-400 mb-3">"Air Jordan" • 6 karra NBA chempioni</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Havo muvozanati, hal qiluvchi daqiqalardagi sovuqqonlik va raqobat ruhining timsoli.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-hoop-400 mb-1">1950–60-yillar</div>
+          <h4 class="text-lg font-extrabold text-white">Bill Russell</h4>
+          <p class="text-xs text-slate-400 mb-3">Himoya va g'alaba ustasi • 11 chempionlik</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Blok-shot va himoya strategiyasini yangi bosqichga olib chiqqan buyuk markaziy o'yinchi.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-hoop-400 mb-1">1980-yillar</div>
+          <h4 class="text-lg font-extrabold text-white">Magic Johnson</h4>
+          <p class="text-xs text-slate-400 mb-3">Showtime davri • Dahshatli paslar ustasi</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Yuqori bo'y bilan rayemchi (PG) vazifasini bajargan va tezkor hujumlarga ruh bergan afsona.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-hoop-400 mb-1">2000–2020-yillar</div>
+          <h4 class="text-lg font-extrabold text-white">Kobe Bryant &amp; LeBron James</h4>
+          <p class="text-xs text-slate-400 mb-3">"Mamba Mentality" va ko'p qirralilik</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Tinimsiz mehnat intizomi hamda maydonning barcha nuqtasida o'ynay olish mahorati namunalari.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viktorina bo'limi -->
+  <section id="viktorina" class="py-16 sm:py-24 border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-hoop-400 font-bold text-xs sm:text-sm uppercase tracking-wider">Interaktiv sinov</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Bilimingizni Sinab Ko'ring</h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base">
+          5 ta savolga javob bering va darhol natijangizni ko'ring!
+        </p>
+      </div>
+
+      <form id="quiz-form" class="space-y-6">
+        <!-- Savollar JS orqali render qilinadi -->
+        <div id="quiz-questions" class="space-y-6"></div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <button type="submit" id="submit-quiz-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-hoop-500 hover:bg-hoop-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-hoop-500/30 transition">
+            Natijani hisoblash
+          </button>
+          <button type="button" id="reset-quiz-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-court-800 hover:bg-court-700 text-slate-200 font-semibold text-sm sm:text-base border border-white/10 transition">
+            Qayta boshlash
+          </button>
+        </div>
+      </form>
+
+      <!-- Viktorina natijasi -->
+      <div id="quiz-result" class="hidden mt-8 glass-card rounded-3xl p-6 sm:p-8 border border-hoop-500/40">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-hoop-400 font-bold">Sizning natijangiz</p>
+            <h3 id="result-score" class="text-2xl sm:text-3xl font-black text-white mt-1">0 / 5</h3>
+            <p id="result-message" class="text-slate-300 text-sm sm:text-base mt-2"></p>
+          </div>
+          <div id="result-badge" class="px-5 py-3 rounded-2xl bg-hoop-500/20 border border-hoop-500/40 text-hoop-300 font-bold text-sm text-center">
+            —
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-court-950/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-extrabold text-white text-base">Basketbol <span class="text-hoop-500">Dunyosi</span></p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Tezlik, strategiya va jamoaviy mahorat platformasi.</p>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-400">
+        © <span id="current-year">2026</span> Basketbol Dunyosi. Barcha huquqlar himoyalangan.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Joriy yilni avtomatik o'rnatish
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobil menyu boshqaruvi
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // 5 ta pozitsiya ma'lumotlari
+      const positionsData = {
+        PG: {
+          code: 'PG',
+          title: 'Point Guard — Rayemchi',
+          summary: 'Jamoaning maydondagi "murabbiyi". Hujumlarni tashkil etadi, to\'pni olib o\'tadi va sheriklarini qulay vaziyatga chiqaradi.',
+          role: 'Hujum sur\'atini boshqarish, kombinatsiyalarni e\'lon qilish va to\'p yo\'qotishlarni kamaytirish.',
+          skills: ['A\'lo darajadagi dribling', 'Maydonni ko\'ra olish va aniq paslar', 'Tezkor qaror qabul qilish', 'Perimetr himoyasi']
+        },
+        SG: {
+          code: 'SG',
+          title: 'Shooting Guard — Hujumchi himoyachi',
+          summary: 'Asosiy ochko to\'plovchi va snayperlardan biri. O\'rta hamda uzoq masofalardan samarali zarba beradi.',
+          role: 'Hujumda halqaga zarba berish, himoyada esa raqibning yetakchi perimetr o\'yinchisini yopish.',
+          skills: ['2 va 3 ochkolik aniq zarbalar', 'To\'psiz harakatlanish (off-ball)', 'Tez yorib kirish (drive)', '1ga1 himoya']
+        },
+        SF: {
+          code: 'SF',
+          title: 'Small Forward — Kichik hujumchi',
+          summary: 'Eng ko\'p qirrali pozitsiya. Ham uzoqdan zarba bera oladi, ham maydon markaziga kirib, ham ribaundda faol qatnashadi.',
+          role: 'Hujum va himoya o\'rtasida muvozanat saqlash, turli pozitsiyadagi raqiblarga qarshi o\'ynash.',
+          skills: ['Ko\'p funksiyali hujum', 'O\'rta va uzoq zarbalar', 'Hujum va himoya ribaundi', 'Atletizm va chaqqonlik']
+        },
+        PF: {
+          code: 'PF',
+          title: 'Power Forward — Og\'ir hujumchi',
+          summary: 'Kuchli va chidamli o\'yinchi. Halqa yaqinida kurashadi, to\'siqlar qo\'yadi va o\'rta masofadan ham zarba bera oladi.',
+          role: 'Ribaundlarni yig\'ish, markaziy o\'yinchiga yordam berish va pick-and-roll o\'yinlarida qatnashish.',
+          skills: ['Ribaund olish mahorati', 'Kuchli "post" o\'yini va to\'siqlar', 'O\'rta masofadan zarba', 'Halqa yaqinida himoya']
+        },
+        C: {
+          code: 'C',
+          title: 'Center — Markaziy o\'yinchi',
+          summary: 'Odatda jamoaning eng baland bo\'yli o\'yinchisi. Halqa atrofidagi hududni ("bo\'yoqni") nazorat qiladi.',
+          role: 'So\'nggi himoya chizig\'i, blok-shotlar, ribaundlar va yaqin masofadan ishonchli ochkolar.',
+          skills: ['Blok-shot va halqa himoyasi', 'Yuqori ribaund ko\'rsatkichi', 'Yaqin masofadan aniq zarba', 'Kuchli pozitsiya tanlash']
+        }
+      };
+
+      const tabs = document.querySelectorAll('.pos-tab');
+      const detailContainer = document.getElementById('position-detail');
+
+      function setActiveTabClasses(tabEl, isActive) {
+        tabEl.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          tabEl.className = 'pos-tab p-4 rounded-2xl text-left transition border bg-hoop-500 text-white border-hoop-400 shadow-lg shadow-hoop-500/25' + (tabEl.dataset.pos === 'C' ? ' col-span-2 sm:col-span-1' : '');
+        } else {
+          tabEl.className = 'pos-tab p-4 rounded-2xl text-left transition border bg-court-800/80 hover:bg-court-700 text-slate-200 border-white/10' + (tabEl.dataset.pos === 'C' ? ' col-span-2 sm:col-span-1' : '');
+        }
+      }
+
+      function renderPositionDetail(posKey) {
+        const data = positionsData[posKey] || positionsData.PG;
+        if (!detailContainer) return;
+
+        const skillItems = data.skills
+          .map(
+            (skill) => `
+              <li class="flex items-center gap-2.5 p-3 rounded-2xl bg-court-950/75 border border-white/10 text-sm text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-hoop-500 shrink-0"></span>
+                <span>${skill}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        detailContainer.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hoop-500/15 border border-hoop-500/30 text-hoop-400 text-xs font-bold">
+                Pozitsiya kodi: ${data.code}
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${data.title}</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${data.summary}</p>
+              <div class="p-4 rounded-2xl bg-court-950/70 border border-white/10">
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">Asosiy vazifasi</p>
+                <p class="text-sm sm:text-base text-slate-100">${data.role}</p>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <h4 class="text-sm font-bold uppercase tracking-wider text-hoop-400 mb-3">Muhim ko'nikmalar</h4>
+              <ul class="space-y-2.5">
+                ${skillItems}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      tabs.forEach((tab) => {
+        setActiveTabClasses(tab, tab.dataset.pos === 'PG');
+        tab.addEventListener('click', () => {
+          const selectedPos = tab.dataset.pos;
+          tabs.forEach((t) => setActiveTabClasses(t, t.dataset.pos === selectedPos));
+          renderPositionDetail(selectedPos);
+        });
+      });
+
+      renderPositionDetail('PG');
+
+      // Viktorina savollari
+      const quizData = [
+        {
+          id: 'q1',
+          question: '1. Basketbol o\'yinini 1891-yilda kim ixtiro qilgan?',
+          options: [
+            'Dr. James Naismith',
+            'Michael Jordan',
+            'Bill Russell',
+            'Phil Jackson'
+          ],
+          correct: 0,
+          explanation: 'Basketbolni 1891-yilda Dr. James Naismith yaratgan.'
+        },
+        {
+          id: 'q2',
+          question: '2. Rasmiy basketbol halqasining yerdan balandligi qancha?',
+          options: [
+            '2.75 metr',
+            '3.05 metr',
+            '3.25 metr',
+            '2.90 metr'
+          ],
+          correct: 1,
+          explanation: 'Standart halqa balandligi 3.05 metr (10 fut) ni tashkil etadi.'
+        },
+        {
+          id: 'q3',
+          question: '3. Jarima zarbasi aniq amalga oshirilsa necha ochko beriladi?',
+          options: [
+            '1 ochko',
+            '2 ochko',
+            '3 ochko',
+            '4 ochko'
+          ],
+          correct: 0,
+          explanation: 'Har bir aniq jarima zarbasi uchun 1 ochko hisoblanadi.'
+        },
+        {
+          id: 'q4',
+          question: '4. Hujumdagi jamoaga zarba berish uchun necha soniya vaqt beriladi?',
+          options: [
+            '14 soniya',
+            '20 soniya',
+            '24 soniya',
+            '30 soniya'
+          ],
+          correct: 2,
+          explanation: 'Hujum vaqti 24 soniyani tashkil etadi.'
+        },
+        {
+          id: 'q5',
+          question: '5. Jamoaning hujumlarni boshqaruvchi rayemchi o\'yinchisi qanday belgilanadi?',
+          options: [
+            'C (Center)',
+            'PF (Power Forward)',
+            'PG (Point Guard)',
+            'SF (Small Forward)'
+          ],
+          correct: 2,
+          explanation: 'Point Guard (PG) — jamoa hujumlarini tashkil etuvchi rayemchi pozitsiyasi.'
+        }
+      ];
+
+      const questionsContainer = document.getElementById('quiz-questions');
+      const quizForm = document.getElementById('quiz-form');
+      const resetQuizBtn = document.getElementById('reset-quiz-btn');
+      const resultBox = document.getElementById('quiz-result');
+      const resultScore = document.getElementById('result-score');
+      const resultMessage = document.getElementById('result-message');
+      const resultBadge = document.getElementById('result-badge');
+
+      function renderQuiz() {
+        if (!questionsContainer) return;
+
+        questionsContainer.innerHTML = quizData
+          .map((item) => {
+            const optionsHtml = item.options
+              .map(
+                (opt, idx) => `
+                  <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-court-950/75 hover:bg-court-700/70 border border-white/10 cursor-pointer transition">
+                    <input type="radio" name="${item.id}" value="${idx}" class="w-4 h-4 accent-[#FF6B00]" />
+                    <span class="text-sm sm:text-base text-slate-200">${opt}</span>
+                  </label>
+                `
+              )
+              .join('');
+
+            return `
+              <div id="card-${item.id}" class="glass-card rounded-3xl p-6">
+                <p class="font-bold text-white text-base sm:text-lg mb-4">${item.question}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${optionsHtml}
+                </div>
+                <p id="feedback-${item.id}" class="hidden mt-3 text-xs sm:text-sm font-medium"></p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      renderQuiz();
+
+      if (quizForm) {
+        quizForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let score = 0;
+          let unanswered = 0;
+
+          quizData.forEach((item) => {
+            const selected = quizForm.querySelector(`input[name="${item.id}"]:checked`);
+            const cardEl = document.getElementById(`card-${item.id}`);
+            const feedbackEl = document.getElementById(`feedback-${item.id}`);
+
+            if (!cardEl || !feedbackEl) return;
+
+            cardEl.classList.remove('border-emerald-500/60', 'border-rose-500/60', 'border-amber-500/60');
+            feedbackEl.classList.remove('hidden', 'text-emerald-400', 'text-rose-400', 'text-amber-400');
+
+            if (!selected) {
+              unanswered += 1;
+              cardEl.classList.add('border-amber-500/60');
+              feedbackEl.classList.add('text-amber-400');
+              feedbackEl.textContent = `Javob tanlanmadi. ${item.explanation}`;
+              return;
+            }
+
+            const chosenIndex = Number(selected.value);
+            if (chosenIndex === item.correct) {
+              score += 1;
+              cardEl.classList.add('border-emerald-500/60');
+              feedbackEl.classList.add('text-emerald-400');
+              feedbackEl.textContent = `To'g'ri! ${item.explanation}`;
+            } else {
+              cardEl.classList.add('border-rose-500/60');
+              feedbackEl.classList.add('text-rose-400');
+              feedbackEl.textContent = `Noto'g'ri. ${item.explanation}`;
+            }
+          });
+
+          if (resultBox && resultScore && resultMessage && resultBadge) {
+            resultBox.classList.remove('hidden');
+            resultScore.textContent = `${score} / ${quizData.length}`;
+
+            if (score === quizData.length) {
+              resultMessage.textContent = 'Ajoyib! Siz basketbol qoidalari va tarixini mukammal bilasiz!';
+              resultBadge.textContent = 'MVP Darajasi';
+            } else if (score >= 3) {
+              resultMessage.textContent = 'Yaxshi natija! Yana biroz mashq qilsangiz, eng yuqori ballga erishasiz.';
+              resultBadge.textContent = 'Asosiy Tarkib';
+            } else {
+              resultMessage.textContent = 'Boshlanishi yomon emas! Yuqoridagi bo\'limlarni ko\'rib chiqib, yana urinib ko\'ring.';
+              resultBadge.textContent = 'Yangi O\'yinchi';
+            }
+
+            if (unanswered > 0) {
+              resultMessage.textContent += ` (${unanswered} ta savol belgisiz qoldirildi.)`;
+            }
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      if (resetQuizBtn && quizForm) {
+        resetQuizBtn.addEventListener('click', () => {
+          renderQuiz();
+          if (resultBox) {
+            resultBox.classList.add('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

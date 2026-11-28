@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA MOTORS — Премиальный автосалон</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифта Inter и Manrope для премиальной типографики -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121216',
+                        cardbg: '#18181f',
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Базовые стили и кастомный скроллбар */
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Кастомные ползунки (Range sliders) для калькулятора */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #f59e0b;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #27272a;
+            border-radius: 999px;
+        }
+
+        /* Плавное появление элементов */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Эффект матового стекла */
+        .glass-panel {
+            background: rgba(24, 24, 31, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- Уведомление (Toast) вместо alert() -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel border-l-4 border-amber-500 rounded-xl px-5 py-4 shadow-2xl flex items-center gap-3 max-w-sm">
+            <div class="bg-amber-500/20 text-amber-400 p-2 rounded-lg">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 id="toast-title" class="font-semibold text-sm text-white">Заявка отправлена</h4>
+                <p id="toast-message" class="text-xs text-zinc-400 mt-0.5">Менеджер свяжется с вами в течение 5 минут.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Шапка сайта (Navigation) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-white/5 bg-obsidian/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-obsidian font-display font-extrabold text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-wider text-white block leading-none">AURA</span>
+                        <span class="text-[10px] tracking-[0.28em] text-amber-400 uppercase font-semibold block mt-1">Motors</span>
+                    </div>
+                </a>
+
+                <!-- Десктопное меню -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#catalog" class="hover:text-amber-400 transition-colors">Каталог авто</a>
+                    <a href="#calculator" class="hover:text-amber-400 transition-colors">Автокредит</a>
+                    <a href="#advantages" class="hover:text-amber-400 transition-colors">Преимущества</a>
+                    <a href="#contacts" class="hover:text-amber-400 transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Кнопки действий в шапке -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+74950008899" class="text-sm font-semibold text-zinc-200 hover:text-amber-400 transition-colors flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i>
+                        +7 (495) 000-88-99
+                    </a>
+                    <button onclick="openCallbackModal('Заказать обратный звонок')" class="bg-amber-500 hover:bg-amber-400 text-obsidian font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-amber-500/20 active:scale-95">
+                        Связаться
+                    </button>
+                </div>
+
+                <!-- Кнопка мобильного меню -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-zinc-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-zinc-800/60 text-zinc-200 font-medium">Каталог авто</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-zinc-800/60 text-zinc-200 font-medium">Автокредит</a>
+            <a href="#advantages" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-zinc-800/60 text-zinc-200 font-medium">Преимущества</a>
+            <a href="#contacts" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-zinc-800/60 text-zinc-200 font-medium">Контакты</a>
+            <div class="pt-2 border-t border-zinc-800 flex flex-col gap-3">
+                <a href="tel:+74950008899" class="text-center py-2 text-amber-400 font-semibold">+7 (495) 000-88-99</a>
+                <button onclick="toggleMobileMenu(); openCallbackModal('Заказать звонок')" class="w-full bg-amber-500 text-obsidian font-semibold py-3 rounded-xl">
+                    Заказать звонок
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран (Hero Section) -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Фоновые декоративные градиенты -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1920&q=80"
+                 onerror="this.src='https://placehold.co/1920x1080/121216/f59e0b?text=AURA+MOTORS'"
+                 alt="Премиальный спорткар"
+                 class="w-full h-full object-cover object-center opacity-35 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wide uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    Коллекция автомобилей 2025–2026 в наличии
+                </div>
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.12] tracking-tight">
+                    Искусство движения <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-500 to-amber-600">
+                        без компромиссов
+                    </span>
+                </h1>
+                <p class="mt-6 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
+                    Эксклюзивные новые автомобили и проверенные модели с минимальным пробегом. Индивидуальный подбор, официальная гарантия, программа Trade-In и выдача за 2 часа.
+                </p>
+
+                <!-- Статистика -->
+                <div class="mt-8 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg border-t border-white/10 pt-6">
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">140+</div>
+                        <div class="text-xs sm:text-sm text-zinc-400 mt-1">Авто в шоуруме</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-amber-400">0.1%</div>
+                        <div class="text-xs sm:text-sm text-zinc-400 mt-1">Ставка по кредиту</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">5 лет</div>
+                        <div class="text-xs sm:text-sm text-zinc-400 mt-1">Гарантия сервиса</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель быстрого поиска и фильтрации в Hero -->
+            <div class="mt-12 glass-panel rounded-2xl p-4 sm:p-6 shadow-2xl animate-fade-up" style="animation-delay: 0.15s;">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+                    <!-- Поиск по названию -->
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-medium text-zinc-400 mb-2">Марка или модель</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="hero-search-input" placeholder="Например: Porsche, BMW, Zeekr..."
+                                class="w-full bg-zinc-900/90 border border-zinc-700/80 focus:border-amber-500 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Выбор кузова/категории -->
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 mb-2">Категория</label>
+                        <select id="hero-category-select" class="w-full bg-zinc-900/90 border border-zinc-700/80 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors cursor-pointer">
+                            <option value="all">Все категории</option>
+                            <option value="sedan">Седаны</option>
+                            <option value="suv">Внедорожники</option>
+                            <option value="electric">Электрокары</option>
+                            <option value="sport">Спорткары</option>
+                        </select>
+                    </div>
+
+                    <!-- Максимальная цена -->
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 mb-2">Бюджет до</label>
+                        <select id="hero-price-select" class="w-full bg-zinc-900/90 border border-zinc-700/80 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors cursor-pointer">
+                            <option value="999999999">Любой бюджет</option>
+                            <option value="8000000">До 8 000 000 ₽</option>
+                            <option value="12000000">До 12 000 000 ₽</option>
+                            <option value="18000000">До 18 000 000 ₽</option>
+                            <option value="25000000">До 25 000 000 ₽</option>
+                        </select>
+                    </div>
+
+                    <!-- Кнопка поиска -->
+                    <div>
+                        <button onclick="applyHeroSearch()" class="w-full bg-amber-500 hover:bg-amber-400 text-obsidian font-bold text-sm py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 active:scale-95">
+                            <span>Подобрать</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Каталога автомобилей -->
+    <section id="catalog" class="py-20 bg-charcoal/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Заголовок и сортировка -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Актуальный склад</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Каталог автомобилей</h2>
+                </div>
+
+                <!-- Сортировка и сброс -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <span id="cars-count" class="text-sm text-zinc-400 mr-2">Найдено: 8 авто</span>
+                    <select id="sort-select" onchange="filterAndRenderCars()" class="bg-cardbg border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-200 outline-none focus:border-amber-500 cursor-pointer">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Сначала дешевле</option>
+                        <option value="price-desc">Сначала дороже</option>
+                        <option value="year-desc">Сначала новее</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Вкладки фильтров по категориям -->
+            <div class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar" id="category-tabs">
+                <button data-category="all" onclick="setCategoryFilter('all')" class="category-btn active px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-amber-500 text-obsidian shadow-lg shadow-amber-500/20">
+                    Все автомобили
+                </button>
+                <button data-category="sedan" onclick="setCategoryFilter('sedan')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-cardbg text-zinc-300 border border-zinc-800 hover:border-zinc-600">
+                    Седаны
+                </button>
+                <button data-category="suv" onclick="setCategoryFilter('suv')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-cardbg text-zinc-300 border border-zinc-800 hover:border-zinc-600">
+                    Внедорожники
+                </button>
+                <button data-category="electric" onclick="setCategoryFilter('electric')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-cardbg text-zinc-300 border border-zinc-800 hover:border-zinc-600">
+                    Электрокары
+                </button>
+                <button data-category="sport" onclick="setCategoryFilter('sport')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-cardbg text-zinc-300 border border-zinc-800 hover:border-zinc-600">
+                    Спорткары
+                </button>
+            </div>
+
+            <!-- Сетка карточек автомобилей -->
+            <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Карточки генерируются через JavaScript -->
+            </div>
+
+            <!-- Сообщение, если ничего не найдено -->
+            <div id="empty-state" class="hidden text-center py-16 glass-panel rounded-2xl">
+                <div class="w-16 h-16 rounded-full bg-zinc-800/80 text-amber-400 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="car-front" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Автомобили по вашему запросу не найдены</h3>
+                <p class="text-zinc-400 text-sm mt-2 max-w-md mx-auto">Попробуйте изменить параметры поиска или сбросить фильтры, чтобы увидеть все доступные предложения.</p>
+                <button onclick="resetAllFilters()" class="mt-6 bg-amber-500 hover:bg-amber-400 text-obsidian font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors">
+                    Сбросить фильтры
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Калькулятора автокредита -->
+    <section id="calculator" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Левая колонка: Ползунки настройки -->
+                    <div class="lg:col-span-7 space-y-7">
+                        <div>
+                            <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Финансовые программы</span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Калькулятор автокредита</h2>
+                            <p class="text-zinc-400 text-sm mt-2">Рассчитайте комфортный ежемесячный платеж по специальной ставке от банков-партнеров.</p>
+                        </div>
+
+                        <!-- Выбор авто из каталога для подстановки цены -->
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-2">Быстрый выбор автомобиля</label>
+                            <select id="calc-car-select" onchange="onCalcCarChange()" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-amber-500 cursor-pointer">
+                                <!-- Заполняется динамически -->
+                            </select>
+                        </div>
+
+                        <!-- Стоимость автомобиля -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-zinc-400">Стоимость автомобиля</span>
+                                <span id="calc-price-display" class="font-bold text-white text-base">10 500 000 ₽</span>
+                            </div>
+                            <input type="range" id="calc-price-range" min="3000000" max="35000000" step="100000" value="10500000" oninput="updateCalculator()">
+                            <div class="flex justify-between text-[11px] text-zinc-500 mt-1">
+                                <span>3 млн ₽</span>
+                                <span>35 млн ₽</span>
+                            </div>
+                        </div>
+
+                        <!-- Первоначальный взнос -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-zinc-400">Первоначальный взнос (<span id="calc-down-percent">30</span>%)</span>
+                                <span id="calc-down-display" class="font-bold text-white text-base">3 150 000 ₽</span>
+                            </div>
+                            <input type="range" id="calc-down-range" min="10" max="80" step="5" value="30" oninput="updateCalculator()">
+                            <div class="flex justify-between text-[11px] text-zinc-500 mt-1">
+                                <span>10%</span>
+                                <span>80%</span>
+                            </div>
+                        </div>
+
+                        <!-- Срок кредита -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-zinc-400">Срок кредитования</span>
+                                <span id="calc-term-display" class="font-bold text-white text-base">60 мес. (5 лет)</span>
+                            </div>
+                            <input type="range" id="calc-term-range" min="12" max="84" step="12" value="60" oninput="updateCalculator()">
+                            <div class="flex justify-between text-[11px] text-zinc-500 mt-1">
+                                <span>1 год</span>
+                                <span>3 года</span>
+                                <span>5 лет</span>
+                                <span>7 лет</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Результат расчета -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-br from-zinc-900 to-obsidian border border-amber-500/30 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                            <div class="absolute -top-16 -right-16 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl"></div>
+                            
+                            <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">Ежемесячный платеж</div>
+                            <div id="calc-monthly-result" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                                148 450 ₽
+                            </div>
+
+                            <div class="mt-6 pt-6 border-t border-zinc-800 space-y-3.5 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-400">Сумма кредита:</span>
+                                    <span id="calc-loan-amount" class="font-semibold text-zinc-200">7 350 000 ₽</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-400">Процентная ставка:</span>
+                                    <span id="calc-rate-display" class="font-semibold text-emerald-400">7.9% годовых</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-400">Одобрение по 2 документам:</span>
+                                    <span class="font-semibold text-zinc-200">За 15 минут</span>
+                                </div>
+                            </div>
+
+                            <button onclick="openCreditApplication()" class="mt-8 w-full bg-amber-500 hover:bg-amber-400 text-obsidian font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 active:scale-95">
+                                <span>Оформить заявку онлайн</span>
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                            <p class="text-[11px] text-zinc-500 text-center mt-3">
+                                Расчет является предварительным и не влияет на кредитную историю.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Преимуществ автосалона -->
+    <section id="advantages" class="py-20 bg-charcoal/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Почему выбирают нас</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Сервис уровня First Class</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">Мы берем на себя все заботы — от юридической проверки и доставки до постановки на учет и детейлинга.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Преимущество 1 -->
+                <div class="bg-cardbg border border-zinc-800/80 hover:border-amber-500/40 rounded-2xl p-6 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">100% юридическая чистота</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Каждый автомобиль проходит криминалистическую экспертизу, проверку по 140 пунктам и имеет полный пакет документов.</p>
+                </div>
+
+                <!-- Преимущество 2 -->
+                <div class="bg-cardbg border border-zinc-800/80 hover:border-amber-500/40 rounded-2xl p-6 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="repeat" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Выгодный Trade-In</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Оценим ваш текущий автомобиль по рыночной стоимости за 30 минут и предоставим дополнительную выгоду до 400 000 ₽.</p>
+                </div>
+
+                <!-- Преимущество 3 -->
+                <div class="bg-cardbg border border-zinc-800/80 hover:border-amber-500/40 rounded-2xl p-6 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Расширенная гарантия</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Собственный сертифицированный техцентр с оригинальными запчастями и поддержкой на дорогах 24/7 по всей стране.</p>
+                </div>
+
+                <!-- Преимущество 4 -->
+                <div class="bg-cardbg border border-zinc-800/80 hover:border-amber-500/40 rounded-2xl p-6 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Доставка до двери</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Организуем бережную доставку закрытым автовозом в любой регион России с полным страхованием груза.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер с контактами -->
+    <footer id="contacts" class="bg-obsidian border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800/80">
+                <!-- Бренд -->
+                <div>
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-obsidian font-display font-extrabold text-lg">
+                            A
+                        </div>
+                        <span class="font-display font-extrabold text-xl tracking-wider text-white">AURA <span class="text-amber-400">MOTORS</span></span>
+                    </a>
+                    <p class="text-sm text-zinc-400 mt-4 leading-relaxed">
+                        Официальный дилерский центр премиальных и эксклюзивных автомобилей. Индивидуальный подход к каждому клиенту.
+                    </p>
+                </div>
+
+                <!-- Навигация -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Разделы</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#catalog" class="hover:text-amber-400 transition-colors">Автомобили в наличии</a></li>
+                        <li><a href="#calculator" class="hover:text-amber-400 transition-colors">Кредит и лизинг</a></li>
+                        <li><a href="#advantages" class="hover:text-amber-400 transition-colors">Преимущества салона</a></li>
+                        <li><button onclick="openCallbackModal('Оценка авто по Trade-In')" class="hover:text-amber-400 transition-colors">Онлайн-оценка Trade-In</button></li>
+                    </ul>
+                </div>
+
+                <!-- Контакты -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Контакты</h4>
+                    <ul class="space-y-3 text-sm text-zinc-400">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                            <span>г. Москва, Кутузовский проспект, д. 36, стр. 4</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <a href="tel:+74950008899" class="hover:text-white transition-colors font-medium text-zinc-200">+7 (495) 000-88-99</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>Ежедневно с 09:00 до 22:00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Быстрая подписка / заявка -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">VIP-консьерж</h4>
+                    <p class="text-sm text-zinc-400 mb-4">Оставьте номер, и персональный менеджер подготовит индивидуальное предложение.</p>
+                    <form onsubmit="handleFooterForm(event)" class="flex gap-2">
+                        <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-obsidian font-bold px-4 py-2.5 rounded-xl transition-colors shrink-0">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>© 2026 AURA MOTORS. Все права защищены. Информация на сайте носит ознакомительный характер.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-zinc-300 transition-colors">Политика конфиденциальности</a>
+                    <a href="#" class="hover:text-zinc-300 transition-colors">Пользовательское соглашение</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: Подробная информация об авто + Форма заявки -->
+    <div id="car-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-4xl bg-charcoal border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden my-auto animate-fade-up">
+            <!-- Кнопка закрытия -->
+            <button onclick="closeCarModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-amber-500 text-white hover:text-obsidian flex items-center justify-center transition-colors backdrop-blur-md">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Левая часть: Фото и характеристики -->
+                <div class="lg:col-span-7 bg-obsidian/60 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-zinc-900 mb-6">
+                            <img id="modal-car-img" src="" alt="" class="w-full h-full object-cover">
+                            <span id="modal-car-badge" class="absolute top-3 left-3 bg-amber-500 text-obsidian text-xs font-bold px-3 py-1 rounded-lg">
+                                В наличии
+                            </span>
+                        </div>
+
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 id="modal-car-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white">Porsche 911 Carrera S</h3>
+                            <div id="modal-car-price" class="font-display font-extrabold text-2xl text-amber-400">18 900 000 ₽</div>
+                        </div>
+                        <p id="modal-car-desc" class="text-sm text-zinc-400 mt-3 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Сетка характеристик -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-zinc-800/80">
+                        <div class="bg-zinc-900/80 p-3 rounded-xl">
+                            <span class="text-[11px] text-zinc-500 block">Год выпуска</span>
+                            <span id="modal-spec-year" class="text-sm font-semibold text-white">2025</span>
+                        </div>
+                        <div class="bg-zinc-900/80 p-3 rounded-xl">
+                            <span class="text-[11px] text-zinc-500 block">Двигатель</span>
+                            <span id="modal-spec-engine" class="text-sm font-semibold text-white">Бензин 3.0 л</span>
+                        </div>
+                        <div class="bg-zinc-900/80 p-3 rounded-xl">
+                            <span class="text-[11px] text-zinc-500 block">Мощность</span>
+                            <span id="modal-spec-power" class="text-sm font-semibold text-white">450 л.с.</span>
+                        </div>
+                        <div class="bg-zinc-900/80 p-3 rounded-xl">
+                            <span class="text-[11px] text-zinc-500 block">Разгон 0-100</span>
+                            <span id="modal-spec-accel" class="text-sm font-semibold text-white">3.5 сек</span>
+                        </div>
+                        <div class="bg-zinc-900/80 p-3 rounded-xl">
+                            <span class="text-[11px] text-zinc-500 block">Привод</span>
+                            <span id="modal-spec-drive" class="text-sm font-semibold text-white">Полный</span>
+                        </div>
+                        <div class="bg-zinc-900/80 p-3 rounded-xl">
+                            <span class="text-[11px] text-zinc-500 block">Пробег</span>
+                            <span id="modal-spec-mileage" class="text-sm font-semibold text-white">0 км (Новый)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая часть: Форма заявки -->
+                <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-zinc-800">
+                    <!-- Переключатель типа заявки -->
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-zinc-900 rounded-xl mb-6">
+                        <button type="button" id="tab-testdrive" onclick="switchRequestType('Тест-драйв')" class="py-2 text-xs font-bold rounded-lg bg-amber-500 text-obsidian transition-all">
+                            Тест-драйв
+                        </button>
+                        <button type="button" id="tab-buy" onclick="switchRequestType('Покупка / Бронь')" class="py-2 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition-all">
+                            Купить авто
+                        </button>
+                    </div>
+
+                    <h4 id="modal-form-heading" class="font-display font-bold text-xl text-white">Запись на тест-драйв</h4>
+                    <p class="text-xs text-zinc-400 mt-1 mb-5">Подготовим автомобиль к вашему приезду и проведем презентацию.</p>
+
+                    <form id="car-request-form" onsubmit="submitCarRequest(event)" class="space-y-4">
+                        <input type="hidden" id="form-request-type" value="Тест-драйв">
+                        <input type="hidden" id="form-car-name" value="">
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Ваше имя *</label>
+                            <input type="text" id="form-user-name" required placeholder="Александр"
+                                class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Телефон *</label>
+                            <input type="tel" id="form-user-phone" required placeholder="+7 (999) 123-45-67"
+                                class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+
+                        <div id="date-field-wrapper">
+                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Удобная дата</label>
+                            <input type="date" id="form-user-date"
+                                class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-obsidian font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-amber-500/20 mt-2 active:scale-95">
+                            Отправить заявку
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: Обратный звонок / Кредитная заявка -->
+    <div id="callback-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-charcoal border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-up">
+            <button onclick="closeCallbackModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-900 hover:bg-amber-500 text-zinc-400 hover:text-obsidian flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                <i data-lucide="phone-call" class="w-6 h-6"></i>
+            </div>
+            <h3 id="callback-title" class="font-display font-bold text-2xl text-white">Заказать звонок</h3>
+            <p id="callback-subtitle" class="text-sm text-zinc-400 mt-1.5 mb-6">Оставьте контакты, и специалист AURA MOTORS перезвонит вам в течение 5 минут.</p>
+
+            <form onsubmit="submitCallbackForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Ваше имя *</label>
+                    <input type="text" required placeholder="Иван" class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Номер телефона *</label>
+                    <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-obsidian font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-amber-500/20 active:scale-95">
+                    Жду звонка
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // База данных автомобилей автосалона
+        const carsData = [
+            {
+                id: 1,
+                brand: "Porsche",
+                model: "911 Carrera S",
+                category: "sport",
+                categoryLabel: "Спорткар",
+                year: 2025,
+                mileage: 0,
+                engine: "Бензин, 3.0 л",
+                power: "450 л.с.",
+                accel: "3.5 сек",
+                drive: "Задний",
+                price: 18900000,
+                badge: "Новинка 2025",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+                description: "Легендарное купе в пакете Sport Chrono. Керамические тормоза PCCB, спортивная выхлопная система, отделка салона кожей Club Leather цвета трюфель."
+            },
+            {
+                id: 2,
+                brand: "BMW",
+                model: "X7 M60i xDrive",
+                category: "suv",
+                categoryLabel: "Внедорожник",
+                year: 2025,
+                mileage: 0,
+                engine: "Бензин, 4.4 л V8",
+                power: "530 л.с.",
+                accel: "4.7 сек",
+                drive: "Полный",
+                price: 16450000,
+                badge: "В наличии",
+                image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80",
+                description: "Флагманский полноразмерный кроссовер с панорамной крышей Sky Lounge, аудиосистемой Bowers & Wilkins Diamond и пневмоподвеской."
+            },
+            {
+                id: 3,
+                brand: "Zeekr",
+                model: "001 FR Performance",
+                category: "electric",
+                categoryLabel: "Электрокар",
+                year: 2025,
+                mileage: 0,
+                engine: "Электро, 100 кВт·ч",
+                power: "789 л.с.",
+                accel: "3.3 сек",
+                drive: "Полный",
+                price: 7850000,
+                badge: "Хит продаж",
+                image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80",
+                description: "Сверхтехнологичный электрический шутинг-брейк с запасом хода до 650 км, карбоновым обвесом, пневмоподвеской и автоматическими дверьми."
+            },
+            {
+                id: 4,
+                brand: "Mercedes-Benz",
+                model: "S 500 4MATIC Long",
+                category: "sedan",
+                categoryLabel: "Седан",
+                year: 2024,
+                mileage: 4200,
+                engine: "Бензин, 3.0 л",
+                power: "435 л.с.",
+                accel: "4.9 сек",
+                drive: "Полный",
+                price: 17200000,
+                badge: "Пробег 4 200 км",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80",
+                description: "Эталон представительского класса. Задние кресла Executive с массажем, подруливающая задняя ось, проекционный дисплей с дополненной реальностью."
+            },
+            {
+                id: 5,
+                brand: "Audi",
+                model: "RS e-tron GT",
+                category: "electric",
+                categoryLabel: "Электрокар",
+                year: 2025,
+                mileage: 0,
+                engine: "Электро, 93 кВт·ч",
+                power: "646 л.с.",
+                accel: "3.3 сек",
+                drive: "Полный",
+                price: 13600000,
+                badge: "В наличии",
+                image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=80",
+                description: "Электрический гран-туризмо с 800-вольтовой архитектурой быстрой зарядки, матричными лазерными фарами и карбоновой крышей."
+            },
+            {
+                id: 6,
+                brand: "Land Rover",
+                model: "Range Rover Autobiography",
+                category: "suv",
+                categoryLabel: "Внедорожник",
+                year: 2025,
+                mileage: 0,
+                engine: "Дизель, 3.0 л",
+                power: "350 л.с.",
+                accel: "6.1 сек",
+                drive: "Полный",
+                price: 23900000,
+                badge: "Эксклюзив",
+                image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80",
+                description: "Британская роскошь в максимальной комплектации Autobiography. Кожа Semi-Aniline, система активного шумоподавления Meridian Signature."
+            },
+            {
+                id: 7,
+                brand: "BMW",
+                model: "M5 Competition",
+                category: "sedan",
+                categoryLabel: "Седан",
+                year: 2024,
+                mileage: 6800,
+                engine: "Бензин, 4.4 л V8",
+                power: "625 л.с.",
+                accel: "3.3 сек",
+                drive: "Полный",
+                price: 14800000,
+                badge: "Пробег 6 800 км",
+                image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80",
+                description: "Бескомпромиссный бизнес-седан с отключаемым передним приводом, карбон-керамикой и индивидуальным цветом кузова Frozen Deep Grey."
+            },
+            {
+                id: 8,
+                brand: "Mercedes-AMG",
+                model: "GT 63 S Coupe",
+                category: "sport",
+                categoryLabel: "Спорткар",
+                year: 2025,
+                mileage: 0,
+                engine: "Бензин, 4.0 л V8",
+                power: "585 л.с.",
+                accel: "3.2 сек",
+                drive: "Полный",
+                price: 24500000,
+                badge: "Новинка 2025",
+                image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80",
+                description: "Новое поколение легендарного купе AMG с посадочной формулой 2+2, активной аэродинамикой и системой стабилизации кренов."
+            },
+            {
+                id: 9,
+                brand: "Li Auto",
+                model: "L9 Max Restyling",
+                category: "suv",
+                categoryLabel: "Внедорожник",
+                year: 2025,
+                mileage: 0,
+                engine: "Гибрид, 1.5 л + Электро",
+                power: "449 л.с.",
+                accel: "5.3 сек",
+                drive: "Полный",
+                price: 7490000,
+                badge: "Топ семейный",
+                image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80",
+                description: "Флагманский 6-местный гибридный кроссовер с запасом хода 1315 км, встроенным холодильником, тремя OLED-экранами и автопилотом."
+            }
+        ];
+
+        // Текущее состояние фильтров
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+        let currentMaxPrice = 999999999;
+
+        // Форматирование цены в рублях
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+        }
+
+        // Форматирование пробега
+        function formatMileage(km) {
+            if (km === 0) return "Новый (0 км)";
+            return km.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " км";
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            populateCalculatorSelect();
+            filterAndRenderCars();
+            updateCalculator();
+
+            // Устанавливаем минимальную дату в форме на завтра
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateInput = document.getElementById('form-user-date');
+            if (dateInput) {
+                dateInput.value = tomorrow.toISOString().split('T')[0];
+                dateInput.min = new Date().toISOString().split('T')[0];
+            }
+        });
+
+        // Переключение мобильного меню
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Установка фильтра категории по клику на вкладки
+        function setCategoryFilter(category) {
+            currentCategory = category;
+
+            // Обновляем визуальный стиль кнопок
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = "category-btn active px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-amber-500 text-obsidian shadow-lg shadow-amber-500/20";
+                } else {
+                    btn.className = "category-btn px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-cardbg text-zinc-300 border border-zinc-800 hover:border-zinc-600";
+                }
+            });
+
+            // Синхронизируем с селектом в Hero
+            document.getElementById('hero-category-select').value = category;
+            filterAndRenderCars();
+        }
+
+        // Применение поиска из Hero-секции
+        function applyHeroSearch() {
+            currentSearchQuery = document.getElementById('hero-search-input').value.trim().toLowerCase();
+            const selectedCat = document.getElementById('hero-category-select').value;
+            currentMaxPrice = parseInt(document.getElementById('hero-price-select').value, 10);
+
+            setCategoryFilter(selectedCat);
+
+            // Плавный скролл к каталогу
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Сброс всех фильтров
+        function resetAllFilters() {
+            currentCategory = 'all';
+            currentSearchQuery = '';
+            currentMaxPrice = 999999999;
+
+            document.getElementById('hero-search-input').value = '';
+            document.getElementById('hero-category-select').value = 'all';
+            document.getElementById('hero-price-select').value = '999999999';
+            document.getElementById('sort-select').value = 'default';
+
+            setCategoryFilter('all');
+        }
+
+        // Фильтрация, сортировка и отрисовка карточек
+        function filterAndRenderCars() {
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = carsData.filter(car => {
+                const matchesCategory = currentCategory === 'all' || car.category === currentCategory;
+                const fullName = `${car.brand} ${car.model}`.toLowerCase();
+                const matchesSearch = fullName.includes(currentSearchQuery);
+                const matchesPrice = car.price <= currentMaxPrice;
+                return matchesCategory && matchesSearch && matchesPrice;
+            });
+
+            // Сортировка
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'year-desc') {
+                filtered.sort((a, b) => b.year - a.year);
+            }
+
+            const grid = document.getElementById('cars-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('cars-count');
+
+            countLabel.textContent = `Найдено: ${filtered.length} авто`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(car => `
+                <article class="bg-cardbg border border-zinc-800/90 hover:border-amber-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-amber-500/10 group">
+                    <div>
+                        <!-- Фото автомобиля -->
+                        <div class="relative aspect-[16/10] bg-zinc-900 overflow-hidden cursor-pointer" onclick="openCarModal(${car.id}, 'Тест-драйв')">
+                            <img src="${car.image}"
+                                 onerror="this.src='https://placehold.co/800x500/18181f/f59e0b?text=${encodeURIComponent(car.brand + ' ' + car.model)}'"
+                                 alt="${car.brand} ${car.model}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cardbg via-transparent to-transparent opacity-80"></div>
+                            <span class="absolute top-3.5 left-3.5 bg-obsidian/85 backdrop-blur-md border border-white/10 text-amber-400 text-xs font-semibold px-3 py-1 rounded-lg">
+                                ${car.badge}
+                            </span>
+                            <span class="absolute top-3.5 right-3.5 bg-obsidian/85 backdrop-blur-md text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-lg">
+                                ${car.categoryLabel}
+                            </span>
+                        </div>
+
+                        <!-- Информация об авто -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">${car.brand}</span>
+                                    <h3 class="font-display font-bold text-xl text-white mt-0.5 group-hover:text-amber-300 transition-colors">
+                                        ${car.model}
+                                    </h3>
+                                </div>
+                                <span class="text-xs font-bold bg-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md">
+                                    ${car.year} г.
+                                </span>
+                            </div>
+
+                            <!-- Краткие характеристики -->
+                            <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 mt-5 pt-4 border-t border-zinc-800/80 text-xs text-zinc-400">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="gauge" class="w-4 h-4 text-zinc-500"></i>
+                                    <span>${formatMileage(car.mileage)}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="zap" class="w-4 h-4 text-zinc-500"></i>
+                                    <span>${car.power}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="fuel" class="w-4 h-4 text-zinc-500"></i>
+                                    <span>${car.engine}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="timer" class="w-4 h-4 text-zinc-500"></i>
+                                    <span>0–100: ${car.accel}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Цена и кнопки действий -->
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="mb-4">
+                            <span class="text-[11px] text-zinc-500 block">Стоимость в автосалоне</span>
+                            <div class="font-display font-extrabold text-2xl text-white">${formatPrice(car.price)}</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openCarModal(${car.id}, 'Покупка / Бронь')"
+                                class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition-colors">
+                                Подробнее
+                            </button>
+                            <button onclick="openCarModal(${car.id}, 'Тест-драйв')"
+                                class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian text-xs font-bold transition-colors shadow-md shadow-amber-500/15">
+                                Тест-драйв
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            // Переинициализация иконок Lucide для новых карточек
+            lucide.createIcons();
+        }
+
+        // --- ЛОГИКА КАЛЬКУЛЯТОРА АВТОКРЕДИТА ---
+        function populateCalculatorSelect() {
+            const select = document.getElementById('calc-car-select');
+            select.innerHTML = `<option value="custom">Своя стоимость автомобиля</option>` +
+                carsData.map(car => `<option value="${car.price}">${car.brand} ${car.model} — ${formatPrice(car.price)}</option>`).join('');
+        }
+
+        function onCalcCarChange() {
+            const val = document.getElementById('calc-car-select').value;
+            if (val !== 'custom') {
+                document.getElementById('calc-price-range').value = val;
+                updateCalculator();
+            }
+        }
+
+        function updateCalculator() {
+            const price = parseInt(document.getElementById('calc-price-range').value, 10);
+            const downPercent = parseInt(document.getElementById('calc-down-range').value, 10);
+            const months = parseInt(document.getElementById('calc-term-range').value, 10);
+
+            const downPayment = Math.round(price * (downPercent / 100));
+            const loanAmount = price - downPayment;
+
+            // Динамическая ставка в зависимости от первоначального взноса
+            let annualRate = 9.9;
+            if (downPercent >= 50) annualRate = 4.9;
+            else if (downPercent >= 30) annualRate = 7.9;
+
+            const monthlyRate = (annualRate / 100) / 12;
+            const monthlyPayment = Math.round(
+                (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months))
+            );
+
+            // Обновление UI
+            document.getElementById('calc-price-display').textContent = formatPrice(price);
+            document.getElementById('calc-down-percent').textContent = downPercent;
+            document.getElementById('calc-down-display').textContent = formatPrice(downPayment);
+
+            const years = (months / 12).toFixed(1).replace('.0', '');
+            document.getElementById('calc-term-display').textContent = `${months} мес. (${years} г.)`;
+
+            document.getElementById('calc-monthly-result').textContent = formatPrice(monthlyPayment);
+            document.getElementById('calc-loan-amount').textContent = formatPrice(loanAmount);
+            document.getElementById('calc-rate-display').textContent = `${annualRate}% годовых`;
+        }
+
+        function openCreditApplication() {
+            const monthly = document.getElementById('calc-monthly-result').textContent;
+            const loan = document.getElementById('calc-loan-amount').textContent;
+            openCallbackModal(
+                'Заявка на автокредит',
+                `Сумма кредита: ${loan}, платеж ~${monthly}/мес. Получите решение от 12 банков за 15 минут.`
+            );
+        }
+
+        // --- МОДАЛЬНОЕ ОКНО АВТОМОБИЛЯ ---
+        function openCarModal(carId, requestType = 'Тест-драйв') {
+            const car = carsData.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('modal-car-img').src = car.image;
+            document.getElementById('modal-car-badge').textContent = car.badge;
+            document.getElementById('modal-car-title').textContent = `${car.brand} ${car.model}`;
+            document.getElementById('modal-car-price').textContent = formatPrice(car.price);
+            document.getElementById('modal-car-desc').textContent = car.description;
+
+            document.getElementById('modal-spec-year').textContent = `${car.year} г.`;
+            document.getElementById('modal-spec-engine').textContent = car.engine;
+            document.getElementById('modal-spec-power').textContent = car.power;
+            document.getElementById('modal-spec-accel').textContent = car.accel;
+            document.getElementById('modal-spec-drive').textContent = car.drive;
+            document.getElementById('modal-spec-mileage').textContent = formatMileage(car.mileage);
+
+            document.getElementById('form-car-name').value = `${car.brand} ${car.model}`;
+            switchRequestType(requestType);
+
+            const modal = document.getElementById('car-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCarModal() {
+            const modal = document.getElementById('car-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function switchRequestType(type) {
+            document.getElementById('form-request-type').value = type;
+            const tabTest = document.getElementById('tab-testdrive');
+            const tabBuy = document.getElementById('tab-buy');
+            const heading = document.getElementById('modal-form-heading');
+            const dateWrapper = document.getElementById('date-field-wrapper');
+
+            if (type === 'Тест-драйв') {
+                tabTest.className = "py-2 text-xs font-bold rounded-lg bg-amber-500 text-obsidian transition-all";
+                tabBuy.className = "py-2 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition-all";
+                heading.textContent = "Запись на тест-драйв";
+                dateWrapper.classList.remove('hidden');
+            } else {
+                tabBuy.className = "py-2 text-xs font-bold rounded-lg bg-amber-500 text-obsidian transition-all";
+                tabTest.className = "py-2 text-xs font-bold rounded-lg text-zinc-400 hover:text-white transition-all";
+                heading.textContent = "Забронировать автомобиль";
+                dateWrapper.classList.add('hidden');
+            }
+        }
+
+        function submitCarRequest(e) {
+            e.preventDefault();
+            const carName = document.getElementById('form-car-name').value;
+            const reqType = document.getElementById('form-request-type').value;
+            const userName = document.getElementById('form-user-name').value;
+
+            closeCarModal();
+            e.target.reset();
+            showToast(
+                `${reqType}: ${carName}`,
+                `${userName}, ваша заявка принята! Персональный менеджер свяжется с вами в ближайшее время.`
+            );
+        }
+
+        // --- МОДАЛЬНОЕ ОКНО ОБРАТНОГО ЗВОНКА ---
+        function openCallbackModal(title, subtitle = 'Оставьте контакты, и специалист AURA MOTORS перезвонит вам в течение 5 минут.') {
+            document.getElementById('callback-title').textContent = title;
+            document.getElementById('callback-subtitle').textContent = subtitle;
+            const modal = document.getElementById('callback-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCallbackModal() {
+            const modal = document.getElementById('callback-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function submitCallbackForm(e) {
+            e.preventDefault();
+            closeCallbackModal();
+            e.target.reset();
+            showToast('Запрос принят', 'Мы уже передали ваши контакты старшему менеджеру.');
+        }
+
+        function handleFooterForm(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('VIP-консьерж на связи', 'Ожидайте звонка специалиста в течение 3 минут.');
+        }
+
+        // Всплывающее уведомление (Toast)
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4500);
+        }
+
+        // Закрытие модальных окон по клику на фон или клавишу Escape
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'car-modal') closeCarModal();
+            if (e.target.id === 'callback-modal') closeCallbackModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCarModal();
+                closeCallbackModal();
+            }
+        });
+    </script>
+</body>
+</html>

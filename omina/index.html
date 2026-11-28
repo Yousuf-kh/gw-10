@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sehrli Maktab — Sehrgarning Akademiyasi</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    // Configure Tailwind theme tokens for dark fantasy aesthetics
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#060814',
+            indigoDeep: '#0b1026',
+            indigoCard: 'rgba(15, 22, 52, 0.72)',
+            gold: '#e6b85c',
+            goldBright: '#ffd67a',
+            amberGlow: '#d9822b',
+            starlight: '#eef2ff',
+            muted: '#9aa5c8'
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'serif'],
+            serifMystic: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Inter"', 'sans-serif']
+          },
+          boxShadow: {
+            goldGlow: '0 0 28px rgba(230, 184, 92, 0.25)',
+            goldStrong: '0 0 40px rgba(255, 214, 122, 0.45)',
+            mysticCard: '0 20px 50px rgba(2, 4, 14, 0.75)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark fantasy background and typography */
+    body {
+      background-color: #060814;
+      color: #eef2ff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient cosmic radial glow layers */
+    .cosmic-bg {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(230, 184, 92, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 82% 25%, rgba(79, 70, 229, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(217, 130, 43, 0.09) 0%, transparent 55%),
+        linear-gradient(180deg, #050712 0%, #090e22 50%, #050712 100%);
+    }
+
+    /* Starfield canvas behind content */
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphism panels with subtle gold borders */
+    .mystic-glass {
+      background: linear-gradient(145deg, rgba(16, 23, 54, 0.78), rgba(8, 12, 30, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(230, 184, 92, 0.22);
+    }
+
+    .mystic-glass:hover {
+      border-color: rgba(255, 214, 122, 0.5);
+    }
+
+    /* Subtle gold shimmer text effect */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fff0bd 0%, #e6b85c 45%, #c77d24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Ornate divider line */
+    .mystic-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(230, 184, 92, 0.55), transparent);
+    }
+
+    /* Gentle floating animation for emblems */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Reveal animation for result card */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-reveal {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom scrollbar for dark aesthetic */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(230, 184, 92, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(230, 184, 92, 0.65);
+    }
+  </style>
+</head>
+<body class="cosmic-bg min-h-screen relative selection:bg-gold/30 selection:text-goldBright">
+  <!-- Interactive Floating Starfield & Particles Canvas -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Page Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- 1. Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-gold/15 bg-midnight/80 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-18 sm:h-20 py-3">
+          <!-- Brand Logo -->
+          <a href="#bosh-sahifa" class="flex items-center gap-3 group rounded-xl focus:outline-none">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/50 bg-indigoDeep flex items-center justify-center shadow-goldGlow group-hover:border-goldBright transition-all duration-300">
+              <!-- Star & Crescent Emblem SVG -->
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-goldBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2.5L14.6 8.8L21.5 9.4L16.2 13.9L17.8 20.6L12 17L6.2 20.6L7.8 13.9L2.5 9.4L9.4 8.8L12 2.5Z" />
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block leading-tight">
+                Sehrli Maktab
+              </span>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-muted hidden sm:block">
+                Sehrgarning Akademiyasi
+              </span>
+            </div>
+          </a>
+
+          <!-- Desktop Navigation Links -->
+          <nav aria-label="Asosiy menyu" class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#fakultetlar" class="text-starlight/85 hover:text-goldBright transition-colors py-2">
+              Fakultetlar
+            </a>
+            <a href="#fanlar" class="text-starlight/85 hover:text-goldBright transition-colors py-2">
+              Fanlar
+            </a>
+            <a href="#qabul" class="text-starlight/85 hover:text-goldBright transition-colors py-2">
+              Qabul
+            </a>
+            <a
+              href="#qabul"
+              class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold to-amberGlow text-midnight font-semibold shadow-goldGlow hover:shadow-goldStrong hover:brightness-110 transition-all duration-300"
+            >
+              Ariza topshirish
+            </a>
+          </nav>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Menyuni ochish yoki yopish"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl border border-gold/25 bg-indigoDeep/80 text-goldBright hover:border-gold/60 transition"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Collapsible Menu -->
+        <div id="mobile-menu" class="md:hidden hidden pb-4 pt-1 border-t border-gold/15 space-y-1">
+          <a href="#fakultetlar" class="mobile-nav-link block px-4 py-3 rounded-xl text-starlight/90 hover:bg-gold/10 hover:text-goldBright transition">
+            Fakultetlar
+          </a>
+          <a href="#fanlar" class="mobile-nav-link block px-4 py-3 rounded-xl text-starlight/90 hover:bg-gold/10 hover:text-goldBright transition">
+            Fanlar
+          </a>
+          <a href="#qabul" class="mobile-nav-link block px-4 py-3 rounded-xl text-starlight/90 hover:bg-gold/10 hover:text-goldBright transition">
+            Qabul
+          </a>
+          <div class="pt-2 px-2">
+            <a href="#qabul" class="mobile-nav-link block text-center w-full py-3 rounded-xl bg-gradient-to-r from-gold to-amberGlow text-midnight font-semibold shadow-goldGlow">
+              Qabulga ariza
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="bosh-sahifa" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Mystical Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/35 bg-indigoDeep/80 text-goldBright text-xs sm:text-sm tracking-wide mb-7 shadow-goldGlow">
+          <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+          <span>Sehrgarning Akademiyasi • Qadimiy Ilm Maskani</span>
+        </div>
+
+        <!-- Mystical Headline -->
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-wide leading-tight sm:leading-[1.15] mb-6">
+          Yulduzlar Ortida Yashiringan
+          <span class="block gold-gradient-text mt-1">Sehrli Maktab</span>
+          <span class="block font-serifMystic italic font-medium text-2xl sm:text-4xl lg:text-5xl text-starlight/90 mt-2">
+            Sehrgarning Akademiyasiga Xush Kelibsiz
+          </span>
+        </h1>
+
+        <!-- Short Uzbek Description -->
+        <p class="font-serifMystic text-lg sm:text-2xl text-muted max-w-3xl mx-auto leading-relaxed mb-10">
+          Tabiat unsurlarining sirli tilini o‘rganing, tungi osmon yulduzlaridan ilhom oling va o‘zingizdagi yashirin qudratni uyg‘oting. Bu yerda har bir talaba o‘z taqdir yo‘lini sehr va donishmandlik bilan bunyod etadi.
+        </p>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+          <a
+            href="#qabul"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-goldBright via-gold to-amberGlow text-midnight font-semibold text-base shadow-goldGlow hover:shadow-goldStrong hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+          >
+            <span>Qabulga ariza</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+
+          <a
+            href="#fakultetlar"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl border border-gold/40 bg-indigoDeep/75 text-goldBright font-medium text-base hover:bg-gold/10 hover:border-goldBright transition-all duration-300 flex items-center justify-center gap-2"
+          >
+            <span>Fakultetlarni ko‘rish</span>
+          </a>
+        </div>
+
+        <!-- Subtle Academy Highlights Strip -->
+        <div class="mt-14 pt-8 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto text-center">
+          <div class="p-3 rounded-2xl bg-indigoCard/40 border border-gold/10">
+            <div class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">4 ta</div>
+            <div class="text-xs sm:text-sm text-muted mt-1">Qadimiy Sehrli Fakultet</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-indigoCard/40 border border-gold/10">
+            <div class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">120+</div>
+            <div class="text-xs sm:text-sm text-muted mt-1">Sirli Kitob va Qo‘lyozmalar</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-indigoCard/40 border border-gold/10">
+            <div class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">Cheksiz</div>
+            <div class="text-xs sm:text-sm text-muted mt-1">Ijodiy va Ruhiy Imkoniyat</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mystic-divider max-w-6xl w-full mx-auto"></div>
+
+    <!-- 3. Faculties Section ("Fakultetlar") -->
+    <section id="fakultetlar" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-gold font-medium mb-2">
+            Akademiya Bo‘limlari
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold gold-gradient-text mb-4">
+            Fakultetlar
+          </h2>
+          <p class="font-serifMystic text-lg sm:text-xl text-muted">
+            Har bir fakultet o‘ziga xos ruh, qadriyat va sehr yo‘nalishiga ega. Qalbingizga yaqin maskanni tanlang.
+          </p>
+        </div>
+
+        <!-- 4 Distinct Faculties Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7">
+
+          <!-- Faculty 1: Olov Qal'asi -->
+          <article class="mystic-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-mysticCard border-t-2 border-t-amber-500/80 transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 animate-float-slow">
+                  <!-- Flame Emblem SVG -->
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 4.2-2.5 6.8-2.5 10a4.5 4.5 0 009 0c0-2.1-1-3.9-2.2-5.2-.3 1.4-1.3 2.2-2.5 2.2 1.2-2.5.4-5.2-1.8-7z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.5A4.5 4.5 0 0012 21a4.5 4.5 0 004.5-6.5" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-400/25">
+                  Olov Unsuru
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-starlight mb-2">
+                Olov Qal’asi
+              </h3>
+              <p class="font-serifMystic italic text-amber-300/90 text-base mb-3">
+                “Jasorat, iroda va yorug‘lik uchquni”
+              </p>
+              <p class="text-sm text-muted leading-relaxed">
+                Qat’iyatli, jasur va maqsadiga sodiq sehrgarlar maskani. Bu yerda ichki alangani boshqarish, yorug‘lik qudratini jamlash va qiyinchiliklar oldida bukilmaslik o‘rgatiladi.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-amber-200/80">
+              <span>Ramzi: Tillarang Olov</span>
+              <a href="#qabul" class="text-goldBright hover:underline font-medium">Sinab ko‘rish →</a>
+            </div>
+          </article>
+
+          <!-- Faculty 2: Yulduz Qo'riqchilari -->
+          <article class="mystic-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-mysticCard border-t-2 border-t-indigo-400/80 transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-300/40 flex items-center justify-center text-indigo-200 animate-float-slow" style="animation-delay: 0.8s;">
+                  <!-- Star & Orbit Emblem SVG -->
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 4.6L19.3 8.3l-3.6 3.6.9 5.1L12 14.6 7.4 17l.9-5.1-3.6-3.6 5.1-.7L12 3z" />
+                    <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-300/25">
+                  Osmon &amp; Vaqt
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-starlight mb-2">
+                Yulduz Qo‘riqchilari
+              </h3>
+              <p class="font-serifMystic italic text-indigo-200/90 text-base mb-3">
+                “Tungi osmon sirlari va bashorat nuri”
+              </p>
+              <p class="text-sm text-muted leading-relaxed">
+                Koinot harakatini, sayyoralar uyg‘unligini va tungi osmon nishonalarini o‘rganuvchi zukko kuzatuvchilar fakulteti. Ular sabr, aniqlik va chuqur tafakkurni qadrlaydilar.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-indigo-200/80">
+              <span>Ramzi: Kumush Yulduz</span>
+              <a href="#qabul" class="text-goldBright hover:underline font-medium">Sinab ko‘rish →</a>
+            </div>
+          </article>
+
+          <!-- Faculty 3: O'rmon Ruhlari -->
+          <article class="mystic-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-mysticCard border-t-2 border-t-emerald-400/80 transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-300/40 flex items-center justify-center text-emerald-300 animate-float-slow" style="animation-delay: 1.6s;">
+                  <!-- Leaf & Spirit Emblem SVG -->
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-7.5 5.5-14 14-14 0 8.5-6.5 14-14 14z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 19l8.5-8.5" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-200 border border-emerald-300/25">
+                  Tabiat &amp; Hayot
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-starlight mb-2">
+                O‘rmon Ruhlari
+              </h3>
+              <p class="font-serifMystic italic text-emerald-200/90 text-base mb-3">
+                “Qadimiy ildizlar va shifobaxsh nafas”
+              </p>
+              <p class="text-sm text-muted leading-relaxed">
+                Sehrli o‘rmonlar, giyohlar olami va tirik tabiat bilan hamnafas bo‘lgan mehrli bunyodkorlar. Ular tabiat muvozanatini saqlash, shifo berish va yangilanish sehrini egallaydilar.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-emerald-200/80">
+              <span>Ramzi: Zumrad Barg</span>
+              <a href="#qabul" class="text-goldBright hover:underline font-medium">Sinab ko‘rish →</a>
+            </div>
+          </article>
+
+          <!-- Faculty 4: Tuman Bilimdonlari -->
+          <article class="mystic-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-mysticCard border-t-2 border-t-cyan-300/80 transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-300/40 flex items-center justify-center text-cyan-200 animate-float-slow" style="animation-delay: 2.4s;">
+                  <!-- Book & Prism Emblem SVG -->
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5c-2.5-2-6.5-2-9-0.5v13c2.5-1.5 6.5-1.5 9 0.5m0-13c2.5-2 6.5-2 9-0.5v13c-2.5-1.5-6.5-1.5-9 0.5m0-13v13" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-300/25">
+                  Donish &amp; Sirlar
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-starlight mb-2">
+                Tuman Bilimdonlari
+              </h3>
+              <p class="font-serifMystic italic text-cyan-200/90 text-base mb-3">
+                “Yashirin ma’nolar va tiniq idrok”
+              </p>
+              <p class="text-sm text-muted leading-relaxed">
+                Qadimiy qo‘lyozmalar, murakkab ramzlar va nozik ruhiy qonuniyatlarni kashf etuvchi izlanuvchilar. Ular tuman ortidagi haqiqatni ko‘ra oladigan chuqur bilim egalari sanaladi.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-cyan-200/80">
+              <span>Ramzi: Oq Tuman Kaliti</span>
+              <a href="#qabul" class="text-goldBright hover:underline font-medium">Sinab ko‘rish →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="mystic-divider max-w-6xl w-full mx-auto"></div>
+
+    <!-- 4. Courses / Disciplines Section ("Asosiy Fanlar") -->
+    <section id="fanlar" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-gold font-medium mb-2">
+            O‘quv Dasturi
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold gold-gradient-text mb-4">
+            Asosiy Fanlar
+          </h2>
+          <p class="font-serifMystic text-lg sm:text-xl text-muted">
+            Akademiyada nazariya va amaliyot uyg‘unlashgan maxsus fanlar orqali haqiqiy sehrgarlik san’ati o‘rgatiladi.
+          </p>
+        </div>
+
+        <!-- Disciplines Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Discipline 1: Elementar Sehr -->
+          <div class="mystic-glass rounded-2xl p-6 hover:border-gold/50 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-goldBright mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-starlight mb-2">
+              Elementar Sehr
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Olov, suv, shamol va tuproq oqimlarini sezish, ularni birlashtirish hamda tabiiy muvozanatda yo‘naltirish san’ati.
+            </p>
+          </div>
+
+          <!-- Discipline 2: Damlamalar va Ikslirlar -->
+          <div class="mystic-glass rounded-2xl p-6 hover:border-gold/50 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-goldBright mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-4 0v5.5L6.5 16A3 3 0 009.1 20.5h5.8a3 3 0 002.6-4.5L13 8.5V3" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 14.5h8" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-starlight mb-2">
+              Damlamalar va Ikslirlar
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Noyob o‘simliklar, oy shudringi va minerallardan tiniq, tetiklantiruvchi hamda kuch bag‘ishlovchi ikslirlar tayyorlash ilmi.
+            </p>
+          </div>
+
+          <!-- Discipline 3: Yulduz Astronomiyasi -->
+          <div class="mystic-glass rounded-2xl p-6 hover:border-gold/50 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-goldBright mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-starlight mb-2">
+              Yulduz Astronomiyasi
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Yulduz turkumlari xaritasi, fasllar almashinuvi va tungi osmon jismlarining sehrli marosimlarga ta’sirini o‘rganish.
+            </p>
+          </div>
+
+          <!-- Discipline 4: Himoya Afsonalari -->
+          <div class="mystic-glass rounded-2xl p-6 hover:border-gold/50 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-goldBright mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.5v6c0 5-3.2 8.8-7.5 10.5-4.3-1.7-7.5-5.5-7.5-10.5v-6L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l2 2 3.5-3.5" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-starlight mb-2">
+              Himoya Afsonalari
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Ruhiy xotirjamlik qalqonlari, muhofaza ramzlari va qadimiy afsonalar asosida barqaror himoya maydonlarini yaratish usullari.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="mystic-divider max-w-6xl w-full mx-auto"></div>
+
+    <!-- 5. Interactive Admission / Sorting Section ("Sehrli Qabul / Fakultet Aniqlash") -->
+    <section id="qabul" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-gold font-medium mb-2">
+            Taqdir Ko‘zgusi
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold gold-gradient-text mb-4">
+            Sehrli Qabul / Fakultet Aniqlash
+          </h2>
+          <p class="font-serifMystic text-lg sm:text-xl text-muted">
+            Ismingizni kiriting va sizga eng yaqin fazilat hamda unsur yoki ruhiyatni tanlang — Akademiya sizga mos fakultetni aniqlab beradi.
+          </p>
+        </div>
+
+        <!-- Admission Interactive Card -->
+        <div class="mystic-glass rounded-3xl p-6 sm:p-10 shadow-mysticCard border border-gold/30">
+          <form id="sorting-form" class="space-y-8" novalidate>
+            <!-- Step 1: Name Input -->
+            <div>
+              <label for="student-name" class="block font-display text-sm sm:text-base font-semibold text-goldBright mb-2.5">
+                1. Talabgorning ismi
+              </label>
+              <input
+                id="student-name"
+                name="studentName"
+                type="text"
+                maxlength="50"
+                placeholder="Masalan: Dilnoza yoki Amirbek"
+                class="w-full px-4 py-3.5 rounded-2xl bg-midnight/80 border border-gold/25 text-starlight placeholder-muted/60 focus:outline-none focus:border-goldBright focus:ring-2 focus:ring-gold/25 transition"
+              />
+              <p id="name-error" class="text-xs text-amber-300 mt-2 hidden">
+                Iltimos, davom etish uchun ismingizni kiriting.
+              </p>
+            </div>
+
+            <!-- Step 2: Trait / Element Selection -->
+            <div>
+              <span class="block font-display text-sm sm:text-base font-semibold text-goldBright mb-3">
+                2. Sizga yaqin fazilat va unsur
+              </span>
+              <div id="trait-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Option 1: Jasorat & Olov -->
+                <button
+                  type="button"
+                  data-trait="olov"
+                  class="trait-btn text-left p-4 rounded-2xl border border-gold/20 bg-midnight/65 hover:border-gold/60 hover:bg-indigoDeep/90 transition-all flex items-start gap-3.5"
+                >
+                  <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0 mt-0.5 font-display font-bold">
+                    🔥
+                  </span>
+                  <div>
+                    <div class="font-semibold text-starlight text-sm sm:text-base">Jasorat va Olov</div>
+                    <div class="text-xs text-muted mt-0.5">Qat’iyat, yetakchilik va yorug‘lik intilishi</div>
+                  </div>
+                </button>
+
+                <!-- Option 2: Zukkolik & Yulduzlar -->
+                <button
+                  type="button"
+                  data-trait="yulduz"
+                  class="trait-btn text-left p-4 rounded-2xl border border-gold/20 bg-midnight/65 hover:border-gold/60 hover:bg-indigoDeep/90 transition-all flex items-start gap-3.5"
+                >
+                  <span class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-300/30 flex items-center justify-center text-indigo-200 shrink-0 mt-0.5 font-display font-bold">
+                    ✦
+                  </span>
+                  <div>
+                    <div class="font-semibold text-starlight text-sm sm:text-base">Zukkolik va Yulduzlar</div>
+                    <div class="text-xs text-muted mt-0.5">Uzoqni ko‘ra bilish, sabr va osmon sirlari</div>
+                  </div>
+                </button>
+
+                <!-- Option 3: Mehr & O'rmon -->
+                <button
+                  type="button"
+                  data-trait="ormon"
+                  class="trait-btn text-left p-4 rounded-2xl border border-gold/20 bg-midnight/65 hover:border-gold/60 hover:bg-indigoDeep/90 transition-all flex items-start gap-3.5"
+                >
+                  <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-300/30 flex items-center justify-center text-emerald-200 shrink-0 mt-0.5 font-display font-bold">
+                    🌿
+                  </span>
+                  <div>
+                    <div class="font-semibold text-starlight text-sm sm:text-base">Mehr va Tabiat Ruhi</div>
+                    <div class="text-xs text-muted mt-0.5">Hamjihatlik, shifo va tirik tabiat uyg‘unligi</div>
+                  </div>
+                </button>
+
+                <!-- Option 4: Donishmandlik & Tuman -->
+                <button
+                  type="button"
+                  data-trait="tuman"
+                  class="trait-btn text-left p-4 rounded-2xl border border-gold/20 bg-midnight/65 hover:border-gold/60 hover:bg-indigoDeep/90 transition-all flex items-start gap-3.5"
+                >
+                  <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-300/30 flex items-center justify-center text-cyan-200 shrink-0 mt-0.5 font-display font-bold">
+                     mist
+                  </span>
+                  <div>
+                    <div class="font-semibold text-starlight text-sm sm:text-base">Donishmandlik va Sirlar</div>
+                    <div class="text-xs text-muted mt-0.5">Chuqur tahlil, topqirlik va yashirin bilimlar</div>
+                  </div>
+                </button>
+              </div>
+              <p id="trait-error" class="text-xs text-amber-300 mt-2 hidden">
+                Iltimos, sizga yaqin fazilat va unsurni tanlang.
+              </p>
+            </div>
+
+            <!-- Submit & Reset Actions -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <button
+                type="submit"
+                class="w-full sm:w-auto flex-1 px-8 py-4 rounded-2xl bg-gradient-to-r from-goldBright via-gold to-amberGlow text-midnight font-semibold text-base shadow-goldGlow hover:shadow-goldStrong hover:-translate-y-0.5 transition-all duration-300"
+              >
+                Fakultetni aniqlash
+              </button>
+              <button
+                id="reset-sorting-btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-4 rounded-2xl border border-gold/25 text-muted hover:text-starlight hover:border-gold/50 transition text-sm font-medium"
+              >
+                Tozalash
+              </button>
+            </div>
+          </form>
+
+          <!-- Personalized Faculty Assignment Result Container -->
+          <div id="assignment-result" class="hidden mt-9 pt-8 border-t border-gold/25">
+            <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-indigoDeep/95 via-midnight to-indigoDeep/90 border border-gold/45 shadow-goldGlow animate-reveal">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <span class="text-xs uppercase tracking-[0.22em] text-goldBright font-semibold">
+                  Rasmiy Taqsimot Natijasi
+                </span>
+                <span id="result-badge" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-gold/15 text-goldBright border border-gold/35 w-fit">
+                  Sehrli Muhr
+                </span>
+              </div>
+
+              <h3 id="result-faculty-title" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-2">
+                <!-- Populated dynamically -->
+              </h3>
+
+              <p id="result-greeting" class="font-serifMystic text-xl sm:text-2xl text-starlight mb-3">
+                <!-- Populated dynamically -->
+              </p>
+
+              <p id="result-description" class="text-sm sm:text-base text-muted leading-relaxed mb-5">
+                <!-- Populated dynamically -->
+              </p>
+
+              <div class="p-4 rounded-xl bg-midnight/75 border border-gold/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm text-starlight/90">
+                  <span class="text-gold font-semibold">Tavsiya etilgan asosiy fan:</span>
+                  <span id="result-course" class="ml-1"></span>
+                </div>
+                <span id="result-motto" class="font-serifMystic italic text-goldBright text-base"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer in Uzbek -->
+    <footer class="mt-auto border-t border-gold/15 bg-midnight/90 backdrop-blur-md py-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div>
+          <div class="font-display text-lg font-bold gold-gradient-text">
+            Sehrli Maktab
+          </div>
+          <p class="text-xs sm:text-sm text-muted mt-1">
+            Sehrgarning Akademiyasi — Bilim, ruhiy uyg‘unlik va sirli kashfiyotlar maskani.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-muted">
+          <a href="#fakultetlar" class="hover:text-goldBright transition">Fakultetlar</a>
+          <a href="#fanlar" class="hover:text-goldBright transition">Fanlar</a>
+          <a href="#qabul" class="hover:text-goldBright transition">Qabul</a>
+        </div>
+
+        <p class="text-xs text-muted/80">
+          © <span id="current-year">2026</span> Sehrli Maktab. Barcha huquqlar himoyalangan.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightweight JavaScript for Starfield, Mobile Menu & Faculty Sorting -->
+  <script>
+    (function () {
+      // Set dynamic year safely
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        // Close mobile menu when any link inside is tapped
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // 2. Interactive Faculty Sorting Logic ("Sehrli Qabul")
+      const sortingForm = document.getElementById('sorting-form');
+      const nameInput = document.getElementById('student-name');
+      const nameError = document.getElementById('name-error');
+      const traitError = document.getElementById('trait-error');
+      const traitButtons = document.querySelectorAll('.trait-btn');
+      const resetBtn = document.getElementById('reset-sorting-btn');
+
+      const resultBox = document.getElementById('assignment-result');
+      const resultBadge = document.getElementById('result-badge');
+      const resultTitle = document.getElementById('result-faculty-title');
+      const resultGreeting = document.getElementById('result-greeting');
+      const resultDesc = document.getElementById('result-description');
+      const resultCourse = document.getElementById('result-course');
+      const resultMotto = document.getElementById('result-motto');
+
+      let selectedTrait = null;
+
+      // Faculty profiles mapped to traits
+      const facultyData = {
+        olov: {
+          title: 'Olov Qal’asi Fakulteti',
+          badge: 'Olov Unsuru • Jasorat',
+          course: 'Elementar Sehr',
+          motto: '“Qalbdagi alanga yo‘lni yoritadi.”',
+          description:
+            'Siz qiyinchiliklardan cho‘chimaydigan, maqsad sari dadil qadam tashlaydigan va atrofga iliqlik ulasha oladigan kuchli ruh egasisiz. Olov Qal’asida siz iroda qudratini yanada mustahkamlab, haqiqiy yetakchilik san’atini o‘rganasiz.'
+        },
+        yulduz: {
+          title: 'Yulduz Qo‘riqchilari Fakulteti',
+          badge: 'Osmon & Vaqt • Zukkolik',
+          course: 'Yulduz Astronomiyasi',
+          motto: '“Har bir yulduzda bir sirli ishora bor.”',
+          description:
+            'Siz sokinlikda chuqur mushohada yurita oladigan, koinot uyg‘unligini sezadigan va kelajak ufqlarni ilg‘ay oladigan ziyoli izlanuvchisiz. Yulduz Qo‘riqchilari safida siz osmon xaritalari va vaqt qonuniyatlarini kashf etasiz.'
+        },
+        ormon: {
+          title: 'O‘rmon Ruhlari Fakulteti',
+          badge: 'Tabiat & Hayot • Mehr',
+          course: 'Damlamalar va Ikslirlar',
+          motto: '“Tabiat bilan hamnafas qalb hech qachon yolg‘iz emas.”',
+          description:
+            'Siz mehr-oqibatli, sezgir va atrof-muhitdagi nozik o‘zgarishlarni darhol anglaydigan ruh egasisiz. O‘rmon Ruhlari fakultetida siz shifobaxsh giyohlar, tirik unsurlar va uyg‘unlik sehrini chuqur o‘zlashtirasiz.'
+        },
+        tuman: {
+          title: 'Tuman Bilimdonlari Fakulteti',
+          badge: 'Donish & Sirlar • Idrok',
+          course: 'Himoya Afsonalari',
+          motto: '“Haqiqat ko‘pincha mayin tuman ortida yashirinadi.”',
+          description:
+            'Siz savollar ortidagi chuqur ma’nolarni izlaydigan, mantiq va sezgi uyg‘unligida ish ko‘radigan zukko bilimdon ekansiz. Tuman Bilimdonlari safida siz qadimiy ramzlar va mustahkam himoya afsonalari sirlarini o‘rganasiz.'
+        }
+      };
+
+      // Highlight selected trait card
+      traitButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTrait = btn.getAttribute('data-trait');
+          traitError.classList.add('hidden');
+
+          traitButtons.forEach((item) => {
+            const active = item === btn;
+            item.classList.toggle('border-goldBright', active);
+            item.classList.toggle('bg-gold/15', active);
+            item.classList.toggle('shadow-goldGlow', active);
+            item.classList.toggle('border-gold/20', !active);
+            item.classList.toggle('bg-midnight/65', !active);
+          });
+        });
+      });
+
+      // Handle form submission to compute personalized faculty assignment
+      sortingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const cleanName = nameInput.value.trim();
+        let valid = true;
+
+        if (!cleanName) {
+          nameError.classList.remove('hidden');
+          nameInput.focus();
+          valid = false;
+        } else {
+          nameError.classList.add('hidden');
+        }
+
+        if (!selectedTrait) {
+          traitError.classList.remove('hidden');
+          valid = false;
+        } else {
+          traitError.classList.add('hidden');
+        }
+
+        if (!valid) return;
+
+        const profile = facultyData[selectedTrait];
+        if (!profile) return;
+
+        // Update result DOM elements safely using textContent
+        resultBadge.textContent = profile.badge;
+        resultTitle.textContent = profile.title;
+        resultGreeting.textContent = `Tabriklaymiz, ${cleanName}! Sehrli Taqsimot sizni tanladi.`;
+        resultDesc.textContent = profile.description;
+        resultCourse.textContent = profile.course;
+        resultMotto.textContent = profile.motto;
+
+        // Re-trigger entrance animation cleanly
+        const innerCard = resultBox.firstElementChild;
+        if (innerCard) {
+          innerCard.classList.remove('animate-reveal');
+          void innerCard.offsetWidth;
+          innerCard.classList.add('animate-reveal');
+        }
+
+        resultBox.classList.remove('hidden');
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Reset form and result state
+      resetBtn.addEventListener('click', () => {
+        sortingForm.reset();
+        selectedTrait = null;
+        nameError.classList.add('hidden');
+        traitError.classList.add('hidden');
+        resultBox.classList.add('hidden');
+
+        traitButtons.forEach((item) => {
+          item.classList.remove('border-goldBright', 'bg-gold/15', 'shadow-goldGlow');
+          item.classList.add('border-gold/20', 'bg-midnight/65');
+        });
+      });
+
+      // 3. Responsive Floating Stars & Golden Dust Canvas
+      const canvas = document.getElementById('starfield-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let stars = [];
+      let animationFrameId = null;
+
+      function createStars(width, height) {
+        const count = Math.min(130, Math.max(45, Math.floor((width * height) / 14000)));
+        const generated = [];
+        for (let i = 0; i < count; i++) {
+          const isGold = Math.random() > 0.68;
+          generated.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: isGold ? Math.random() * 1.9 + 0.7 : Math.random() * 1.4 + 0.4,
+            alpha: Math.random() * 0.75 + 0.2,
+            twinkleSpeed: Math.random() * 0.02 + 0.005,
+            twinklePhase: Math.random() * Math.PI * 2,
+            driftX: (Math.random() - 0.5) * 0.14,
+            driftY: (Math.random() - 0.5) * 0.14,
+            isGold
+          });
+        }
+        return generated;
+      }
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = createStars(width, height);
+      }
+
+      function drawStars() {
+        if (!canvas || !ctx) return;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.twinklePhase += s.twinkleSpeed;
+          s.x += s.driftX;
+          s.y += s.driftY;
+
+          // Wrap around screen edges smoothly
+          if (s.x < -10) s.x = width + 10;
+          if (s.x > width + 10) s.x = -10;
+          if (s.y < -10) s.y = height + 10;
+          if (s.y > height + 10) s.y = -10;
+
+          const currentAlpha = Math.max(0.1, Math.min(0.95, s.alpha + Math.sin(s.twinklePhase) * 0.25));
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          if (s.isGold) {
+            ctx.fillStyle = `rgba(255, 214, 122, ${currentAlpha})`;
+          } else {
+            ctx.fillStyle = `rgba(224, 231, 255, ${currentAlpha})`;
+          }
+          ctx.fill();
+        }
+
+        animationFrameId = window.requestAnimationFrame(drawStars);
+      }
+
+      if (canvas && ctx) {
+        resizeCanvas();
+        drawStars();
+
+        window.addEventListener('resize', () => {
+          if (animationFrameId) {
+            window.cancelAnimationFrame(animationFrameId);
+          }
+          resizeCanvas();
+          drawStars();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoddyCamp — Zamonaviy IT va Dasturlash Akademiyasi</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#090D16',
+                            800: '#111827',
+                            700: '#1F2937',
+                        },
+                        brand: {
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            cyan: '#06B6D4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Maxsus animatsiyalar va gradient effektlar */
+        body {
+            background-color: #090D16;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.4);
+        }
+
+        .hero-blob {
+            position: absolute;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .code-line {
+            opacity: 0;
+            animation: fadeInLine 0.5s forwards;
+        }
+
+        @keyframes fadeInLine {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navigatsiya (Header) -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-105 transition-transform">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tight text-white">
+                        Coddy<span class="text-blue-400">Camp</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Menyu -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#kurslar" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Kurslar</a>
+                    <a href="#afzalliklar" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Afzalliklar</a>
+                    <a href="#mentorlar" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Mentorlar</a>
+                    <a href="#aloqa" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Aloqa</a>
+                </nav>
+
+                <!-- CTA Tugma va Mobil Menyu Tugmasi -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('Umumiy')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-xl shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95">
+                        Ro'yxatdan o'tish
+                    </button>
+                    
+                    <!-- Mobil menyu tugmasi -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menyu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-gray-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#kurslar" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700/50">Kurslar</a>
+            <a href="#afzalliklar" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700/50">Afzalliklar</a>
+            <a href="#mentorlar" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700/50">Mentorlar</a>
+            <a href="#aloqa" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700/50">Aloqa</a>
+            <div class="pt-2">
+                <button onclick="openModal('Umumiy')" class="w-full py-3 text-center font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl">
+                    Ro'yxatdan o'tish
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Asosiy (Hero) Bo'lim -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
+        <!-- Orqa fon yorug'lik effektlari -->
+        <div class="hero-blob w-96 h-96 bg-blue-600 rounded-full top-10 -left-20"></div>
+        <div class="hero-blob w-96 h-96 bg-purple-600 rounded-full bottom-10 -right-20" style="animation-delay: 3s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Chap ustun: Matn va Tugmalar -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-card border border-blue-500/30 text-blue-400 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                        <span>Yangi guruhlarga qabul boshlandi!</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Kelajak kasblarini <br class="hidden sm:inline">
+                        <span class="gradient-text">CoddyCamp</span> bilan <br class="hidden sm:inline">
+                        noldan o'rganing!
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Amaliyotga asoslangan zamonaviy dasturlash, dizayn va sun'iy intellekt kurslari. Tajribali senior mentorlar ko'magida 6 oyda ilk IT karyerangizni boshlang.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openModal('Bepul birinchi dars')" class="w-full sm:w-auto px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-2xl shadow-xl shadow-blue-600/25 transition-all hover:-translate-y-1 flex items-center justify-center space-x-2">
+                            <span>Bepul darsga yozilish</span>
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                        <a href="#kurslar" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-gray-200 glass-card hover:bg-gray-800/80 rounded-2xl transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-layer-group text-blue-400"></i>
+                            <span>Kurslarni ko'rish</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- O'ng ustun: Interaktiv Kod Muharriri Illyustratsiyasi -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-full">
+                        <!-- Kod oynasi -->
+                        <div class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-gray-700/80 glow-effect">
+                            <!-- Oyna yuqori paneli -->
+                            <div class="bg-gray-900/90 px-4 py-3 flex items-center justify-between border-b border-gray-800">
+                                <div class="flex space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-gray-400">kelajak_karyera.js</span>
+                                <span class="text-xs text-blue-400 font-semibold">CoddyCamp IDE</span>
+                            </div>
+                            
+                            <!-- Kod matni -->
+                            <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm space-y-2.5 text-gray-300 bg-dark-900/60">
+                                <div class="code-line" style="animation-delay: 0.1s;">
+                                    <span class="text-purple-400">const</span> <span class="text-blue-400">student</span> = {
+                                </div>
+                                <div class="code-line pl-4" style="animation-delay: 0.3s;">
+                                    maqsad: <span class="text-green-400">"Senior Dasturchi bo'lish"</span>,
+                                </div>
+                                <div class="code-line pl-4" style="animation-delay: 0.5s;">
+                                    akademiya: <span class="text-green-400">"CoddyCamp"</span>,
+                                </div>
+                                <div class="code-line pl-4" style="animation-delay: 0.7s;">
+                                    ko'nikmalar: [<span class="text-yellow-300">"React"</span>, <span class="text-yellow-300">"Python"</span>, <span class="text-yellow-300">"AI"</span>]
+                                </div>
+                                <div class="code-line" style="animation-delay: 0.9s;">};</div>
+                                <div class="code-line pt-2" style="animation-delay: 1.1s;">
+                                    <span class="text-purple-400">function</span> <span class="text-blue-300">startCareer</span>(user) {
+                                </div>
+                                <div class="code-line pl-4" style="animation-delay: 1.3s;">
+                                    <span class="text-purple-400">if</span> (user.akademiya === <span class="text-green-400">"CoddyCamp"</span>) {
+                                </div>
+                                <div class="code-line pl-8 text-cyan-400" style="animation-delay: 1.5s;">
+                                    return "Muvaffaqiyatli IT karyera! 🚀";
+                                </div>
+                                <div class="code-line pl-4" style="animation-delay: 1.7s;">}</div>
+                                <div class="code-line" style="animation-delay: 1.9s;">}</div>
+                            </div>
+
+                            <!-- Natija paneli -->
+                            <div class="bg-blue-950/40 px-5 py-3 border-t border-blue-500/20 flex items-center justify-between">
+                                <span class="text-xs font-mono text-green-400 flex items-center gap-2">
+                                    <i class="fas fa-check-circle"></i> Natija: Muvaffaqiyatli IT karyera! 🚀
+                                </span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-500/20 text-blue-300 rounded">100% Amaliy</span>
+                            </div>
+                        </div>
+
+                        <!-- Suzuvchi nishon (Floating Badge) -->
+                        <div class="hidden sm:flex items-center space-x-3 glass-card px-4 py-3 rounded-2xl absolute -bottom-6 -left-6 border border-purple-500/30 shadow-xl">
+                            <div class="w-10 h-10 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center text-lg">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Ishga joylashish</p>
+                                <p class="text-sm font-bold text-white">90% bitiruvchilar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistika (Stats Bar) -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center border border-gray-800">
+                <div class="space-y-1">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold gradient-text">1500+</h3>
+                    <p class="text-sm sm:text-base text-gray-400 font-medium">Muvaffaqiyatli bitiruvchilar</p>
+                </div>
+                <div class="space-y-1 sm:border-x border-gray-800">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold gradient-text">15+</h3>
+                    <p class="text-sm sm:text-base text-gray-400 font-medium">Amaliy yo'nalishdagi kurslar</p>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold gradient-text">90%</h3>
+                    <p class="text-sm sm:text-base text-gray-400 font-medium">Ishga joylashish ko'rsatkichi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mashhur Kurslar Bo'limi -->
+    <section id="kurslar" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider">Yo'nalishlar</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Mashhur kurslarimiz</h2>
+                <p class="text-gray-400 text-base sm:text-lg">
+                    Bozorda eng talabgir bo'lgan IT kasblarni tanlang va tajribali mutaxassislar bilan o'rganing.
+                </p>
+            </div>
+
+            <!-- Kurs Kartochkalari -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- 1-Kurs: Frontend -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-2 transition-all duration-300 border border-gray-800 hover:border-blue-500/50 group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 text-xs font-medium bg-gray-800 text-gray-300 rounded-lg">6 oy</span>
+                            <span class="px-2.5 py-1 text-xs font-medium bg-blue-500/10 text-blue-400 rounded-lg">Boshlang'ich</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Frontend Dasturlash</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            HTML5, CSS3, Tailwind, JavaScript va React.js yordamida zamonaviy va tezkor veb-saytlar yaratishni o'rganing.
+                        </p>
+                    </div>
+                    <button onclick="openModal('Frontend Dasturlash')" class="w-full py-3 px-4 rounded-xl bg-gray-800 hover:bg-blue-600 text-white text-sm font-semibold transition-colors flex items-center justify-center space-x-2">
+                        <span>Batafsil</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- 2-Kurs: Python & Backend -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-2 transition-all duration-300 border border-gray-800 hover:border-purple-500/50 group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 text-xs font-medium bg-gray-800 text-gray-300 rounded-lg">7 oy</span>
+                            <span class="px-2.5 py-1 text-xs font-medium bg-purple-500/10 text-purple-400 rounded-lg">Noldan</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Python & Backend</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            Python, Django, FastAPI, PostgreSQL va Telegram botlar yaratish orqali murakkab server tizimlarini quring.
+                        </p>
+                    </div>
+                    <button onclick="openModal('Python & Backend')" class="w-full py-3 px-4 rounded-xl bg-gray-800 hover:bg-purple-600 text-white text-sm font-semibold transition-colors flex items-center justify-center space-x-2">
+                        <span>Batafsil</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- 3-Kurs: UI/UX Dizayn -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-2 transition-all duration-300 border border-gray-800 hover:border-pink-500/50 group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-pen-nib"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 text-xs font-medium bg-gray-800 text-gray-300 rounded-lg">4 oy</span>
+                            <span class="px-2.5 py-1 text-xs font-medium bg-pink-500/10 text-pink-400 rounded-lg">Boshlang'ich</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Grafik va UI/UX Dizayn</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            Figma, Adobe Photoshop va Illustrator dasturlarida mobil ilovalar va veb-saytlar uchun jozibador dizaynlar yarating.
+                        </p>
+                    </div>
+                    <button onclick="openModal('Grafik va UI/UX Dizayn')" class="w-full py-3 px-4 rounded-xl bg-gray-800 hover:bg-pink-600 text-white text-sm font-semibold transition-colors flex items-center justify-center space-x-2">
+                        <span>Batafsil</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- 4-Kurs: Sun'iy Intellekt (AI) -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-2 transition-all duration-300 border border-gray-800 hover:border-cyan-500/50 group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 text-xs font-medium bg-gray-800 text-gray-300 rounded-lg">5 oy</span>
+                            <span class="px-2.5 py-1 text-xs font-medium bg-cyan-500/10 text-cyan-400 rounded-lg">Yangi</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Sun'iy Intellekt (AI)</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            Machine Learning, neyron tarmoqlar, ChatGPT API va ma'lumotlar tahlili (Data Science) bilan ishlashni o'rganing.
+                        </p>
+                    </div>
+                    <button onclick="openModal('Sun\'iy Intellekt (AI)')" class="w-full py-3 px-4 rounded-xl bg-gray-800 hover:bg-cyan-600 text-white text-sm font-semibold transition-colors flex items-center justify-center space-x-2">
+                        <span>Batafsil</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Nima uchun CoddyCamp? (Afzalliklar) -->
+    <section id="afzalliklar" class="py-20 bg-dark-800/40 border-y border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-purple-400 font-semibold text-sm uppercase tracking-wider">Afzalliklarimiz</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Nima uchun aynan CoddyCamp?</h2>
+                <p class="text-gray-400 text-base sm:text-lg">
+                    Biz shunchaki nazariya o'rgatmaymiz — biz sizni haqiqiy IT bozoriga tayyorlaymiz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Afzallik 1 -->
+                <div class="p-6 rounded-3xl bg-dark-900/60 border border-gray-800 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center text-white text-xl shadow-lg">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Kuchli Mentorlar</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Yirik mahalliy va xalqaro IT kompaniyalarda ishlaydigan Senior va Middle darajadagi amaliyotchi ustozlar.
+                    </p>
+                </div>
+
+                <!-- Afzallik 2 -->
+                <div class="p-6 rounded-3xl bg-dark-900/60 border border-gray-800 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center text-white text-xl shadow-lg">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Real Loyihalar</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Kurs davomida kamida 5+ real loyihalar yaratasiz va ishga kirish uchun kuchli GitHub portfolioga ega bo'lasiz.
+                    </p>
+                </div>
+
+                <!-- Afzallik 3 -->
+                <div class="p-6 rounded-3xl bg-dark-900/60 border border-gray-800 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-600 to-cyan-400 flex items-center justify-center text-white text-xl shadow-lg">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">24/7 Coworking Zona</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Darsdan tashqari vaqtlarda kelib, tezkor internet va qulay muhitda qo'shimcha shug'ullanish imkoniyati.
+                    </p>
+                </div>
+
+                <!-- Afzallik 4 -->
+                <div class="p-6 rounded-3xl bg-dark-900/60 border border-gray-800 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-400 flex items-center justify-center text-white text-xl shadow-lg">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Rasmiy Sertifikat</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Kursni muvaffaqiyatli tamomlagan o'quvchilarga QR-kodli rasmiy sertifikat va ishga joylashishda yordam beriladi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentorlar Bo'limi -->
+    <section id="mentorlar" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider">Jamoa</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Tajribali mentorlarimiz</h2>
+                <p class="text-gray-400 text-base sm:text-lg">
+                    Sizga o'z sohasining haqiqiy professionallari ta'lim beradi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mentor 1 -->
+                <div class="glass-card rounded-3xl p-6 text-center border border-gray-800 hover:border-blue-500/40 transition-all">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 p-1">
+                        <div class="w-full h-full rounded-full bg-dark-800 flex items-center justify-center text-3xl font-bold text-blue-400">
+                            AR
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Azizbek Rahimov</h3>
+                    <p class="text-blue-400 text-sm font-medium mb-3">Senior Frontend Developer (6+ yil tajriba)</p>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        React, Next.js va TypeScript bo'yicha mutaxassis. 10 dan ortiq xalqaro fintech loyihalar ishtirokchisi.
+                    </p>
+                </div>
+
+                <!-- Mentor 2 -->
+                <div class="glass-card rounded-3xl p-6 text-center border border-gray-800 hover:border-purple-500/40 transition-all">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-tr from-purple-600 to-pink-600 p-1">
+                        <div class="w-full h-full rounded-full bg-dark-800 flex items-center justify-center text-3xl font-bold text-purple-400">
+                            MK
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Madina Karimova</h3>
+                    <p class="text-purple-400 text-sm font-medium mb-3">Lead UI/UX Designer (5+ yil tajriba)</p>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Dizayn tizimlari va foydalanuvchi interfeyslari bo'yicha ekspert. 300 dan ortiq shogirdlar ustozi.
+                    </p>
+                </div>
+
+                <!-- Mentor 3 -->
+                <div class="glass-card rounded-3xl p-6 text-center border border-gray-800 hover:border-cyan-500/40 transition-all">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-600 p-1">
+                        <div class="w-full h-full rounded-full bg-dark-800 flex items-center justify-center text-3xl font-bold text-cyan-400">
+                            JS
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Javohir Sultonov</h3>
+                    <p class="text-cyan-400 text-sm font-medium mb-3">Python & AI Engineer (7+ yil tajriba)</p>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Yuqori yuklamali backend tizimlari va sun'iy intellekt modellari arxitektori.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bepul Darsga Yozilish Banner (CTA Section) -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 p-8 sm:p-12 text-center shadow-2xl relative overflow-hidden">
+            <div class="relative z-10 space-y-6">
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+                    Qaysi yo'nalishni tanlashni bilmayapsizmi?
+                </h2>
+                <p class="text-blue-100 max-w-2xl mx-auto text-sm sm:text-base">
+                    Bepul ochiq darsimizga tashrif buyuring! Mentorlarimiz bilan tanishing, o'zingizga mos kasbni tanlang va IT olamiga ilk qadamni tashlang.
+                </p>
+                <button onclick="openModal('Bepul maslahat va ochiq dars')" class="px-8 py-4 bg-white text-indigo-700 font-bold rounded-2xl shadow-lg hover:bg-gray-100 transition-all hover:scale-105">
+                    Bepul birinchi darsga yoziling
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Aloqa) -->
+    <footer id="aloqa" class="bg-dark-900 border-t border-gray-800 pt-16 pb-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <!-- Brend -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center space-x-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                            &lt;/&gt;
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Coddy<span class="text-blue-400">Camp</span></span>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Zamonaviy kasblar va dasturlash akademiyasi. Kelajagingizni bugun biz bilan quring!
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="#" aria-label="Telegram" class="w-10 h-10 rounded-xl bg-gray-800 hover:bg-blue-500 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-gray-800 hover:bg-pink-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kurslar -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Kurslar</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#kurslar" class="hover:text-blue-400 transition-colors">Frontend Dasturlash</a></li>
+                        <li><a href="#kurslar" class="hover:text-blue-400 transition-colors">Python & Backend</a></li>
+                        <li><a href="#kurslar" class="hover:text-blue-400 transition-colors">Grafik va UI/UX Dizayn</a></li>
+                        <li><a href="#kurslar" class="hover:text-blue-400 transition-colors">Sun'iy Intellekt (AI)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sahifalar -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Ma'lumotlar</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#afzalliklar" class="hover:text-blue-400 transition-colors">Nima uchun CoddyCamp?</a></li>
+                        <li><a href="#mentorlar" class="hover:text-blue-400 transition-colors">Mentorlarimiz</a></li>
+                        <li><button onclick="openModal('Bepul dars')" class="hover:text-blue-400 transition-colors">Bepul darsga yozilish</button></li>
+                    </ul>
+                </div>
+
+                <!-- Aloqa ma'lumotlari -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Biz bilan bog'lanish</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-400 mt-1"></i>
+                            <span>Toshkent shahri, Chilonzor tumani, Bunyodkor shoh ko'chasi, 42-uy</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone-alt text-blue-400"></i>
+                            <a href="tel:+998712000000" class="hover:text-white">+998 (71) 200-00-00</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-clock text-blue-400"></i>
+                            <span>Du - Sha: 09:00 dan 20:00 gacha</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 CoddyCamp IT Akademiyasi. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interaktiv Ro'yxatdan O'tish Modali -->
+    <div id="registerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity">
+        <div class="glass-card bg-dark-800 w-full max-w-md rounded-3xl p-6 sm:p-8 border border-gray-700 shadow-2xl relative transform transition-all">
+            <!-- Yopish tugmasi -->
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Forma holati -->
+            <div id="modalFormContainer">
+                <div class="mb-6">
+                    <span class="inline-block px-3 py-1 text-xs font-semibold bg-blue-500/10 text-blue-400 rounded-full mb-2">
+                        Bepul ochiq dars
+                    </span>
+                    <h3 class="text-2xl font-extrabold text-white">Bepul birinchi darsga yoziling</h3>
+                    <p class="text-sm text-gray-400 mt-1">
+                        Ma'lumotlaringizni qoldiring, operatorlarimiz 15 daqiqa ichida siz bilan bog'lanishadi.
+                    </p>
+                </div>
+
+                <form id="registrationForm" class="space-y-4">
+                    <div>
+                        <label for="userName" class="block text-xs font-medium text-gray-300 mb-1.5">Ismingiz</label>
+                        <input type="text" id="userName" required placeholder="Masalan: Sardor Aliyev"
+                            class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label for="userPhone" class="block text-xs font-medium text-gray-300 mb-1.5">Telefon raqamingiz</label>
+                        <input type="tel" id="userPhone" required placeholder="+998 90 123 45 67"
+                            class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label for="courseSelect" class="block text-xs font-medium text-gray-300 mb-1.5">Kursni tanlang</label>
+                        <select id="courseSelect"
+                            class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-gray-700 text-white focus:outline-none focus:border-blue-500 text-sm">
+                            <option value="Frontend Dasturlash">Frontend Dasturlash</option>
+                            <option value="Python & Backend">Python & Backend</option>
+                            <option value="Grafik va UI/UX Dizayn">Grafik va UI/UX Dizayn</option>
+                            <option value="Sun'iy Intellekt (AI)">Sun'iy Intellekt (AI)</option>
+                            <option value="Bepul maslahat">Hali tanlamadim (Maslahat kerak)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 mt-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all">
+                        Arizani yuborish
+                    </button>
+                </form>
+            </div>
+
+            <!-- Muvaffaqiyatli yuborilgandagi xabar -->
+            <div id="modalSuccessMessage" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-3xl">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">Arizangiz qabul qilindi!</h3>
+                <p id="successText" class="text-sm text-gray-300 leading-relaxed">
+                    Rahmat! Tez orada menejerlarimiz siz bilan bog'lanishadi.
+                </p>
+                <button onclick="closeModal()" class="px-6 py-2.5 bg-gray-800 hover:bg-gray-700 text-white text-sm font-semibold rounded-xl transition-colors">
+                    Yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktivlik -->
+    <script>
+        // Mobil menyuni ochish va yopish
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Modal oynani boshqarish
+        const modal = document.getElementById('registerModal');
+        const formContainer = document.getElementById('modalFormContainer');
+        const successMessage = document.getElementById('modalSuccessMessage');
+        const courseSelect = document.getElementById('courseSelect');
+        const regForm = document.getElementById('registrationForm');
+        const successText = document.getElementById('successText');
+
+        function openModal(selectedCourse) {
+            // Formani boshlang'ich holatiga qaytarish
+            formContainer.classList.remove('hidden');
+            successMessage.classList.add('hidden');
+            regForm.reset();
+
+            // Agar aniq kurs bosilgan bo'lsa, ro'yxatdan o'shani tanlash
+            for (let i = 0; i < courseSelect.options.length; i++) {
+                if (courseSelect.options[i].value === selectedCourse) {
+                    courseSelect.selectedIndex = i;
+                    break;
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            mobileMenu.classList.add('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Modal tashqarisiga bosilganda yopish
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Forma yuborilganda
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('userName').value.trim();
+            const course = courseSelect.value;
+
+            successText.innerHTML = `Hurmatli <span class="text-white font-semibold">${name}</span>, sizning <span class="text-blue-400 font-semibold">${course}</span> yo'nalishi bo'yicha bepul darsga so'rovingiz qabul qilindi. Tez orada qo'ng'iroq qilamiz!`;
+            
+            formContainer.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

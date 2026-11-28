@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviatsiya Dunyosi — Samolyotlar va Parvoz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060d1f',
+              900: '#0a192f',
+              800: '#112240',
+              700: '#1d3557',
+            },
+            skytech: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            silver: {
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Maxsus aviatsiya animatsiyalari va effektlari */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-10%); opacity: 0.35; }
+      50% { opacity: 0.6; }
+      100% { transform: translateX(110%); opacity: 0.35; }
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+
+    .animate-float-plane {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-cloud {
+      animation: cloudDrift 26s linear infinite;
+    }
+
+    .radar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      animation: radarPulse 2.4s infinite;
+      pointer-events: none;
+    }
+
+    /* Metall/kumush shisha effekti */
+    .metallic-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 30px -10px rgba(10, 25, 47, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .metallic-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px -12px rgba(2, 132, 199, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1);
+      border-color: rgba(14, 165, 233, 0.55);
+    }
+
+    .dark-metallic-card {
+      background: linear-gradient(160deg, rgba(17, 34, 64, 0.9), rgba(10, 25, 47, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .dark-metallic-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.2);
+    }
+
+    /* Slider uslubi */
+    input[type="range"].aviation-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 9999px;
+      background: #1e293b;
+      outline: none;
+    }
+
+    input[type="range"].aviation-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      border: 3px solid #f8fafc;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].aviation-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].aviation-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      border: 3px solid #f8fafc;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.6);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-silver-100 text-navy-900 antialiased selection:bg-skytech-500 selection:text-white">
+
+  <!-- Yuqori navigatsiya menyusi -->
+  <header class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-silver-300/15 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brend logotipi -->
+        <a href="#bosh-sahifa" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-skytech-400 to-navy-700 flex items-center justify-center shadow-lg shadow-skytech-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">OSMON<span class="text-skytech-400">AVIATSIYA</span></span>
+            <span class="hidden sm:block text-[11px] uppercase tracking-widest text-silver-400">Parvoz va Texnologiya</span>
+          </div>
+        </a>
+
+        <!-- Desktop menyu -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+          <a href="#bosh-sahifa" class="px-3 py-2 rounded-lg text-silver-200 hover:text-white hover:bg-white/10 transition">Bosh sahifa</a>
+          <a href="#turlar" class="px-3 py-2 rounded-lg text-silver-200 hover:text-white hover:bg-white/10 transition">Samolyot turlari</a>
+          <a href="#taqqoslash" class="px-3 py-2 rounded-lg text-silver-200 hover:text-white hover:bg-white/10 transition">Taqqoslash</a>
+          <a href="#aerodinamika" class="px-3 py-2 rounded-lg text-silver-200 hover:text-white hover:bg-white/10 transition">Parvoz sirlari</a>
+          <a href="#simulyator" class="ml-2 px-4 py-2 rounded-xl bg-gradient-to-r from-skytech-500 to-skytech-600 hover:from-skytech-400 hover:to-skytech-500 text-white font-semibold shadow-md shadow-skytech-500/25 transition">
+            Simulyator
+          </a>
+        </nav>
+
+        <!-- Mobil menyu tugmasi -->
+        <button id="mobileMenuBtn" type="button" aria-label="Menyuni ochish" class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white transition">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobil ochiladigan menyu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="#bosh-sahifa" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-white/10 hover:text-white">Bosh sahifa</a>
+        <a href="#turlar" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-white/10 hover:text-white">Samolyot turlari</a>
+        <a href="#taqqoslash" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-white/10 hover:text-white">Taqqoslash jadvali</a>
+        <a href="#aerodinamika" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-white/10 hover:text-white">Parvoz qanday ishlaydi</a>
+        <a href="#simulyator" class="mobile-nav-link block px-4 py-2.5 rounded-xl bg-skytech-500/20 text-skytech-400 font-semibold">Parvoz simulyatori</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1) BOSH SAHIFA (HERO) -->
+  <section id="bosh-sahifa" class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-skytech-600/40 text-white pt-12 pb-20 sm:pt-20 sm:pb-28">
+    <!-- Dekorativ fon bulutlari va panjarasi -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-skytech-400/15 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-skytech-500/10 blur-3xl"></div>
+      <div class="animate-cloud absolute top-16 left-0 w-64 h-20 rounded-full bg-white/5 blur-xl"></div>
+      <div class="animate-cloud absolute top-44 left-1/3 w-80 h-24 rounded-full bg-white/5 blur-2xl" style="animation-delay: -11s;"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Chap taraf: Kirish matni va tugmalar -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-skytech-400 text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-skytech-400 animate-ping"></span>
+            Zamonaviy Aviatsiya va Aerodinamika Ensiklopediyasi
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Osmonni bo‘ysundirgan
+            <span class="block bg-gradient-to-r from-skytech-400 via-cyan-200 to-silver-200 bg-clip-text text-transparent">
+              muhandislik mo‘jizalari
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-silver-200/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Samolyotlar qit’alarni birlashtiradi, eng og‘ir yuklarni ko‘taradi va tovush tezligidan ham yuqori sur’atda harakatlanadi. Ushbu sahifada samolyot turlari, texnik ko‘rsatkichlar, parvoz fizikasi va jonli parvoz simulyatori bilan tanishing.
+          </p>
+
+          <!-- Tezkor o'tish tugmalari -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+            <a href="#turlar" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-skytech-400 to-skytech-600 hover:from-skytech-300 hover:to-skytech-500 text-navy-950 font-bold shadow-lg shadow-skytech-500/30 transition transform hover:-translate-y-0.5">
+              Samolyot turlarini ko‘rish
+            </a>
+            <a href="#simulyator" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold backdrop-blur-sm transition">
+              Simulyatorni sinash
+            </a>
+            <a href="#taqqoslash" class="px-5 py-3.5 rounded-2xl text-silver-200 hover:text-white underline underline-offset-4 decoration-skytech-400/70 font-medium transition">
+              Texnik jadval
+            </a>
+          </div>
+
+          <!-- Qisqa statistika -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-xl sm:text-2xl font-extrabold text-skytech-400">12 000+ m</div>
+              <div class="text-xs sm:text-sm text-silver-300">Kreyser balandligi</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-xl sm:text-2xl font-extrabold text-white">2 400+ km/s</div>
+              <div class="text-xs sm:text-sm text-silver-300">Qiruvchi tezligi</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-xl sm:text-2xl font-extrabold text-skytech-400">4 Kuch</div>
+              <div class="text-xs sm:text-sm text-silver-300">Parvoz muvozanati</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng taraf: Vizual samolyot kartasi -->
+        <div class="lg:col-span-5">
+          <div class="relative dark-metallic-card rounded-3xl p-6 sm:p-8 text-center">
+            <div class="flex items-center justify-between text-xs uppercase tracking-widest text-silver-400 mb-4">
+              <span>FLIGHT TELEMETRY</span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> FAOL HOLAT
+              </span>
+            </div>
+
+            <!-- SVG Samolyot tasviri -->
+            <div class="animate-float-plane my-4 flex justify-center">
+              <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-[0_18px_25px_rgba(56,189,248,0.35)]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="82" stroke="rgba(56,189,248,0.2)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <circle cx="100" cy="100" r="58" stroke="rgba(226,232,240,0.14)" stroke-width="1"/>
+                <!-- Fyuzelyaj va qanotlar -->
+                <path d="M100 24C106 24 110 34 110 52V88L174 126V140L110 118V154L130 169V178L100 169L70 178V169L90 154V118L26 140V126L90 88V52C90 34 94 24 100 24Z" fill="url(#planeGrad)" stroke="#e2e8f0" stroke-width="1.5"/>
+                <defs>
+                  <linearGradient id="planeGrad" x1="26" y1="24" x2="174" y2="178" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="55%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#0284c7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-left mt-4">
+              <div class="p-3 rounded-2xl bg-navy-950/70 border border-white/10">
+                <span class="text-xs text-silver-400 block">Aerodinamik profil</span>
+                <span class="text-sm font-bold text-white">Supersonic / Subsonic</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-navy-950/70 border border-white/10">
+                <span class="text-xs text-silver-400 block">Navigatsiya tizimi</span>
+                <span class="text-sm font-bold text-skytech-400">GPS + INS + Radar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) SAMOLYOT TURLARI (FILTRLANADIGAN KARTOCHKALAR) -->
+  <section id="turlar" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-skytech-600">Klassifikatsiya</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mt-1">Samolyot turlari</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">
+          Vazifasi va tuzilishiga ko‘ra samolyotlar turli guruhlarga bo‘linadi. Kerakli toifani tanlab, batafsil ma’lumot oling.
+        </p>
+      </div>
+
+      <!-- Filtr tugmalari -->
+      <div id="filterButtons" class="flex flex-wrap gap-2" role="group" aria-label="Samolyot turlarini filtrlash">
+        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white shadow-sm transition">
+          Barchasi
+        </button>
+        <button data-filter="passenger" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-800 border border-silver-300 hover:border-skytech-500 hover:text-skytech-600 transition">
+          Yo‘lovchi laynerlari
+        </button>
+        <button data-filter="fighter" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-800 border border-silver-300 hover:border-skytech-500 hover:text-skytech-600 transition">
+          Qiruvchi samolyotlar
+        </button>
+        <button data-filter="cargo" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-800 border border-silver-300 hover:border-skytech-500 hover:text-skytech-600 transition">
+          Yuk samolyotlari
+        </button>
+        <button data-filter="private" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-800 border border-silver-300 hover:border-skytech-500 hover:text-skytech-600 transition">
+          Shaxsiy jetlar
+        </button>
+      </div>
+    </div>
+
+    <!-- Kartochkalar konteyneri -->
+    <div id="aircraftCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <!-- JavaScript orqali to'ldiriladi -->
+    </div>
+  </section>
+
+  <!-- Batafsil ma'lumot modal oynasi (Kartochka tafsilotlari uchun) -->
+  <div id="aircraftModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-silver-200 relative animate-[fadeIn_0.2s_ease]">
+      <button id="closeModalBtn" type="button" aria-label="Yopish" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-silver-100 hover:bg-silver-200 flex items-center justify-center text-navy-900 font-bold transition">
+        ✕
+      </button>
+      <span id="modalCategoryBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-skytech-400/15 text-skytech-600 mb-3"></span>
+      <h3 id="modalTitle" class="text-2xl font-extrabold text-navy-900"></h3>
+      <p id="modalDescription" class="text-slate-600 mt-3 leading-relaxed"></p>
+
+      <div id="modalSpecs" class="grid grid-cols-2 gap-3 my-6"></div>
+
+      <div class="bg-silver-100 rounded-2xl p-4 border border-silver-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-navy-800 mb-1">Asosiy afzalligi</div>
+        <p id="modalHighlight" class="text-sm text-slate-700"></p>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <a href="#simulyator" id="modalSimBtn" class="px-5 py-2.5 rounded-xl bg-skytech-600 hover:bg-skytech-500 text-white text-sm font-semibold transition">
+          Simulyatorda ko‘rish
+        </a>
+        <button id="modalOkBtn" type="button" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
+          Tushunarli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) MASHHUR SAMOLYOTLAR VA TEXNIK KO'RSATKICHLAR TAQQOSLASH JADVALI -->
+  <section id="taqqoslash" class="py-16 sm:py-24 bg-white border-y border-silver-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-skytech-600">Texnik tahlil</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mt-1">Mashhur samolyotlar taqqoslash jadvali</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">
+            Dunyodagi eng taniqli samolyotlarning maksimal tezligi, parvoz masofasi, yo‘lovchi/yuk sig‘imi va shift balandligi bilan tanishing. Ustun sarlavhasini bosib saralash mumkin.
+          </p>
+        </div>
+        <div class="text-xs text-slate-500 bg-silver-100 px-3.5 py-2 rounded-xl border border-silver-200">
+          Maslahat: Ko‘rsatkich bo‘yicha saralash uchun jadval boshini bosing.
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-3xl border border-silver-200 shadow-sm">
+        <table class="w-full text-left border-collapse min-w-[720px]">
+          <thead>
+            <tr class="bg-navy-900 text-white text-xs sm:text-sm uppercase tracking-wider">
+              <th class="py-4 px-5 font-bold">Samolyot modeli</th>
+              <th class="py-4 px-5 font-bold">Turi</th>
+              <th class="py-4 px-5 font-bold">
+                <button type="button" data-sort="speed" class="sort-btn inline-flex items-center gap-1.5 hover:text-skytech-400 transition">
+                  Tezlik (km/s) <span>↕</span>
+                </button>
+              </th>
+              <th class="py-4 px-5 font-bold">
+                <button type="button" data-sort="range" class="sort-btn inline-flex items-center gap-1.5 hover:text-skytech-400 transition">
+                  Masofa (km) <span>↕</span>
+                </button>
+              </th>
+              <th class="py-4 px-5 font-bold">
+                <button type="button" data-sort="capacity" class="sort-btn inline-flex items-center gap-1.5 hover:text-skytech-400 transition">
+                  Sig‘im <span>↕</span>
+                </button>
+              </th>
+              <th class="py-4 px-5 font-bold">
+                <button type="button" data-sort="altitude" class="sort-btn inline-flex items-center gap-1.5 hover:text-skytech-400 transition">
+                  Balandlik (m) <span>↕</span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody" class="divide-y divide-silver-200 text-sm sm:text-base bg-white">
+            <!-- JavaScript orqali to'ldiriladi -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) PARVOZ QANDAY ISHLAYDI (AERODINAMIKA) -->
+  <section id="aerodinamika" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-skytech-600">Aerodinamika asoslari</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mt-1">Samolyot havoda qanday uchadi?</h2>
+      <p class="text-slate-600 mt-3">
+        Barqaror parvoz davomida samolyotga bir vaqtning o‘zida <strong>to‘rtta asosiy kuch</strong> ta’sir qiladi. Ularning muvozanati parvozning silliq va xavfsiz kechishini ta’minlaydi.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 1. Ko'tarish kuchi -->
+      <div class="metallic-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-skytech-500/15 text-skytech-600 flex items-center justify-center font-extrabold text-xl mb-4">
+            ↑
+          </div>
+          <h3 class="text-lg font-extrabold text-navy-900">Ko‘tarish kuchi (Lift)</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Qanotning maxsus egriligi va hujum burchagi tufayli qanot ustida past bosim, ostida esa yuqori bosim hosil bo‘lib, samolyotni yuqoriga ko‘taradi.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-silver-200 text-xs font-semibold text-skytech-600">
+          Yo‘nalish: Yuqoriga (Og‘irlikka qarshi)
+        </div>
+      </div>
+
+      <!-- 2. Tortish kuchi -->
+      <div class="metallic-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-extrabold text-xl mb-4">
+            →
+          </div>
+          <h3 class="text-lg font-extrabold text-navy-900">Tortish kuchi (Thrust)</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Reaktiv yoki turbovintli dvigatellar havoni orqaga kuchli oqim bilan itarib, Nyutonning uchinchi qonuniga binoan samolyotni oldinga harakatlantiradi.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-silver-200 text-xs font-semibold text-emerald-600">
+          Yo‘nalish: Oldinga (Qarshilikka qarshi)
+        </div>
+      </div>
+
+      <!-- 3. Og'irlik kuchi -->
+      <div class="metallic-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center font-extrabold text-xl mb-4">
+            ↓
+          </div>
+          <h3 class="text-lg font-extrabold text-navy-900">Og‘irlik kuchi (Weight)</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Yerning tortishish kuchi samolyot korpusi, yoqilg‘i, yo‘lovchilar va yuk massasini pastga tortadi. Ko‘tarish kuchi og‘irlikdan oshsa, samolyot ko‘tariladi.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-silver-200 text-xs font-semibold text-amber-600">
+          Yo‘nalish: Pastga (Yer markaziga)
+        </div>
+      </div>
+
+      <!-- 4. Havo qarshiligi -->
+      <div class="metallic-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center font-extrabold text-xl mb-4">
+            ←
+          </div>
+          <h3 class="text-lg font-extrabold text-navy-900">Qarshilik kuchi (Drag)</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Havo molekulalarining ishqalanishi va bosim farqi samolyot harakatini sekinlashtiradi. Silliq aerodinamik shakl qarshilikni minimallashtiradi.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-silver-200 text-xs font-semibold text-rose-600">
+          Yo‘nalish: Orqaga (Harakatga qarshi)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) INTERAKTIV PARVOZ VA TEZLIK SIMULYATORI -->
+  <section id="simulyator" class="py-16 sm:py-24 bg-navy-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-skytech-400">Interaktiv laboratoriya</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Parvoz va tezlik simulyatori</h2>
+          <p class="text-silver-300 mt-2 max-w-2xl">
+            Samolyot modelini tanlang, balandlik va tezlik slayderlarini harakatlantiring — samolyot holati, Max soni (M) va havo zichligi real vaqtda yangilanadi.
+          </p>
+        </div>
+        <button id="resetSimBtn" type="button" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-semibold text-skytech-400 transition">
+          Standart holatga qaytarish
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Chap panel: Boshqaruv sozlamalari -->
+        <div class="lg:col-span-5 dark-metallic-card rounded-3xl p-6 sm:p-7 space-y-6">
+          <div>
+            <label for="simAircraftSelect" class="block text-xs font-bold uppercase tracking-wider text-silver-300 mb-2">
+              Samolyotni tanlang
+            </label>
+            <select id="simAircraftSelect" class="w-full px-4 py-3 rounded-2xl bg-navy-950 border border-white/15 text-white font-semibold focus:outline-none focus:border-skytech-400">
+              <option value="boeing787">Boeing 787 Dreamliner (Layner)</option>
+              <option value="f16">F-16 Fighting Falcon (Qiruvchi)</option>
+              <option value="an124">Antonov An-124 Ruslan (Yuk)</option>
+              <option value="gulfstream">Gulfstream G650 (Shaxsiy jet)</option>
+            </select>
+          </div>
+
+          <!-- Balandlik slayderi -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label for="altitudeSlider" class="text-xs font-bold uppercase tracking-wider text-silver-300">
+                Parvoz balandligi
+              </label>
+              <span id="altitudeValue" class="text-base font-extrabold text-skytech-400">10 500 m</span>
+            </div>
+            <input id="altitudeSlider" type="range" min="0" max="15000" step="250" value="10500" class="w-full aviation-slider" />
+            <div class="flex justify-between text-[11px] text-silver-400 mt-1">
+              <span>0 m (Yer)</span>
+              <span>7 500 m</span>
+              <span>15 000 m (Stratosfera)</span>
+            </div>
+          </div>
+
+          <!-- Tezlik slayderi -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label for="speedSlider" class="text-xs font-bold uppercase tracking-wider text-silver-300">
+                Havo tezligi
+              </label>
+              <span id="speedValue" class="text-base font-extrabold text-emerald-400">850 km/s</span>
+            </div>
+            <input id="speedSlider" type="range" min="150" max="2400" step="25" value="850" class="w-full aviation-slider" />
+            <div class="flex justify-between text-[11px] text-silver-400 mt-1">
+              <span>150 km/s</span>
+              <span>1 225 km/s (~1 Mach)</span>
+              <span>2 400 km/s</span>
+            </div>
+          </div>
+
+          <!-- Hisoblangan ko'rsatkichlar -->
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10">
+              <span class="text-xs text-silver-400 block">Max soni (Mach)</span>
+              <span id="machReadout" class="text-lg font-extrabold text-white">0.79 M</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10">
+              <span class="text-xs text-silver-400 block">Tashqi harorat</span>
+              <span id="tempReadout" class="text-lg font-extrabold text-skytech-400">-53.3 °C</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10">
+              <span class="text-xs text-silver-400 block">Parvoz rejimi</span>
+              <span id="regimeReadout" class="text-sm font-bold text-emerald-400">Tovushgacha (Subsonic)</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10">
+              <span class="text-xs text-silver-400 block">Xavfsizlik holati</span>
+              <span id="safetyReadout" class="text-sm font-bold text-emerald-400">Optimal rejim</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng panel: Vizual parvoz ekrani -->
+        <div class="lg:col-span-7 rounded-3xl border border-white/15 overflow-hidden flex flex-col justify-between bg-gradient-to-b from-skytech-600/35 via-navy-900 to-navy-950 relative min-h-[360px] sm:min-h-[430px]">
+          <!-- Yuqori radar paneli -->
+          <div class="relative z-10 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 bg-navy-950/55 backdrop-blur-sm border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="relative radar-ring w-3 h-3 rounded-full bg-skytech-400"></div>
+              <span id="simAircraftTitle" class="font-bold text-sm sm:text-base text-white">Boeing 787 Dreamliner</span>
+            </div>
+            <div id="simStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              Kreyser parvozi barqaror
+            </div>
+          </div>
+
+          <!-- Markaziy vizual sahna -->
+          <div class="relative flex-1 flex items-center justify-center p-6 overflow-hidden">
+            <!-- Balandlik shkalasi (chapda) -->
+            <div class="absolute left-4 top-6 bottom-6 w-10 flex flex-col justify-between items-center text-[11px] text-silver-300/80 select-none">
+              <span>15km</span>
+              <div class="w-1 flex-1 my-2 rounded-full bg-white/15 relative overflow-hidden">
+                <div id="altitudeBarFill" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-skytech-500 to-cyan-300 rounded-full transition-all duration-300" style="height: 70%;"></div>
+              </div>
+              <span>0km</span>
+            </div>
+
+            <!-- Samolyot ikonkasi (tezlik va balandlikka qarab harakatlanadi) -->
+            <div id="simPlaneVisual" class="transition-transform duration-300 ease-out text-center" style="transform: translateY(-24px);">
+              <svg class="w-36 h-36 sm:w-44 sm:h-44 mx-auto drop-shadow-[0_14px_24px_rgba(56,189,248,0.4)]" viewBox="0 0 200 200" fill="none">
+                <path d="M175 100C175 106 165 110 147 110H111L73 174H59L81 110H45L30 130H21L30 100L21 70H30L45 90H81L59 26H73L111 90H147C165 90 175 94 175 100Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Pastki izoh paneli -->
+          <div id="simCommentary" class="relative z-10 p-5 sm:p-6 bg-navy-950/75 border-t border-white/10 text-sm text-silver-200 leading-relaxed">
+            Samolyot stratosfera chegarasiga yaqin balandlikda barqaror harakatlanmoqda.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-silver-300 border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="font-extrabold text-white">OSMON<span class="text-skytech-400">AVIATSIYA</span></span>
+        <span class="text-silver-400">•</span>
+        <span>O‘zbek tilidagi interaktiv aviatsiya portali</span>
+      </div>
+      <div class="text-xs text-silver-400">
+        Barcha texnik ko‘rsatkichlar tanishuv va o‘quv maqsadida keltirilgan.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interaktiv mantiq (JavaScript) -->
+  <script>
+    // 1. Samolyot turlari ma'lumotlari (Kartochkalar va modal uchun)
+    const aircraftTypes = [
+      {
+        id: 'passenger',
+        categoryLabel: 'Yo‘lovchi laynerlari',
+        badgeColor: 'bg-skytech-500/15 text-skytech-700',
+        name: 'Keng fyuzelyajli va o‘rta masofali laynerlar',
+        shortDesc: 'Xalqaro va ichki reyslarda yo‘lovchilarni qulay, xavfsiz va tejamkor tashishga mo‘ljallangan tijoriy samolyotlar.',
+        fullDesc: 'Yo‘lovchi laynerlari uzoq masofali parvozlar uchun yuqori yoqilg‘i tejamkorligi, shovqinni kamaytiruvchi dvigatellar va keng salonlar bilan jihozlanadi. Masalan, Boeing 787 va Airbus A350 kompozit materiallardan yasalgan.',
+        highlight: 'Uzoq masofali qit’alararo parvozlar va yuzlab yo‘lovchini bir vaqtda tashish imkoniyati.',
+        specs: [
+          { label: 'Kreyser tezligi', value: '850 – 950 km/s' },
+          { label: 'Parvoz masofasi', value: '14 000+ km' },
+          { label: 'Yo‘lovchi sig‘imi', value: '180 – 550 kishi' },
+          { label: 'Ishchi balandlik', value: '10 500 – 12 800 m' }
+        ]
+      },
+      {
+        id: 'fighter',
+        categoryLabel: 'Qiruvchi samolyotlar',
+        badgeColor: 'bg-rose-500/15 text-rose-700',
+        name: 'Tovushdan tez uchar manyovrli qiruvchilar',
+        shortDesc: 'Havo ustunligini ta’minlash, tezkor tutib olish va yuqori manyovrchanlikka ega harbiy aviatsiya samolyotlari.',
+        fullDesc: 'Qiruvchi samolyotlar o‘ta kuchli forsajli reaktiv dvigatellar, ilg‘or radar tizimlari va aerodinamik boshqaruv yuzalariga ega. Tovush tezligidan (1 Mach ≈ 1 225 km/s dengiz sathida) oshib uchish qobiliyatiga ega.',
+        highlight: 'Favqulodda yuqori tezlik, keskin burilish (G-yuklama) va murakkab manyovrlar.',
+        specs: [
+          { label: 'Maksimal tezlik', value: '2 000 – 2 500+ km/s' },
+          { label: 'Jangovar radius', value: '1 200 – 3 000 km' },
+          { label: 'Ekipaj', value: '1 – 2 uchuvchi' },
+          { label: 'Shift balandligi', value: '15 000 – 18 000+ m' }
+        ]
+      },
+      {
+        id: 'cargo',
+        categoryLabel: 'Yuk samolyotlari',
+        badgeColor: 'bg-amber-500/15 text-amber-800',
+        name: 'Og‘ir va o‘lchamli yuk tashuvchi samolyotlar',
+        shortDesc: 'Sanoat uskunalari, texnika, gumanitar yordam va katta hajmdagi tijorat yuklarini tez yetkazuvchi havo transporti.',
+        fullDesc: 'Yuk samolyotlari mustahkamlangan shassi, keng yuk lyuklari (burun yoki dum qismidan ochiladigan) va katta yuk ko‘tarish qobiliyatiga ega. Ular dengiz yoki temir yo‘lga nisbatan ancha tez yetkazib beradi.',
+        highlight: 'O‘nlab va yuzlab tonna og‘irlikdagi nostandart yuklarni uzoq masofalarga tashish.',
+        specs: [
+          { label: 'Kreyser tezligi', value: '750 – 860 km/s' },
+          { label: 'Yuk ko‘tarish', value: '60 – 250 tonna' },
+          { label: 'Yuk bo‘lmasi', value: 'Keng rampali' },
+          { label: 'Ishchi balandlik', value: '9 000 – 11 500 m' }
+        ]
+      },
+      {
+        id: 'private',
+        categoryLabel: 'Shaxsiy jetlar',
+        badgeColor: 'bg-emerald-500/15 text-emerald-700',
+        name: 'Biznes va shaxsiy reaktiv samolyotlar',
+        shortDesc: 'Ish safari va shaxsiy safarlar uchun moslashuvchan jadval, yuqori qulaylik va to‘g‘ridan-to‘g‘ri parvoz imkonini beruvchi jetlar.',
+        fullDesc: 'Shaxsiy biznes-jetlar kichikroq aerodromlarga ham qo‘na oladi, yo‘lovchilarga vaqt tejash imkonini beradi va zamonaviy aloqa vositalari bilan jihozlangan qulay salonni taklif etadi.',
+        highlight: 'Erkin parvoz jadvali, kichik aeroportlarga kirish va yuqori komfort.',
+        specs: [
+          { label: 'Kreyser tezligi', value: '850 – 950 km/s' },
+          { label: 'Parvoz masofasi', value: '7 000 – 14 000 km' },
+          { label: 'Yo‘lovchi sig‘imi', value: '6 – 19 kishi' },
+          { label: 'Ishchi balandlik', value: '13 000 – 15 500 m' }
+        ]
+      }
+    ];
+
+    // 2. Mashhur samolyotlar taqqoslash jadvali ma'lumotlari
+    let comparisonData = [
+      {
+        model: 'Boeing 787-9 Dreamliner',
+        type: 'Yo‘lovchi layneri',
+        speed: 945,
+        range: 14140,
+        capacity: 290,
+        capacityText: '290 yo‘lovchi',
+        altitude: 13100
+      },
+      {
+        model: 'Airbus A350-900',
+        type: 'Yo‘lovchi layneri',
+        speed: 950,
+        range: 15000,
+        capacity: 325,
+        capacityText: '325 yo‘lovchi',
+        altitude: 13100
+      },
+      {
+        model: 'Lockheed Martin F-16C',
+        type: 'Qiruvchi samolyot',
+        speed: 2120,
+        range: 4220,
+        capacity: 1,
+        capacityText: '1 uchuvchi',
+        altitude: 15240
+      },
+      {
+        model: 'Antonov An-124 Ruslan',
+        type: 'Yuk samolyoti',
+        speed: 850,
+        range: 5400,
+        capacity: 150,
+        capacityText: '150 tonna yuk',
+        altitude: 11000
+      },
+      {
+        model: 'Gulfstream G650ER',
+        type: 'Shaxsiy jet',
+        speed: 956,
+        range: 13890,
+        capacity: 18,
+        capacityText: '18 yo‘lovchi',
+        altitude: 15545
+      }
+    ];
+
+    let sortDirection = {};
+
+    // Kartochkalarni render qilish
+    function renderAircraftCards(filter = 'all') {
+      const grid = document.getElementById('aircraftCardsGrid');
+      const filtered = filter === 'all'
+        ? aircraftTypes
+        : aircraftTypes.filter(item => item.id === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="metallic-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${item.badgeColor}">
+                ${item.categoryLabel}
+              </span>
+              <span class="text-xs font-medium text-slate-400">AVIATSIYA TOIFASI</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-900">${item.name}</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">${item.shortDesc}</p>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+              ${item.specs.slice(0, 2).map(spec => `
+                <div class="p-3 rounded-2xl bg-silver-100/90 border border-silver-200">
+                  <span class="block text-[11px] uppercase tracking-wider text-slate-500">${spec.label}</span>
+                  <span class="text-sm font-bold text-navy-900">${spec.value}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-silver-200 flex items-center justify-between gap-3">
+            <span class="text-xs text-slate-500 font-medium">Batafsil texnik ko‘rsatkichlar</span>
+            <button type="button" onclick="openAircraftModal('${item.id}')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-skytech-600 text-white text-xs sm:text-sm font-semibold transition">
+              Batafsil ko‘rish →
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Modalni ochish va to'ldirish
+    function openAircraftModal(id) {
+      const item = aircraftTypes.find(a => a.id === id);
+      if (!item) return;
+
+      document.getElementById('modalCategoryBadge').textContent = item.categoryLabel;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalDescription').textContent = item.fullDesc;
+      document.getElementById('modalHighlight').textContent = item.highlight;
+
+      document.getElementById('modalSpecs').innerHTML = item.specs.map(s => `
+        <div class="p-3.5 rounded-2xl bg-silver-100 border border-silver-200">
+          <div class="text-xs text-slate-500">${s.label}</div>
+          <div class="text-sm font-extrabold text-navy-900 mt-0.5">${s.value}</div>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('aircraftModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAircraftModal() {
+      const modal = document.getElementById('aircraftModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Taqqoslash jadvalini render qilish
+    function formatNum(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function renderComparisonTable() {
+      const tbody = document.getElementById('comparisonTableBody');
+      tbody.innerHTML = comparisonData.map(row => `
+        <tr class="hover:bg-skytech-400/10 transition">
+          <td class="py-4 px-5 font-bold text-navy-900">${row.model}</td>
+          <td class="py-4 px-5 text-slate-600">${row.type}</td>
+          <td class="py-4 px-5 font-semibold text-skytech-600">${formatNum(row.speed)} km/s</td>
+          <td class="py-4 px-5 text-slate-700">${formatNum(row.range)} km</td>
+          <td class="py-4 px-5 text-slate-700">${row.capacityText}</td>
+          <td class="py-4 px-5 text-slate-700">${formatNum(row.altitude)} m</td>
+        </tr>
+      `).join('');
+    }
+
+    // Jadvalni saralash
+    function setupTableSorting() {
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-sort');
+          sortDirection[key] = !sortDirection[key];
+          const asc = sortDirection[key];
+
+          comparisonData.sort((a, b) => asc ? a[key] - b[key] : b[key] - a[key]);
+          renderComparisonTable();
+        });
+      });
+    }
+
+    // Filtr tugmalari logikasi
+    function setupFilters() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'text-navy-800', 'border', 'border-silver-300');
+          });
+          btn.classList.remove('bg-white', 'text-navy-800', 'border', 'border-silver-300');
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+
+          const filterValue = btn.getAttribute('data-filter');
+          renderAircraftCards(filterValue);
+        });
+      });
+    }
+
+    // Mobil menyu boshqaruvi
+    function setupMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !isHidden);
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+    }
+
+    // Parvoz simulyatori mantiqi
+    const simPresets = {
+      boeing787: { name: 'Boeing 787 Dreamliner', maxSpeed: 950, maxAlt: 13100, defaultAlt: 10500, defaultSpeed: 850 },
+      f16: { name: 'F-16 Fighting Falcon', maxSpeed: 2150, maxAlt: 15000, defaultAlt: 12000, defaultSpeed: 1650 },
+      an124: { name: 'Antonov An-124 Ruslan', maxSpeed: 860, maxAlt: 11000, defaultAlt: 9000, defaultSpeed: 760 },
+      gulfstream: { name: 'Gulfstream G650', maxSpeed: 960, maxAlt: 15000, defaultAlt: 13000, defaultSpeed: 900 }
+    };
+
+    function updateSimulator() {
+      const selectEl = document.getElementById('simAircraftSelect');
+      const altSlider = document.getElementById('altitudeSlider');
+      const speedSlider = document.getElementById('speedSlider');
+
+      const preset = simPresets[selectEl.value] || simPresets.boeing787;
+      const alt = Number(altSlider.value);
+      const speed = Number(speedSlider.value);
+
+      // Standart atmosfera modeli bo'yicha harorat va tovush tezligi (taxminiy)
+      const tempC = (15 - (alt / 1000) * 6.5).toFixed(1);
+      const soundSpeedKmh = Math.max(1060, 1225 - (alt / 15000) * 160);
+      const mach = (speed / soundSpeedKmh).toFixed(2);
+
+      document.getElementById('altitudeValue').textContent = `${formatNum(alt)} m`;
+      document.getElementById('speedValue').textContent = `${formatNum(speed)} km/s`;
+      document.getElementById('machReadout').textContent = `${mach} M`;
+      document.getElementById('tempReadout').textContent = `${tempC} °C`;
+      document.getElementById('simAircraftTitle').textContent = preset.name;
+
+      // Parvoz rejimi aniqlash
+      const regimeEl = document.getElementById('regimeReadout');
+      if (Number(mach) >= 1.0) {
+        regimeEl.textContent = 'Tovushdan tez (Supersonic)';
+        regimeEl.className = 'text-sm font-bold text-amber-400';
+      } else if (Number(mach) >= 0.75) {
+        regimeEl.textContent = 'Tovushga yaqin (Transonic)';
+        regimeEl.className = 'text-sm font-bold text-skytech-400';
+      } else {
+        regimeEl.textContent = 'Tovushgacha (Subsonic)';
+        regimeEl.className = 'text-sm font-bold text-emerald-400';
+      }
+
+      // Xavfsizlik va holat tahlili
+      const safetyEl = document.getElementById('safetyReadout');
+      const badgeEl = document.getElementById('simStatusBadge');
+      const commentEl = document.getElementById('simCommentary');
+
+      if (alt < 1000 && speed > 750) {
+        safetyEl.textContent = 'Past balandlikda yuqori tezlik!';
+        safetyEl.className = 'text-sm font-bold text-rose-400';
+        badgeEl.textContent = 'Diqqat: Past balandlik';
+        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30';
+        commentEl.textContent = 'Past balandlikda havo zichligi yuqori bo‘ladi. Bunday sharoitda haddan tashqari yuqori tezlik aerodinamik yuklamani oshiradi.';
+      } else if (speed > preset.maxSpeed) {
+        safetyEl.textContent = 'Tavsiya etilgan tezlikdan yuqori';
+        safetyEl.className = 'text-sm font-bold text-amber-400';
+        badgeEl.textContent = 'Yuqori yuklama rejimi';
+        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        commentEl.textContent = `${preset.name} uchun odatiy maksimal tezlik ~${formatNum(preset.maxSpeed)} km/s atrofida. Hozirgi tezlik konstruktiv chegarani sinovdan o‘tkazmoqda.`;
+      } else {
+        safetyEl.textContent = 'Optimal parvoz rejimi';
+        safetyEl.className = 'text-sm font-bold text-emerald-400';
+        badgeEl.textContent = 'Parvoz barqaror';
+        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        commentEl.textContent = `${preset.name} ${formatNum(alt)} m balandlikda va ${formatNum(speed)} km/s tezlikda (Mach ${mach}) barqaror uchmoqda. Tashqi harorat ${tempC} °C.`;
+      }
+
+      // Vizual balandlik shkalasi va samolyot pozitsiyasi
+      const altPercent = Math.min(100, Math.max(4, (alt / 15000) * 100));
+      document.getElementById('altitudeBarFill').style.height = `${altPercent}%`;
+
+      const translateY = 55 - (alt / 15000) * 110;
+      const pitchDeg = ((speed - 850) / 2400) * -6;
+      document.getElementById('simPlaneVisual').style.transform = `translateY(${translateY.toFixed(1)}px) rotate(${pitchDeg.toFixed(1)}deg)`;
+    }
+
+    function setupSimulator() {
+      const selectEl = document.getElementById('simAircraftSelect');
+      const altSlider = document.getElementById('altitudeSlider');
+      const speedSlider = document.getElementById('speedSlider');
+      const resetBtn = document.getElementById('resetSimBtn');
+
+      selectEl.addEventListener('change', () => {
+        const preset = simPresets[selectEl.value];
+        if (preset) {
+          altSlider.value = preset.defaultAlt;
+          speedSlider.value = preset.defaultSpeed;
+        }
+        updateSimulator();
+      });
+
+      altSlider.addEventListener('input', updateSimulator);
+      speedSlider.addEventListener('input', updateSimulator);
+
+      resetBtn.addEventListener('click', () => {
+        selectEl.value = 'boeing787';
+        altSlider.value = 10500;
+        speedSlider.value = 850;
+        updateSimulator();
+      });
+
+      updateSimulator();
+    }
+
+    // Sahifa yuklanganda barcha modullarni ishga tushirish
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAircraftCards('all');
+      renderComparisonTable();
+      setupTableSorting();
+      setupFilters();
+      setupMobileMenu();
+      setupSimulator();
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeAircraftModal);
+      document.getElementById('modalOkBtn').addEventListener('click', closeAircraftModal);
+      document.getElementById('modalSimBtn').addEventListener('click', closeAircraftModal);
+
+      document.getElementById('aircraftModal').addEventListener('click', (e) => {
+        if (e.target.id === 'aircraftModal') {
+          closeAircraftModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

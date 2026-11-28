@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Pizza — Haqiqiy italyan pitsasi ta'mi!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tomato: '#E63946',
+                        tomatoDark: '#C12734',
+                        cheese: '#FFB703',
+                        basil: '#2A9D8F',
+                        cream: '#FFFDF9',
+                        charcoal: '#1A1A1A',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Maxsus animatsiyalar va scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E63946;
+            border-radius: 10px;
+        }
+        .pizza-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .pizza-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(230, 57, 70, 0.15);
+        }
+        .pizza-img {
+            transition: transform 0.6s ease;
+        }
+        .pizza-card:hover .pizza-img {
+            transform: scale(1.08) rotate(3deg);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-tomato selection:text-white">
+
+    <!-- ================= HEADER & NAVIGATION ================= -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-orange-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#asosiy" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 bg-tomato rounded-2xl flex items-center justify-center text-white shadow-lg shadow-tomato/30 group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-pizza-slice text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-extrabold tracking-tight text-charcoal">Bella<span class="text-tomato">Pizza</span></span>
+                        <span class="block text-[11px] font-semibold uppercase tracking-widest text-basil -mt-1">Toshkent</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 font-semibold text-sm text-gray-700">
+                    <a href="#asosiy" class="hover:text-tomato transition-colors">Asosiy</a>
+                    <a href="#menyu" class="hover:text-tomato transition-colors">Menyu</a>
+                    <a href="#afzalliklar" class="hover:text-tomato transition-colors">Nega biz?</a>
+                    <a href="#biz-haqimizda" class="hover:text-tomato transition-colors">Biz haqimizda</a>
+                    <a href="#aloqa" class="hover:text-tomato transition-colors">Aloqa</a>
+                </nav>
+
+                <!-- Cart & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2.5 bg-charcoal hover:bg-tomato text-white px-4 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 shadow-md active:scale-95">
+                        <i class="fa-solid fa-bag-shopping text-cheese"></i>
+                        <span class="hidden sm:inline">Savatcha</span>
+                        <span id="cart-badge" class="bg-tomato group-hover:bg-white text-white text-xs font-extrabold px-2 py-0.5 rounded-full border border-white/20">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-orange-50 text-charcoal hover:bg-orange-100">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-orange-100 px-4 pt-2 pb-5 space-y-2 shadow-xl">
+            <a href="#asosiy" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-orange-50 hover:text-tomato">Asosiy</a>
+            <a href="#menyu" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-orange-50 hover:text-tomato">Menyu</a>
+            <a href="#afzalliklar" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-orange-50 hover:text-tomato">Nega biz?</a>
+            <a href="#biz-haqimizda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-orange-50 hover:text-tomato">Biz haqimizda</a>
+            <a href="#aloqa" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-orange-50 hover:text-tomato">Aloqa</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="asosiy" class="relative overflow-hidden pt-8 pb-16 lg:py-20 bg-gradient-to-br from-cream via-orange-50/60 to-amber-50/70">
+        <!-- Decorative Blobs -->
+        <div class="absolute top-10 right-10 w-72 h-72 bg-cheese/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-tomato/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-orange-100 text-xs font-bold uppercase tracking-wider text-tomato">
+                        <span class="w-2 h-2 rounded-full bg-basil animate-ping"></span>
+                        Toshkent bo'ylab bepul yetkazib berish
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal leading-[1.15]">
+                        Haqiqiy italyan <span class="text-tomato italic">pitsasi</span> ta'mi!
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Yangi pishirilgan, issiq va mazali pitsalar <span class="font-bold text-charcoal">30 daqiqada</span> eshigingizda. Faqat tabiiy mahsulotlar va cho'ziluvchan motsarella pishlog'i!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menyu" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-tomato hover:bg-tomatoDark text-white font-bold px-8 py-4 rounded-2xl shadow-xl shadow-tomato/30 transition-all hover:-translate-y-1">
+                            <span>Buyurtma berish</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#biz-haqimizda" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-orange-50 text-charcoal border border-gray-200 font-bold px-7 py-4 rounded-2xl transition-all">
+                            <i class="fa-solid fa-fire text-cheese"></i>
+                            <span>Maxsus retsept</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-orange-200/60 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-extrabold text-charcoal">30 daq</p>
+                            <p class="text-xs text-gray-500 font-medium">Yetkazish vaqti</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-tomato">4.9 ★</p>
+                            <p class="text-xs text-gray-500 font-medium">Mijozlar bahosi</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-basil">100%</p>
+                            <p class="text-xs text-gray-500 font-medium">Halol va yangi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Image -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg">
+                        <!-- Main Pizza Image -->
+                        <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white animate-float">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" 
+                                 onerror="this.src='https://placehold.co/800x800/E63946/FFFFFF?text=Bella+Pizza'"
+                                 alt="Issiq italyan pitsasi" 
+                                 class="w-full h-[360px] sm:h-[440px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+                                <div>
+                                    <span class="bg-cheese text-charcoal text-xs font-extrabold px-3 py-1 rounded-full uppercase">Xit sotuv</span>
+                                    <h3 class="font-bold text-lg mt-1">Pepperoni & Motsarella</h3>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-xs opacity-80 block">dan boshlab</span>
+                                    <span class="font-extrabold text-xl text-cheese">65 000 so'm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Promo Badge -->
+                        <div class="hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-orange-100 absolute -bottom-6 -left-6">
+                            <div class="w-12 h-12 rounded-xl bg-basil/15 text-basil flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold">Har kuni yangi</p>
+                                <p class="text-sm font-extrabold text-charcoal">Tirik xamir va rayhon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SPECIAL OFFERS / WHY CHOOSE US ================= -->
+    <section id="afzalliklar" class="py-14 bg-white border-y border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="p-6 rounded-3xl bg-cream border border-orange-100/80 hover:border-tomato/30 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-tomato/10 text-tomato flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-charcoal mb-2">30 daqiqada yetkazish</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Maxsus termo-sumkalarda pitsangiz pechdan chiqqandek issiq holda yetib boradi.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 rounded-3xl bg-cream border border-orange-100/80 hover:border-basil/30 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-basil/10 text-basil flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-charcoal mb-2">Yangi mahsulotlar</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Har tong fermerlardan keltirilgan sarxil sabzavotlar, halol go'sht va tabiiy pishloq.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 rounded-3xl bg-cream border border-orange-100/80 hover:border-cheese/50 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-cheese/20 text-amber-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-charcoal mb-2">An'anaviy retsept</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">24 soat davomida tindirilgan xamir va italyan oshpazlarining maxsus pomidor sousi.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="p-6 rounded-3xl bg-cream border border-orange-100/80 hover:border-tomato/30 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-charcoal mb-2">2+1 Aksiya</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Istalgan 2 ta katta (35 sm) pitsa buyurtma qiling va 25 sm Margarita sovg'aga oling!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MENU SECTION ================= -->
+    <section id="menyu" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-tomato font-bold text-sm uppercase tracking-widest">Bizning Menyu</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-charcoal mt-2 mb-4">
+                    Issiq va mazali pitsalar
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    O'zingizga yoqqan ta'mni va o'lchamni tanlang. Har bir pitsa buyurtma tushishi bilanoq tayyorlanadi.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-tomato text-white shadow-md shadow-tomato/25">
+                    Barchasi
+                </button>
+                <button onclick="filterCategory('klassik')" data-cat="klassik" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-gray-700 hover:bg-orange-50 border border-gray-200">
+                    Klassik
+                </button>
+                <button onclick="filterCategory('goshtli')" data-cat="goshtli" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-gray-700 hover:bg-orange-50 border border-gray-200">
+                    Go'shtli
+                </button>
+                <button onclick="filterCategory('pishloqli')" data-cat="pishloqli" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-gray-700 hover:bg-orange-50 border border-gray-200">
+                    Pishloqli
+                </button>
+                <button onclick="filterCategory('achchiq')" data-cat="achchiq" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-gray-700 hover:bg-orange-50 border border-gray-200">
+                    🌶️ Achchiq
+                </button>
+            </div>
+
+            <!-- Pizza Grid -->
+            <div id="pizza-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <!-- Pitsa kartochkalari JavaScript orqali yuklanadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT US SECTION ================= -->
+    <section id="biz-haqimizda" class="py-20 bg-charcoal text-white relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-96 h-96 bg-tomato/20 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/400x500/2A9D8F/FFFFFF?text=Neapol+Pitsa'"
+                         alt="Pitsa tayyorlash" class="rounded-3xl h-64 sm:h-80 w-full object-cover shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/400x500/FFB703/1A1A1A?text=Issiq+Pech'"
+                         alt="Issiq pechdagi pitsa" class="rounded-3xl h-64 sm:h-80 w-full object-cover shadow-lg mt-8">
+                </div>
+
+                <div class="space-y-6">
+                    <span class="text-cheese font-bold text-sm uppercase tracking-widest">Bizning hikoyamiz</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                        Har bir bo'lakda italyan mehmondo'stligi
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+                        2018-yildan beri <strong class="text-white">Bella Pizza</strong> Toshkent aholisiga asl Neapol va Rim an'analari asosida tayyorlangan pitsalarni taqdim etib kelmoqda. Biz muzlatilgan xamirlardan foydalanmaymiz — har bir asos qo'lda yoyiladi va 400°C haroratli tosh pechda pishiriladi.
+                    </p>
+                    <ul class="space-y-3 text-sm sm:text-base text-gray-200">
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-basil text-white flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                            100% Halol sertifikatlangan go'sht mahsulotlari
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-basil text-white flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                            Haqiqiy cho'ziluvchan Motsarella va Parmezan pishloqlari
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-basil text-white flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                            Ochiq oshxona va yuqori gigiyena nazorati
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER & CONTACT ================= -->
+    <footer id="aloqa" class="bg-cream pt-16 pb-10 border-t border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-200">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <a href="#asosiy" class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-tomato rounded-xl flex items-center justify-center text-white">
+                            <i class="fa-solid fa-pizza-slice"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-extrabold text-charcoal">Bella<span class="text-tomato">Pizza</span></span>
+                    </a>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Toshkentdagi eng mazali va tezkor pitsa yetkazib berish xizmati. Issiq holda eshigingizgacha!
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#aloqa" aria-label="Telegram" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-charcoal hover:bg-tomato hover:text-white hover:border-tomato transition-all">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="#aloqa" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-charcoal hover:bg-tomato hover:text-white hover:border-tomato transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#aloqa" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-charcoal hover:bg-tomato hover:text-white hover:border-tomato transition-all">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-charcoal mb-4">Tezkor havolalar</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-600">
+                        <li><a href="#asosiy" class="hover:text-tomato transition-colors">Asosiy sahifa</a></li>
+                        <li><a href="#menyu" class="hover:text-tomato transition-colors">Pitsalar menyusi</a></li>
+                        <li><a href="#afzalliklar" class="hover:text-tomato transition-colors">Aksiyalar va takliflar</a></li>
+                        <li><a href="#biz-haqimizda" class="hover:text-tomato transition-colors">Biz haqimizda</a></li>
+                    </ul>
+                </div>
+
+                <!-- Working Hours -->
+                <div>
+                    <h4 class="font-bold text-charcoal mb-4">Ish vaqti</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-600">
+                        <li class="flex justify-between">
+                            <span>Dushanba – Juma:</span>
+                            <span class="font-semibold text-charcoal">10:00 – 02:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Shanba – Yakshanba:</span>
+                            <span class="font-semibold text-charcoal">10:00 – 03:00</span>
+                        </li>
+                        <li class="pt-2 text-xs text-basil font-semibold">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Dam olish kunlarisiz ishlaymiz
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-bold text-charcoal mb-4">Aloqa va Manzil</h4>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-tomato mt-1"></i>
+                            <span>Toshkent sh., Amir Temur shoh ko'chasi, 45-uy</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-tomato"></i>
+                            <a href="tel:+998712005555" class="font-bold text-charcoal hover:text-tomato">+998 (71) 200-55-55</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-tomato"></i>
+                            <span>info@bellapizza.uz</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>© 2026 Bella Pizza Toshkent. Barcha huquqlar himoyalangan.</p>
+                <p>Mazali taomlar mehr bilan tayyorlanadi ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= CART SLIDE-OVER DRAWER ================= -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-cream">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-tomato/10 text-tomato flex items-center justify-center">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-extrabold text-charcoal">Sizning savatchangiz</h3>
+                    <p id="cart-subtitle" class="text-xs text-gray-500">Hozircha bo'sh</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-tomato hover:border-tomato transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Body (Items + Form) -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="space-y-4">
+                <!-- Savatcha elementlari JS orqali chiqadi -->
+            </div>
+
+            <!-- Order Form (Faqat mahsulot bo'lganda ko'rinadi) -->
+            <form id="order-form" onsubmit="submitOrder(event)" class="hidden pt-5 border-t border-gray-100 space-y-4">
+                <h4 class="font-bold text-charcoal text-base flex items-center gap-2">
+                    <i class="fa-solid fa-truck-fast text-basil"></i> Yetkazib berish ma'lumotlari
+                </h4>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Ismingiz *</label>
+                    <input type="text" id="cust-name" required placeholder="Masalan: Jasur" 
+                           class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-tomato">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Telefon raqamingiz *</label>
+                    <input type="tel" id="cust-phone" required placeholder="+998 90 123 45 67" 
+                           class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-tomato">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Yetkazib berish manzili *</label>
+                    <textarea id="cust-address" rows="2" required placeholder="Tuman, ko'cha, uy va xonadon raqami..." 
+                              class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-tomato"></textarea>
+                </div>
+
+                <div class="bg-orange-50/70 p-4 rounded-2xl space-y-2 text-sm">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Yetkazib berish:</span>
+                        <span class="font-bold text-basil">Bepul</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-charcoal pt-2 border-t border-orange-200/60">
+                        <span>Jami to'lov:</span>
+                        <span id="cart-total-price" class="text-tomato">0 so'm</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-tomato hover:bg-tomatoDark text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-tomato/30 transition-all active:scale-98 flex items-center justify-center gap-2">
+                    <span>Buyurtmani tasdiqlash</span>
+                    <i class="fa-solid fa-check-circle"></i>
+                </button>
+            </form>
+
+            <!-- Success Message Box -->
+            <div id="order-success" class="hidden text-center py-8 px-4 bg-basil/10 rounded-3xl border border-basil/20 space-y-3">
+                <div class="w-16 h-16 bg-basil text-white rounded-full flex items-center justify-center text-3xl mx-auto shadow-lg">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="font-serif text-2xl font-extrabold text-charcoal">Buyurtmangiz qabul qilindi!</h4>
+                <p id="success-details" class="text-sm text-gray-600 leading-relaxed"></p>
+                <button onclick="resetOrderSuccess()" class="mt-2 inline-block bg-charcoal text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-tomato transition-colors">
+                    Yangi buyurtma berish
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-cheese"></i>
+        <span id="toast-text">Savatchaga qo'shildi!</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // 1. Pitsalar ma'lumotlar bazasi (UZS narxlar va o'lcham koeffitsientlari)
+        const pizzas = [
+            {
+                id: 1,
+                name: "Margarita",
+                category: "klassik",
+                badge: "Klassika",
+                badgeColor: "bg-basil text-white",
+                description: "Maxsus pomidor sousi, cho'ziluvchan motsarella pishlog'i, yangi rayhon barglari va zaytun moyi.",
+                basePrice: 55000,
+                image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Pepperoni",
+                category: "goshtli",
+                badge: "Xit sotuv",
+                badgeColor: "bg-tomato text-white",
+                description: "Halol dudlangan pepperoni kolbasasi, ko'p miqdorda motsarella pishlog'i va italyan pomidor sousi.",
+                basePrice: 68000,
+                image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "To'rt Pishloq",
+                category: "pishloqli",
+                badge: "Pishloqli",
+                badgeColor: "bg-cheese text-charcoal",
+                description: "Motsarella, parmezan, chedder va dor-blyu pishloqlarining qaymoqli sousdagi betakror uyg'unligi.",
+                basePrice: 74000,
+                image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Go'shtli Assorti",
+                category: "goshtli",
+                badge: "To'yimli",
+                badgeColor: "bg-charcoal text-white",
+                description: "Mol go'shti, dudlangan kurka, pepperoni, motsarella pishlog'i, pomidor va maxsus barbekyu sousi.",
+                basePrice: 82000,
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Meksikancha",
+                category: "achchiq",
+                badge: "🌶️ Achchiq",
+                badgeColor: "bg-tomato text-white",
+                description: "Achchiq xalapenyo qalampiri, ziravorlangan mol go'shti, qizil piyoz, makkajo'xori va motsarella.",
+                basePrice: 75000,
+                image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Qo'ziqorinli Alfredo",
+                category: "klassik",
+                badge: "Mayin ta'm",
+                badgeColor: "bg-basil text-white",
+                description: "Yangi shampinyon qo'ziqorinlari, mayin qaymoqli Alfredo sousi, sarimsoq ifori va motsarella pishlog'i.",
+                basePrice: 64000,
+                image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "Barbekyu Tovuq",
+                category: "goshtli",
+                badge: "Mashhur",
+                badgeColor: "bg-cheese text-charcoal",
+                description: "Grilda pishirilgan tovuq filesi, tutunli barbekyu sousi, qizil piyoz halqalari va motsarella.",
+                basePrice: 70000,
+                image: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "Diabola Achchiq",
+                category: "achchiq",
+                badge: "🌶️ Olovli",
+                badgeColor: "bg-tomato text-white",
+                description: "Achchiq salami, chili qalampiri, xalapenyo, qora zaytun va ikki hissa ko'proq motsarella pishlog'i.",
+                basePrice: 76000,
+                image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // O'lchamlar bo'yicha qo'shimcha narxlar
+        const sizeModifiers = {
+            "25": { label: "25 sm", extra: 0 },
+            "30": { label: "30 sm", extra: 18000 },
+            "35": { label: "35 sm", extra: 34000 }
+        };
+
+        // Holat (State)
+        let currentCategory = 'all';
+        let selectedSizes = {}; // { pizzaId: '25' | '30' | '35' }
+        let cart = []; // [{ key, id, name, size, price, qty, image }]
+
+        // Har bir pitsa uchun boshlang'ich o'lchamni '30' sm qilib belgilash
+        pizzas.forEach(p => selectedSizes[p.id] = '30');
+
+        // Narxni chiroyli formatlash (masalan: 68 000 so'm)
+        function formatUZS(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        // Pitsa narxini tanlangan o'lchamga qarab hisoblash
+        function getPizzaPrice(pizzaId) {
+            const pizza = pizzas.find(p => p.id === pizzaId);
+            const size = selectedSizes[pizzaId] || '30';
+            return pizza.basePrice + sizeModifiers[size].extra;
+        }
+
+        // Menyu kartochkalarini chizish
+        function renderMenu() {
+            const grid = document.getElementById('pizza-grid');
+            const filtered = currentCategory === 'all' 
+                ? pizzas 
+                : pizzas.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filtered.map(pizza => {
+                const currentSize = selectedSizes[pizza.id];
+                const currentPrice = getPizzaPrice(pizza.id);
+
+                return `
+                <div class="pizza-card bg-white rounded-3xl border border-orange-100/80 overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-52 overflow-hidden bg-orange-50">
+                            <img src="${pizza.image}" 
+                                 onerror="this.src='https://placehold.co/600x400/E63946/FFFFFF?text=${encodeURIComponent(pizza.name)}'"
+                                 alt="${pizza.name}" 
+                                 class="pizza-img w-full h-full object-cover">
+                            <span class="absolute top-3.5 left-3.5 ${pizza.badgeColor} text-xs font-extrabold px-3 py-1 rounded-full shadow-md">
+                                ${pizza.badge}
+                            </span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-5 pb-3">
+                            <h3 class="font-serif text-xl font-extrabold text-charcoal mb-1.5">${pizza.name}</h3>
+                            <p class="text-xs text-gray-500 leading-relaxed line-clamp-3 min-h-[3.5rem]">
+                                ${pizza.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-2 space-y-4">
+                        <!-- Size Selector -->
+                        <div class="grid grid-cols-3 gap-1.5 bg-cream p-1.5 rounded-xl border border-orange-100">
+                            ${['25', '30', '35'].map(size => `
+                                <button type="button" 
+                                        onclick="selectSize(${pizza.id}, '${size}')"
+                                        class="py-1.5 rounded-lg text-xs font-bold transition-all ${
+                                            currentSize === size 
+                                            ? 'bg-white text-tomato shadow-sm border border-orange-100' 
+                                            : 'text-gray-500 hover:text-charcoal'
+                                        }">
+                                    ${size} sm
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Price & Add Button -->
+                        <div class="flex items-center justify-between pt-1">
+                            <div>
+                                <span class="text-[11px] text-gray-400 block font-medium">Narxi:</span>
+                                <span class="font-extrabold text-base text-charcoal">${formatUZS(currentPrice)}</span>
+                            </div>
+                            <button type="button" 
+                                    onclick="addToCart(${pizza.id})"
+                                    class="bg-tomato hover:bg-tomatoDark text-white text-xs font-bold px-4 py-3 rounded-xl shadow-md shadow-tomato/20 transition-all active:scale-95 flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Savatga qo'shish</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Kategoriya filtrini o'zgartirish
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "cat-btn active px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-tomato text-white shadow-md shadow-tomato/25";
+                } else {
+                    btn.className = "cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-gray-700 hover:bg-orange-50 border border-gray-200";
+                }
+            });
+            renderMenu();
+        }
+
+        // Pitsa o'lchamini o'zgartirish
+        function selectSize(pizzaId, size) {
+            selectedSizes[pizzaId] = size;
+            renderMenu();
+        }
+
+        // Savatchaga qo'shish
+        function addToCart(pizzaId) {
+            const pizza = pizzas.find(p => p.id === pizzaId);
+            const size = selectedSizes[pizzaId];
+            const price = getPizzaPrice(pizzaId);
+            const key = `${pizzaId}-${size}`;
+
+            const existingItem = cart.find(item => item.key === key);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    id: pizza.id,
+                    name: pizza.name,
+                    size: `${size} sm`,
+                    price,
+                    qty: 1,
+                    image: pizza.image
+                });
+            }
+
+            // Agar oldingi buyurtma muvaffaqiyatli xabari ochiq bo'lsa, yopish
+            document.getElementById('order-success').classList.add('hidden');
+            updateCartUI();
+            showToast(`"${pizza.name}" (${size} sm) savatchaga qo'shildi!`);
+        }
+
+        // Miqdorni o'zgartirish (+/-)
+        function updateQty(key, delta) {
+            const index = cart.findIndex(item => item.key === key);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Savatcha interfeysini yangilash
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const subtitle = document.getElementById('cart-subtitle');
+            const container = document.getElementById('cart-items-container');
+            const orderForm = document.getElementById('order-form');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalCount;
+            subtitle.textContent = totalCount > 0 ? `${totalCount} ta mahsulot tanlangan` : "Hozircha bo'sh";
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 bg-orange-50 text-tomato/60 rounded-full flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-pizza-slice"></i>
+                        </div>
+                        <p class="font-bold text-charcoal">Savatchangiz bo'sh</p>
+                        <p class="text-xs text-gray-500 max-w-xs mx-auto">Menyudan o'zingizga yoqqan issiq pitsalarni tanlab savatchaga qo'shing.</p>
+                    </div>
+                `;
+                orderForm.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3.5 bg-cream p-3 rounded-2xl border border-orange-100">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h5 class="font-bold text-sm text-charcoal truncate">${item.name}</h5>
+                            <span class="text-xs text-gray-500 block">O'lchami: ${item.size}</span>
+                            <span class="text-xs font-extrabold text-tomato">${formatUZS(item.price * item.qty)}</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-xl border border-gray-200">
+                            <button type="button" onclick="updateQty('${item.key}', -1)" class="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-tomato font-bold">-</button>
+                            <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+                            <button type="button" onclick="updateQty('${item.key}', 1)" class="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-basil font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                orderForm.classList.remove('hidden');
+                totalEl.textContent = formatUZS(totalPrice);
+            }
+        }
+
+        // Savatchani ochish/yopish
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Mobil menyuni ochish/yopish
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Buyurtmani yuborish
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('success-details').innerHTML = `
+                Hurmatli <strong>${name}</strong>, sizning <strong>${formatUZS(totalPrice)}</strong> lik buyurtmangiz tayyorlanishga yuborildi.<br>
+                Kuryerimiz 30 daqiqa ichida <strong>${address}</strong> manziliga yetkazib beradi. Aloqa uchun: <strong>${phone}</strong>.
+            `;
+
+            cart = [];
+            updateCartUI();
+            document.getElementById('order-form').reset();
+            document.getElementById('order-success').classList.remove('hidden');
+        }
+
+        function resetOrderSuccess() {
+            document.getElementById('order-success').classList.add('hidden');
+            toggleCart();
+        }
+
+        // Bildirishnoma (Toast)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2500);
+        }
+
+        // Sahifa yuklanganda ishga tushirish
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>

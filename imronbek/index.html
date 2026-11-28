@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futbol Dunyosi — Millionlar O'yini</title>
+    <!-- Google Fonts: Inter shrifti -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. ASOSIY O'ZGARUVCHILAR VA SOZLAMALAR
+           ========================================= */
+        :root {
+            --bg-dark: #0f172a;          /* Stadion tungi ko'k foni */
+            --bg-card: #1e293b;          /* Kartochkalar foni */
+            --bg-card-hover: #273549;    /* Hover holatidagi fon */
+            --emerald: #10b981;          /* Maydon yashil rangi */
+            --emerald-dark: #059669;     /* To'q yashil */
+            --gold: #f59e0b;             /* Oltin aksent */
+            --gold-glow: rgba(245, 158, 11, 0.25);
+            --emerald-glow: rgba(16, 185, 129, 0.25);
+            --text-main: #f8fafc;        /* Asosiy oq matn */
+            --text-muted: #94a3b8;       /* Ikkinchi darajali kulrang matn */
+            --border-color: rgba(255, 255, 255, 0.08);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================
+           2. HEADER VA NAVIGATSIYA PANELI
+           ========================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+
+        .logo span.highlight {
+            color: var(--emerald);
+        }
+
+        .logo-ball {
+            display: inline-block;
+            animation: spinSlow 10s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--emerald);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* =========================================
+           3. HERO (ASOSIY BANNER) BO'LIMI
+           ========================================= */
+        .hero {
+            position: relative;
+            padding: 90px 0 80px;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        /* Futbol maydoni chiziqlari dekoratsiyasi */
+        .pitch-lines {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border: 2px solid rgba(16, 185, 129, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .pitch-lines::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            background: rgba(16, 185, 129, 0.12);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--emerald);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 24px var(--emerald-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           4. BO'LIM SARLAVHALARI (UMUMIY)
+           ========================================= */
+        section {
+            padding: 75px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 28px;
+            background: var(--emerald);
+            border-radius: 4px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           5. O'YINLAR JADVALI (JONLI VA BO'LAJAK)
+           ========================================= */
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .match-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .match-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: rgba(16, 185, 129, 0.35);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .match-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .tournament-name {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-live {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-live::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: pulseRed 1.5s infinite;
+        }
+
+        @keyframes pulseRed {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .badge-upcoming {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 38%;
+        }
+
+        .team-crest {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+
+        .match-score-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 24%;
+        }
+
+        .score {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 2px;
+        }
+
+        .match-time {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--gold);
+            background: rgba(245, 158, 11, 0.1);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        .match-minute {
+            font-size: 0.78rem;
+            color: #ef4444;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .match-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           6. SO'NGGI YANGILIKLAR BO'LIMI
+           ========================================= */
+        .news-section {
+            background: #0b1120;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 158, 11, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        /* CSS orqali yaratilgan vizual bannerlar */
+        .news-banner {
+            height: 185px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .banner-ucl {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%);
+        }
+
+        .banner-uzb {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 50%, #0284c7 100%);
+        }
+
+        .banner-transfer {
+            background: linear-gradient(135deg, #78350f 0%, #b45309 50%, #0f172a 100%);
+        }
+
+        .news-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4));
+            transition: var(--transition);
+        }
+
+        .news-card:hover .news-icon {
+            transform: scale(1.12) rotate(5deg);
+        }
+
+        .news-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(6px);
+            color: var(--emerald);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .news-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .news-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .news-card:hover .news-title {
+            color: var(--emerald);
+        }
+
+        .news-excerpt {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            gap: 10px;
+        }
+
+        /* =========================================
+           7. YULDUZ FUTBOLCHILAR (TOP PLAYERS)
+           ========================================= */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .player-card {
+            background: linear-gradient(180deg, var(--bg-card) 0%, #131c31 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .player-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 30px var(--gold-glow);
+        }
+
+        .player-rating {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 0.95rem;
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+        }
+
+        .player-position {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+        }
+
+        .player-avatar {
+            width: 88px;
+            height: 88px;
+            margin: 16px auto 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at top, var(--emerald), #064e3b);
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .player-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .player-club {
+            font-size: 0.88rem;
+            color: var(--emerald);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 14px 10px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* =========================================
+           8. TURNIR JADVALI (STANDINGS TABLE)
+           ========================================= */
+        .table-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        th.center, td.center {
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        tbody tr:hover {
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 16px 20px;
+            font-size: 0.95rem;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .rank-1 {
+            background: var(--gold);
+            color: #0f172a;
+        }
+
+        .rank-top {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .table-team {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .points-cell {
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: var(--emerald);
+        }
+
+        /* =========================================
+           9. FOOTER (PASTKI QISM)
+           ========================================= */
+        footer {
+            background: #080d19;
+            border-top: 1px solid var(--border-color);
+            padding: 50px 0 30px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 14px;
+            max-width: 300px;
+        }
+
+        .footer-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--emerald);
+            padding-left: 4px;
+        }
+
+        .social-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .social-badge:hover {
+            background: var(--emerald);
+            color: #0f172a;
+            border-color: var(--emerald);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* =========================================
+           10. MOBIL MOSLASHUVCHANLIK (RESPONSIVE)
+           ========================================= */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 16px 0;
+                gap: 14px;
+            }
+
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 0.88rem;
+            }
+
+            .hero {
+                padding: 60px 0 55px;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER VA NAVIGATSIYA -->
+    <header>
+        <div class="container navbar">
+            <a href="#bosh-sahifa" class="logo">
+                <span class="logo-ball">⚽</span>
+                FUTBOL <span class="highlight">DUNYOSI</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#bosh-sahifa">Bosh sahifa</a></li>
+                    <li><a href="#oyinlar">O'yinlar jadvali</a></li>
+                    <li><a href="#yangiliklar">Yangiliklar</a></li>
+                    <li><a href="#oyinchilar">Top O'yinchilar</a></li>
+                    <li><a href="#jadval">Jadval</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. HERO BANNER BO'LIMI -->
+    <section id="bosh-sahifa" class="hero">
+        <div class="pitch-lines"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span>🏆</span> 2026-yilgi Katta Futbol Mavsumi
+            </div>
+            <h1>Futbol — Millionlar O'yini</h1>
+            <p>
+                Chempionlar Ligasining unutilmas kechalari, Jahon Chempionati shiddati hamda O'zbekiston Milliy Terma Jamoasining tarixiy g'alabalarini bir joyda kuzating.
+            </p>
+            <div class="hero-buttons">
+                <a href="#oyinlar" class="btn btn-primary">
+                    <span>⚡</span> So'nggi Natijalar
+                </a>
+                <a href="#jadval" class="btn btn-secondary">
+                    <span>📊</span> Turnir Jadvali
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. O'YINLAR JADVALI (JONLI VA TEZ ORADA) -->
+    <section id="oyinlar">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">O'yinlar Jadvali</h2>
+                    <p class="section-subtitle">Jonli efirdagi uchrashuvlar va yaqinlashib kelayotgan markaziy o'yinlar</p>
+                </div>
+            </div>
+
+            <div class="matches-grid">
+                <!-- O'yin 1: Jonli -->
+                <article class="match-card">
+                    <div class="match-top">
+                        <span class="tournament-name">🏆 UEFA Chempionlar Ligasi</span>
+                        <span class="badge badge-live">Jonli</span>
+                    </div>
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-crest">👑</div>
+                            <span class="team-name">Real Madrid</span>
+                        </div>
+                        <div class="match-score-box">
+                            <span class="score">2 : 1</span>
+                            <span class="match-minute">74'</span>
+                        </div>
+                        <div class="team">
+                            <div class="team-crest">🦅</div>
+                            <span class="team-name">Manchester City</span>
+                        </div>
+                    </div>
+                    <div class="match-footer">
+                        <span>🏟️ Santyago Bernabeu</span>
+                        <span>1/4 Final</span>
+                    </div>
+                </article>
+
+                <!-- O'yin 2: Tez orada -->
+                <article class="match-card">
+                    <div class="match-top">
+                        <span class="tournament-name">🌍 Jahon Chempionati Saralash</span>
+                        <span class="badge badge-upcoming">Tez orada</span>
+                    </div>
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-crest">🇺🇿</div>
+                            <span class="team-name">O'zbekiston</span>
+                        </div>
+                        <div class="match-score-box">
+                            <span class="match-time">19:00</span>
+                        </div>
+                        <div class="team">
+                            <div class="team-crest">🇯🇵</div>
+                            <span class="team-name">Yaponiya</span>
+                        </div>
+                    </div>
+                    <div class="match-footer">
+                        <span>🏟️ Bunyodkor Stadioni</span>
+                        <span>Toshkent</span>
+                    </div>
+                </article>
+
+                <!-- O'yin 3: Tez orada -->
+                <article class="match-card">
+                    <div class="match-top">
+                        <span class="tournament-name">🏆 UEFA Chempionlar Ligasi</span>
+                        <span class="badge badge-upcoming">Tez orada</span>
+                    </div>
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-crest">🔵🔴</div>
+                            <span class="team-name">Barcelona</span>
+                        </div>
+                        <div class="match-score-box">
+                            <span class="match-time">00:00</span>
+                        </div>
+                        <div class="team">
+                            <div class="team-crest">🔴⚪</div>
+                            <span class="team-name">Bayern Munich</span>
+                        </div>
+                    </div>
+                    <div class="match-footer">
+                        <span>🏟️ Kamp Nou</span>
+                        <span>1/4 Final</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SO'NGGI YANGILIKLAR BO'LIMI -->
+    <section id="yangiliklar" class="news-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">So'nggi Yangiliklar</h2>
+                    <p class="section-subtitle">Jahon va o'zbek futbolidagi eng muhim voqealar sharhi</p>
+                </div>
+            </div>
+
+            <div class="news-grid">
+                <!-- Yangilik 1 -->
+                <article class="news-card">
+                    <div class="news-banner banner-uzb">
+                        <span class="news-tag">Terma Jamoa</span>
+                        <div class="news-icon">🇺🇿⚽</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-date">📅 28-Noyabr, 2026</div>
+                        <h3 class="news-title">O'zbekiston milliy terma jamoasi FIFA reytingida yangi rekord o'rnatdi</h3>
+                        <p class="news-excerpt">
+                            So'nggi uchrashuvlardagi ishonchli g'alabalardan so'ng "Oq bo'rilar" Osiyoning eng kuchli jamoalari qatoridagi o'rnini yanada mustahkamladi.
+                        </p>
+                        <a href="#yangiliklar" class="read-more">Batafsil o'qish <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- Yangilik 2 -->
+                <article class="news-card">
+                    <div class="news-banner banner-ucl">
+                        <span class="news-tag">Chempionlar Ligasi</span>
+                        <div class="news-icon">🏆✨</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-date">📅 27-Noyabr, 2026</div>
+                        <h3 class="news-title">Chempionlar Ligasi pley-off bosqichi: Kutilmagan to'qnashuvlar</h3>
+                        <p class="news-excerpt">
+                            Yevropaning grand klublari o'rtasidagi bahslar muxlislarga haqiqiy gollar shousini taqdim etmoqda. Chorak final juftliklari tahlili.
+                        </p>
+                        <a href="#yangiliklar" class="read-more">Batafsil o'qish <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- Yangilik 3 -->
+                <article class="news-card">
+                    <div class="news-banner banner-transfer">
+                        <span class="news-tag">Transfer Bozori</span>
+                        <div class="news-icon">✍️🔥</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-date">📅 26-Noyabr, 2026</div>
+                        <h3 class="news-title">Qishki transfer oynasi oldidan eng shov-shuvli kelishuvlar</h3>
+                        <p class="news-excerpt">
+                            Yevropa top-klublari yosh yulduzlar va tajribali hujumchilarni o'z safiga qo'shib olish uchun yirik takliflar tayyorlamoqda.
+                        </p>
+                        <a href="#yangiliklar" class="read-more">Batafsil o'qish <span>→</span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TOP O'YINCHILAR (YULDUZ FUTBOLCHILAR) -->
+    <section id="oyinchilar">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Yulduz Futbolchilar</h2>
+                    <p class="section-subtitle">Mavsumning eng yaxshi statistikasiga ega hujumchi va yarim himoyachilar</p>
+                </div>
+            </div>
+
+            <div class="players-grid">
+                <!-- O'yinchi 1 -->
+                <div class="player-card">
+                    <span class="player-rating">92</span>
+                    <span class="player-position">HUJ</span>
+                    <div class="player-avatar">⚡</div>
+                    <h3 class="player-name">Kilian Mbappe</h3>
+                    <p class="player-club">Real Madrid</p>
+                    <div class="player-stats">
+                        <div class="stat-box">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Gollar</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">9</span>
+                            <span class="stat-label">Assist</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">22</span>
+                            <span class="stat-label">O'yin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O'yinchi 2 -->
+                <div class="player-card">
+                    <span class="player-rating">91</span>
+                    <span class="player-position">HUJ</span>
+                    <div class="player-avatar">🤖</div>
+                    <h3 class="player-name">Erling Holand</h3>
+                    <p class="player-club">Manchester City</p>
+                    <div class="player-stats">
+                        <div class="stat-box">
+                            <span class="stat-value">26</span>
+                            <span class="stat-label">Gollar</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Assist</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">21</span>
+                            <span class="stat-label">O'yin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O'yinchi 3 -->
+                <div class="player-card">
+                    <span class="player-rating">89</span>
+                    <span class="player-position">HUJ</span>
+                    <div class="player-avatar">🇺🇿</div>
+                    <h3 class="player-name">Eldor Shomurodov</h3>
+                    <p class="player-club">O'zbekiston / Roma</p>
+                    <div class="player-stats">
+                        <div class="stat-box">
+                            <span class="stat-value">14</span>
+                            <span class="stat-label">Gollar</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">7</span>
+                            <span class="stat-label">Assist</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">20</span>
+                            <span class="stat-label">O'yin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O'yinchi 4 -->
+                <div class="player-card">
+                    <span class="player-rating">90</span>
+                    <span class="player-position">YMH</span>
+                    <div class="player-avatar">🌟</div>
+                    <h3 class="player-name">Lamin Yamal</h3>
+                    <p class="player-club">Barcelona</p>
+                    <div class="player-stats">
+                        <div class="stat-box">
+                            <span class="stat-value">13</span>
+                            <span class="stat-label">Gollar</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">16</span>
+                            <span class="stat-label">Assist</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">23</span>
+                            <span class="stat-label">O'yin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TURNIR JADVALI -->
+    <section id="jadval">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Turnir Jadvali (Top 5)</h2>
+                    <p class="section-subtitle">Yevropa Superligasi umumiy reyting jadvali</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>O'rin</th>
+                            <th>Jamoa</th>
+                            <th class="center">O'yin</th>
+                            <th class="center">G'</th>
+                            <th class="center">D</th>
+                            <th class="center">M</th>
+                            <th class="center">T-N</th>
+                            <th class="center">Ochko</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="rank-badge rank-1">1</span></td>
+                            <td>
+                                <div class="table-team">
+                                    <span>👑</span> Real Madrid
+                                </div>
+                            </td>
+                            <td class="center">15</td>
+                            <td class="center">12</td>
+                            <td class="center">2</td>
+                            <td class="center">1</td>
+                            <td class="center">+24</td>
+                            <td class="center points-cell">38</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-top">2</span></td>
+                            <td>
+                                <div class="table-team">
+                                    <span>🔵🔴</span> Barcelona
+                                </div>
+                            </td>
+                            <td class="center">15</td>
+                            <td class="center">11</td>
+                            <td class="center">2</td>
+                            <td class="center">2</td>
+                            <td class="center">+21</td>
+                            <td class="center points-cell">35</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-top">3</span></td>
+                            <td>
+                                <div class="table-team">
+                                    <span>🦅</span> Manchester City
+                                </div>
+                            </td>
+                            <td class="center">15</td>
+                            <td class="center">10</td>
+                            <td class="center">3</td>
+                            <td class="center">2</td>
+                            <td class="center">+18</td>
+                            <td class="center points-cell">33</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-top">4</span></td>
+                            <td>
+                                <div class="table-team">
+                                    <span>🔴⚪</span> Bayern Munich
+                                </div>
+                            </td>
+                            <td class="center">15</td>
+                            <td class="center">9</td>
+                            <td class="center">4</td>
+                            <td class="center">2</td>
+                            <td class="center">+16</td>
+                            <td class="center points-cell">31</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge">5</span></td>
+                            <td>
+                                <div class="table-team">
+                                    <span>🔴</span> Liverpool
+                                </div>
+                            </td>
+                            <td class="center">15</td>
+                            <td class="center">9</td>
+                            <td class="center">2</td>
+                            <td class="center">4</td>
+                            <td class="center">+12</td>
+                            <td class="center points-cell">29</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER (PASTKI QISM) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#bosh-sahifa" class="logo">
+                        <span>⚽</span> FUTBOL <span class="highlight">DUNYOSI</span>
+                    </a>
+                    <p>
+                        O'zbekiston va jahon futbolining eng tezkor natijalari, tahlillar, jadvallar va yulduz futbolchilar statistikasi.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Tezkor Havolalar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#bosh-sahifa">Bosh sahifa</a></li>
+                        <li><a href="#oyinlar">O'yinlar jadvali</a></li>
+                        <li><a href="#yangiliklar">So'nggi yangiliklar</a></li>
+                        <li><a href="#oyinchilar">Top O'yinchilar</a></li>
+                        <li><a href="#jadval">Turnir jadvali</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Ijtimoiy Tarmoqlar</h4>
+                    <div class="social-badges">
+                        <a href="#bosh-sahifa" class="social-badge">Telegram</a>
+                        <a href="#bosh-sahifa" class="social-badge">Instagram</a>
+                        <a href="#bosh-sahifa" class="social-badge">YouTube</a>
+                        <a href="#bosh-sahifa" class="social-badge">X (Twitter)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Futbol Dunyosi. Barcha huquqlar himoyalangan. HTML va CSS yordamida yaratilgan.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
